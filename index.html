@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakthi AK</title>
+
+<!-- Favicon -->
+<link rel="icon" href="icon.webp" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Poppins:ital,wght@0,400;0,500;1,400;1,500&family=Abril+Fatface&family=Bungee+Shade&family=Cinzel:wght@700&family=Creepster&family=Frijole&family=Monoton&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,900&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --muted: #888888;
+    --border: rgba(255, 255, 255, 0.15);
+    --accent: #ffffff;
+    --sans: 'Gotham', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --poppins: 'Poppins', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ─── BASE, RESET & CUSTOM CURSOR ─── */
+  * { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+  ::selection { background: #fff; color: #000; }
+  ::-webkit-scrollbar { width: 6px; background: #000; }
+  ::-webkit-scrollbar-thumb { background: #444; border-radius: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  body { font-family: var(--sans); font-size: 16px; -webkit-font-smoothing: antialiased; font-weight: 500; position: relative; }
+
+  /* Dynamic Custom Cursor */
+  .custom-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 10px; height: 10px;
+    margin-top: -5px; margin-left: -5px;
+    background-color: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    border: 0px solid transparent;
+    transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), background-color 0.25s var(--ease), border 0.25s var(--ease);
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+  .custom-cursor.hover {
+    width: 50px; height: 50px;
+    margin-top: -25px; margin-left: -25px;
+    background-color: rgba(255, 255, 255, 0.15); 
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    mix-blend-mode: difference;
+  }
+
+  /* ─── VERY SUBTLE STATIC NOISE ─── */
+  .noise-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999; opacity: 0.025;
+    background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="3" numOctaves="1" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav { position: fixed; top: 0; width: 100%; padding: 2rem 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 100; mix-blend-mode: difference; }
+  .nav-logo { height: 58px; width: auto; display: block; }
+  .nav-right { display: flex; gap: 3rem; align-items: center; }
+  .nav-link { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); }
+  .nav-link:hover { opacity: 0.5; }
+  .magnetic-wrap { display: inline-block; padding: 1rem; }
+
+  /* ─── HERO & LOCALIZED GRID ─── */
+  .hero { 
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+    padding: 8rem 4vw 4vw; position: relative; overflow: hidden; 
+    background: url('arrow.webp') center/cover no-repeat;
+  }
+  
+  /* Hero-Specific Grid Lines */
+  .hero-grid-x, .hero-grid-y {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform;
+  }
+  .hero-grid-x { top: 0; left: 0; width: 100%; height: 1px; }
+  .hero-grid-y { top: 0; left: 0; width: 1px; height: 100%; }
+
+  .hero-center-content { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.2rem; z-index: 10; flex-wrap: wrap; position: relative; }
+  
+  .main-hero-text { font-family: var(--sans); font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: 0; color: #fff; margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+  .crazy-container { display: inline-block; width: 3.6em; text-align: center; color: #fff; white-space: nowrap; }
+  .crazy-char { display: inline-block; }
+
+  /* Dropdown */
+  .custom-select-wrapper { position: relative; font-family: var(--poppins); z-index: 20; }
+  .custom-select-trigger { background: #ffffff; color: #000000; padding: 0.5rem 1rem; border-radius: 6px; font-size: clamp(1rem, 1.5vw, 1.4rem); font-style: italic; font-weight: 500; display: flex; align-items: center; justify-content: space-between; min-width: 240px; cursor: pointer; transition: background 0.3s ease; }
+  .custom-select-trigger:hover { background: #c6c6c6; }
+  .dropdown-arrow { font-size: 0.7rem; font-style: normal; transition: transform 0.3s var(--ease); }
+  .custom-select-wrapper.active .dropdown-arrow { transform: rotate(180deg); }
+  .custom-select-options { position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; background: #ffffff; border-radius: 6px; overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.4s var(--ease), opacity 0.3s ease; z-index: 20; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+  .custom-select-wrapper.active .custom-select-options { max-height: 300px; opacity: 1; }
+  .custom-option { padding: 0.8rem 1rem; color: #333; font-size: 0.9rem; font-style: normal; transition: background 0.2s ease, color 0.2s ease; border-bottom: 1px solid #eee; }
+  .custom-option:last-child { border-bottom: none; }
+  .custom-option:hover { background: #b9b9b9; color: #000; }
+
+  .scroll-indicator { position: absolute; bottom: 3rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; transition: color 0.3s ease; z-index: 10; }
+  .scroll-indicator:hover { color: #fff; }
+  .scroll-arrow { display: inline-block; animation: bounce 2s infinite var(--ease); }
+
+  /* ─── WORKS SECTION ─── */
+  .works-section { padding: 8rem 0; border-top: 1px solid var(--border); }
+  .filter-row { padding: 0 4vw 4rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .fpill { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.6rem 1.4rem; border-radius: 100px; transition: color 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease); }
+  .fpill:hover, .fpill.on { color: #000; background: #fff; border-color: #fff; }
+
+  .portfolio-grid { padding: 0 4vw; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4vw 2vw; }
+  .grid-item { position: relative; display: block; width: 100%; transform: translateY(0); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); will-change: opacity, transform; }
+  .grid-item.featured { grid-column: 1 / -1; }
+  .grid-item.featured .grid-img { height: 100%; max-height: 50vh; object-fit: cover; object-position: center; }
+  .grid-item.hide { display: none; }
+  .grid-item.show { animation: fadeIn 0.8s var(--ease) forwards; }
+  .grid-img { width: 100%; height: auto; display: block; background: #111; transition: transform 0.8s var(--ease); border-radius: 2px; will-change: transform; }
+  .grid-item:hover .grid-img { transform: scale(1.03); }
+
+  /* BADGES & BLINKING DOT */
+  .item-badge { position: absolute; top: 1.5rem; left: 1.5rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); color: #fff; font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.4rem 0.8rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.15); z-index: 10; }
+  .item-badge.case-study { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+  
+  .item-badge.in-progress { 
+    background: rgba(255, 255, 255, 0.111); 
+    color: var(--accent); 
+    border-color: rgba(255, 255, 255, 0.5); 
+    font-weight: 600; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+  }
+  .item-badge.in-progress::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background-color: #00ff00;
+    box-shadow: 0 0 8px #00ff00;
+    animation: blinkDot 1.2s infinite alternate ease-in-out;
+  }
+  @keyframes blinkDot {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0.3; transform: scale(0.8); }
+  }
+
+  .grid-info { margin-top: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
+  .grid-title { font-family: var(--sans); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; color: #fff; line-height: 1; transition: color 0.4s var(--ease); }
+  .featured .grid-title { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .grid-tag { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+
+  .glasgow-placeholder { width: 100%; height: 50vh; background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; border-radius: 2px; transition: transform 0.8s var(--ease); position: relative; overflow: hidden; }
+  .glasgow-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(245,166,35,0.06) 39px, rgba(245,166,35,0.06) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(245,166,35,0.06) 39px, rgba(245,166,35,0.06) 40px); }
+  .glasgow-placeholder-text { font-family: var(--mono); font-size: clamp(2rem, 6vw, 6rem); font-weight: 800; color: rgba(255, 255, 255, 0.25); text-transform: uppercase; letter-spacing: -0.02em; position: relative; z-index: 1; text-align: center; line-height: 0.9; }
+  .glasgow-placeholder-sub { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.5); position: relative; z-index: 1; }
+  .grid-item:hover .glasgow-placeholder { transform: scale(1.02); }
+
+  /* ─── VISUAL ARCHIVE BUTTON TRIGGER ─── */
+  .archive-trigger-block { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; padding: 6rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
+  .archive-btn { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); padding: 1rem 3rem; border-radius: 100px; transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+  .archive-trigger-block:hover .archive-btn { background: #fff; color: #000; border-color: #fff; transform: translateY(-2px); }
+
+  /* ─── ABOUT / CV / FOOTER ─── */
+  .about { padding: 10rem 4vw; border-top: 1px solid var(--border); }
+  .about__title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 4rem; }
+  .about__container { display: grid; grid-template-columns: 2fr 1fr; gap: 6vw; align-items: start; margin-bottom: 8rem; }
+  .about__bio { font-family: var(--sans); font-size: clamp(1.1rem, 1.2vw, 2rem); line-height: 1.45; font-weight: 500; color: var(--muted); }
+  .about__bio strong { font-weight: 700; color: #fff; }
+  .availability-tag { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #4caf50; border: 1px solid rgba(76,175,80,0.4); border-radius: 50px; padding: 0.4rem 1rem; margin-top: 2rem; }
+  .about__image-wrap { width: 120%; position: relative; overflow: hidden; background: transparent; transform: translateY(-6rem) translateX(-3rem); }
+  .about__image { width: 100%; height: auto; display: block; }
+  .cv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cv-col { padding: 4rem 3rem 4rem 0; border-right: 1px solid var(--border); }
+  .cv-col:last-child { border-right: none; padding-right: 0; padding-left: 3rem; }
+  .cv-col:nth-child(2) { padding-left: 3rem; }
+  .cv-col__label { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; margin-bottom: 3rem; display: flex; align-items: center; gap: 0.8rem; }
+  .cv-col__label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: #fff; }
+  .cv-entry { margin-bottom: 3rem; transition: transform 0.6s var(--ease); }
+  .cv-entry:hover { transform: translateX(12px); }
+  .cv-entry:last-child { margin-bottom: 0; }
+  .cv-entry__year { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .cv-entry__role { font-size: 1.25rem; font-weight: 700; text-transform: uppercase; line-height: 1.2; margin-bottom: 0.25rem; }
+  .cv-entry__org { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-weight: 400; margin-bottom: 1rem; }
+  .cv-entry__desc { font-family: var(--sans); font-size: 1rem; color: #aaa; line-height: 1.5; font-weight: 500; }
+  .skill-group { margin-bottom: 2.5rem; }
+  .skill-group__label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 0.4rem 0.8rem; transition: background 0.4s ease, color 0.4s ease; }
+  .skill-pill:hover { background: #fff; color: #000; }
+  .skill-pill.code { border-color: rgba(245,166,35,0.4); color: var(--accent); }
+  .skill-pill.code:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  footer { padding: 8rem 4vw 4rem; border-top: 1px solid var(--border); background: #000; }
+  .footer-cta-wrap { margin-bottom: 6rem; }
+  .footer-sub { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: block; }
+  .footer-cta { font-family: var(--sans); font-size: clamp(3rem, 8vw, 10rem); font-weight: 800; text-transform: uppercase; line-height: 0.85; letter-spacing: -0.04em; color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); display: inline-block; }
+  .footer-cta:hover { opacity: 0.5; }
+  .footer-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-top: 1px solid var(--border); padding-top: 2rem; }
+  .socials { display: flex; gap: 1.5rem; justify-content: center; }
+  .socials a { color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); }
+  .socials a:hover { opacity: 0.5; }
+  .footer-bar span:last-child { text-align: right; }
+
+  /* ─── CASE STUDY DRAWER ─── */
+  .case-drawer { position: fixed; inset: 0; background: var(--bg); z-index: 9990; transform: translateY(100%); transition: transform 0.8s var(--ease); will-change: transform; overflow: hidden; }
+  .case-drawer.open { transform: translateY(0%); }
+  #drawer-scroll-area { width: 100%; height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
+  .drawer-nav { position: sticky; top: 0; width: 100%; padding: 1.5rem 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 9995; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .drawer-close { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #000; background: #fff; border: none; padding: 0.6rem 1.5rem; transition: opacity 0.4s var(--ease); border-radius: 2px; }
+  .drawer-close:hover { opacity: 0.7; }
+  .cs-body { padding: 6rem 4vw 10rem; max-width: 1400px; margin: 0 auto; }
+  
+  /* Archive specific drawer styling (Split View) */
+  .case-drawer.is-archive #drawer-scroll-area { overflow: hidden; }
+  .case-drawer.is-archive .cs-header { display: none; }
+  .case-drawer.is-archive .cs-body { padding: 0; max-width: 100%; height: calc(100vh - 80px); display: flex; flex-direction: column; }
+  .case-drawer.is-archive .cs-gallery { height: 100%; gap: 0; }
+
+  /* Standard drawer contents */
+  .cs-header { margin-bottom: 2rem; text-align: left; }
+  .cs-title-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2rem; margin-bottom: 1rem; }
+  .cs-title { font-family: var(--sans); font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: -0.02em; }
+  .cs-brief { font-family: var(--sans); font-size: 1.2rem; line-height: 1.5; color: #ccc; max-width: 900px; margin-bottom: 2rem; }
+  .cs-meta-grid { display: flex; gap: 4rem; border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 0; flex-wrap: wrap; }
+  .cs-meta-item span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem; }
+  .cs-meta-item p { font-size: 1rem; color: #fff; font-weight: 600; font-family: var(--sans); text-transform: uppercase; }
+
+  .cs-about-container { width: 100%; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .cs-about-toggle { width: 100%; background: none; border: none; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: #fff; transition: color 0.4s var(--ease); }
+  .cs-about-toggle:hover { color: var(--muted); }
+  .cs-about-toggle span { font-family: var(--mono); font-weight: 300; display: inline-block; }
+  .cs-about-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease); }
+  .cs-about-content.open { grid-template-rows: 1fr; }
+  .cs-about-inner { overflow: hidden; }
+  .cs-about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4vw; margin-top: 1rem; padding-bottom: 3rem; }
+  .cs-about-section h4 { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.5rem; }
+  .cs-about-section p { font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; color: #aaa; }
+
+  .cs-gallery { display: flex; flex-direction: column; gap: 4vw; width: 100%; }
+  .cs-text-block { margin: 1rem 0 0 0; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .cs-block-title { font-family: var(--sans); font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: -0.01em; }
+  .cs-block-desc { font-family: var(--sans); font-size: 1.15rem; color: #ccc; max-width: 900px; line-height: 1.5; }
+  .cs-media-wrapper { width: 100%; display: block; background: #111; border-radius: 2px; overflow: hidden; }
+  .cs-media { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.8s var(--ease); }
+  .cs-media-wrapper:hover .cs-media { transform: scale(1.02); }
+  .cs-inner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; width: 100%; }
+  .cs-media-wrapper.half-size { width: 50%; margin: 0 auto; }
+  
+  .glasgow-system-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 2px; overflow: hidden; background: rgba(245,166,35,0.1); margin-top: 2vw;}
+  .glasgow-system-cell { padding: 2rem 1.5rem; background: #0a0a0a; display: flex; flex-direction: column; gap: 0.5rem; }
+  .glasgow-system-cell__num { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; }
+  .glasgow-system-cell__title { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: #fff; text-transform: uppercase; }
+  .glasgow-system-cell__desc { font-family: var(--mono); font-size: 0.75rem; color: #666; line-height: 1.5; }
+  
+  .cs-live-card { position: relative; width: 100%; border-radius: 2px; overflow: hidden; background: #111; margin-top: 2vw; }
+  .cs-live-card .cs-media { width: 100%; height: auto; max-height: 80vh; object-fit: cover; display: block; }
+  .live-card-tab { position: absolute; bottom: 2vw; left: 2vw; right: 2vw; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); padding: 2rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .live-card-info { flex: 1; }
+  .live-card-info h4 { font-family: var(--sans); font-size: 1.8rem; color: #fff; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  .live-card-info p { font-family: var(--sans); font-size: 1.1rem; color: #aaa; margin: 0; line-height: 1.4; }
+  .live-btn-primary { background: #fff; color: #000; padding: 1rem 2.5rem; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; text-decoration: none; border-radius: 50px; font-weight: 600; transition: opacity 0.4s var(--ease); white-space: nowrap; letter-spacing: 0.05em; }
+  .live-btn-primary:hover { opacity: 0.8; }
+  
+  .cs-process-box { background: #ffffff; padding: 2.5vw 3.5vw; border-radius: 4px; margin: 1.5vw 0; color: #000; }
+  .cs-process-toggle { width: 100%; background: none; border: none; padding: 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 1.4rem; font-weight: 700; color: #000; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .cs-process-toggle span { font-family: var(--mono); font-weight: 300; display: inline-block; }
+  .cs-process-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+  .cs-process-content.open { grid-template-rows: 1fr; }
+  .cs-process-inner { overflow: hidden; }
+  .cs-process-box .cs-block-desc { color: #444; margin-bottom: 1.5rem; font-family: var(--sans); font-size: 1rem; line-height: 1.5; max-width: 900px; }
+  .cs-process-box .cs-media-wrapper { border: 1px solid #ddd; background: #f9f9f9; }
+  .process-badge { font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; background: #000; color: #fff; padding: 0.3rem 0.6rem; display: inline-block; margin-bottom: 1rem; border-radius: 2px; }
+
+  /* ─── SPLIT VIEW ARCHIVE (Smaller & Denser) ─── */
+  .split-archive-wrap { display: flex; width: 100%; height: 100%; position: relative; }
+  .split-divider { width: 1px; background: rgba(255,255,255,0.15); height: 100%; flex-shrink: 0; z-index: 50; }
+  
+  .split-pane { 
+    flex: 1; height: 100%; overflow-y: auto; padding: 4vw 2vw 15vw 2vw; 
+    display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 2rem; position: relative;
+    -ms-overflow-style: none; scrollbar-width: none; 
+  }
+  .split-pane::-webkit-scrollbar { width: 0; background: transparent; }
+  
+  .split-pane-title { width: 100%; font-family: var(--sans); font-size: 1.4rem; color: #fff; text-transform: uppercase; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4rem; position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,0.8); padding: 1rem 2rem; border-radius: 50px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+  
+  .split-item { 
+    width: 42%; 
+    margin-bottom: -5%; 
+    position: relative; z-index: 1; transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), z-index 0s; 
+  }
+  .split-item:hover { transform: scale(1.15) translateY(-2%) !important; z-index: 10; }
+  
+  .split-item:nth-child(even) { margin-top: 10%; transform: rotate(3deg); }
+  .split-item:nth-child(odd) { transform: rotate(-2deg); }
+  
+  .split-img { width: 100%; height: auto; border-radius: 2px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); display: block; object-fit: contain; max-height: 40vh; background: #050505; }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,0.98); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease); will-change: opacity; }
+  .lightbox.active { opacity: 1; pointer-events: auto; }
+  .lightbox-img { max-width: 95vw; max-height: 95vh; object-fit: contain; transform: scale(0.95); transition: transform 0.6s var(--ease); }
+  .lightbox.active .lightbox-img { transform: scale(1); }
+  .lightbox-close { position: absolute; top: 2rem; right: 4vw; color: #000; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fff; border: none; padding: 0.8rem 2rem; border-radius: 50px; transition: opacity 0.4s var(--ease); }
+  .lightbox-close:hover { opacity: 0.7; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .grid-title { font-size: 1.4rem; }
+    .cs-process-toggle { font-size: 1.2rem; }
+    .cs-media-wrapper.half-size { width: 100%; }
+    .glasgow-system-block { grid-template-columns: 1fr; }
+    .hero-center-content { flex-direction: column; text-align: center; }
+    .custom-select-wrapper { width: 100%; max-width: 320px; margin: 0 auto; }
+    .split-archive-wrap { flex-direction: column; overflow-y: auto; }
+    .split-pane { height: auto; padding-bottom: 4rem; width: 100%; }
+    .split-divider { width: 100%; height: 1px; }
+    .split-item { width: 80%; } 
+    .split-item:nth-child(even) { margin-top: 0; }
+  }
+  @media (max-width: 900px) {
+    .nav-right { display: none; }
+    .about__container { grid-template-columns: 1fr; }
+    .about__image-wrap { order: -1; max-width: 400px; }
+    .cv-grid { grid-template-columns: 1fr; }
+    .cv-col { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 0; }
+    .cv-col:last-child { border-bottom: none; padding-left: 0; }
+    .cv-col:nth-child(2) { padding-left: 0; }
+    .cs-meta-grid { flex-direction: column; gap: 2rem; }
+    .live-card-tab { flex-direction: column; text-align: left; align-items: flex-start; }
+    .footer-bar { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+    .footer-bar span:last-child { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Dynamic Custom Cursor -->
+<div class="custom-cursor" id="custom-cursor"></div>
+
+<div class="noise-bg"></div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">Close</button>
+  <img src="" alt="Expanded View" class="lightbox-img" id="lightbox-img">
+</div>
+
+<nav id="nav">
+  <a href="#top" class="logo"><img src="logo.webp" alt="Sakthi AK" class="nav-logo"></a>
+  <div class="nav-right">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#about" class="nav-link">Profile</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  
+  <!-- Hero-Only Grid Lines -->
+  <div class="hero-grid-x" id="hero-grid-x"></div>
+  <div class="hero-grid-y" id="hero-grid-y"></div>
+
+  <div class="hero-center-content">
+    <h1 class="main-hero-text">
+      You know how <span class="crazy-container">crazy</span> i went on 
+    </h1>
+    <div class="custom-select-wrapper" id="hero-select-wrapper">
+      <div class="custom-select-trigger" id="hero-select-trigger">
+        <span id="hero-select-placeholder">....</span>
+        <span class="dropdown-arrow">▼</span>
+      </div>
+
+      <div class="custom-select-options" id="hero-select-options">
+        <div class="custom-option" data-project="MML Rebrand">making an archive stop being static.</div>
+        <div class="custom-option" data-project="Tamil Material Archive">mapping the oldest language as it evolves over time.</div>
+        <div class="custom-option" data-project="MISUNDERSTOOD Campaign">making words visually betray their own meaning.</div>
+        <div class="custom-option" data-project="Glasgow Living Identity System">making a city logo that speaks.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="scroll-indicator" onclick="document.getElementById('work').scrollIntoView({behavior: 'smooth'})">
+    Nah, lemme scroll <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<section id="work" class="works-section">
+  <div class="filter-row">
+    <button class="fpill on" data-filter="all">All</button>
+    <button class="fpill" data-filter="branding">Branding</button>
+    <button class="fpill" data-filter="web">Web & Interactive</button>
+    <button class="fpill" data-filter="campaign">Campaigns</button>
+    <button class="fpill" data-filter="archive">Archive</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolio-grid">
+    <!-- 1. MML Rebrand -->
+    <div class="grid-item featured open-modal-btn" data-category="branding,web" data-title="MML Rebrand">
+      <div class="item-badge case-study">Case Study</div>
+      <img src="mml/mml-02.webp" alt="MML Rebrand" class="grid-img">
+      <div class="grid-info">
+        <h3 class="grid-title">MML Rebrand</h3>
+        <span class="grid-tag">Branding / Web</span>
+      </div>
+    </div>
+
+    <!-- 2. Tamil Archive -->
+    <div class="grid-item featured open-modal-btn" data-category="web,branding" data-title="Tamil Material Archive">
+      <div class="item-badge case-study">Case Study</div>
+      <img src="tamil/Cover.webp" alt="Tamil Archive" class="grid-img">
+      <div class="grid-info">
+        <h3 class="grid-title">Tamil Archive</h3>
+        <span class="grid-tag">Web / Publication</span>
+      </div>
+    </div>
+
+    <!-- 3. Misunderstood -->
+    <div class="grid-item featured open-modal-btn" data-category="campaign,branding" data-title="MISUNDERSTOOD Campaign">
+      <div class="item-badge case-study">Case Study</div>
+      <img src="Misunderstood/Mockup01.webp" alt="MISUNDERSTOOD Campaign" class="grid-img">
+      <div class="grid-info">
+        <h3 class="grid-title">MISUNDERSTOOD</h3>
+        <span class="grid-tag">Campaign / Posters</span>
+      </div>
+    </div>
+
+    <!-- 4. Glasgow Living Identity System -->
+    <div class="grid-item featured open-modal-btn" data-category="branding,web" data-title="Glasgow Living Identity System">
+      <div class="item-badge in-progress">MA Project · In Progress</div>
+      <img src="city2.webp" alt="Glasgow Living Identity System" class="grid-img">
+      <div class="grid-info">
+        <h3 class="grid-title">Glasgow Living Identity System</h3>
+        <span class="grid-tag">Generative identity</span>
+      </div>
+    </div>
+
+    <!-- Visual Archive Button Trigger -->
+    <div class="archive-trigger-block open-modal-btn" data-category="archive" data-title="Visual Archive">
+      <button class="archive-btn">Explore Visual Archive</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROFILE ─── -->
+<section id="about" class="about">
+  <h2 class="about__title">Profile</h2>
+  <div class="about__container">
+    <div>
+      <p class="about__bio">
+        I approach design as a mechanism for <strong>cultural translation and strategic storytelling.</strong>
+        My practice is research-first, I start with a question about the audience before making a single visual decision.
+        <br><br>
+        Originating from Tamil Nadu, my core work spans <strong>brand identity, campaign design, and generative visual systems.</strong>
+        Foundational training in photography and cinematography allows me to direct projects with
+        cinematic precision bridging concept and high-craft execution across disciplines.
+        <br><br>
+        Currently completing an <strong>MA Graphic Design at the University for the Creative Arts (UCA)</strong>,
+        with a final project building a generative, rule-based visual identity system for Glasgow 
+        grounded in Lynchian urban fieldwork and parametric typography.
+      </p>
+      <div class="availability-tag">Available for permanent UK roles from September 2026 · PSW visa · No sponsorship required</div>
+    </div>
+    <div class="about__image-wrap">
+      <img src="Me.webp" alt="Sakthi AK" class="about__image" loading="lazy">
+    </div>
+  </div>
+
+  <div class="cv-grid">
+    <div class="cv-col cv-anim">
+      <div class="cv-col__label">Education</div>
+      <div class="cv-entry">
+        <div class="cv-entry__year">2025 – 2026</div>
+        <div class="cv-entry__role">MA Graphic Design</div>
+        <div class="cv-entry__org">University for the Creative Arts</div>
+        <p class="cv-entry__desc">Final project: Glasgow Living Identity System — a generative, rule-based identity built on Lynchian urban mapping. Also researching cultural semiotics and the material evolution of Tamil typography.</p>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-entry__year">2022 – 2025</div>
+        <div class="cv-entry__role">BSc Visual Communication</div>
+        <div class="cv-entry__org">Loyola College, Chennai</div>
+        <p class="cv-entry__desc">Rigorous grounding in print design, typography, photography, and cinematography. Executed foundational branding projects.</p>
+      </div>
+    </div>
+    <div class="cv-col cv-anim">
+      <div class="cv-col__label">Experience</div>
+      <div class="cv-entry">
+        <div class="cv-entry__year">2025</div>
+        <div class="cv-entry__role">Graphic Designer</div>
+        <div class="cv-entry__org">OPN Advertising Agency</div>
+        <p class="cv-entry__desc">Produced campaign assets and branding materials for corporate and cultural clients. Worked within a fast-paced creative team from brief to final delivery across print and digital channels.</p>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-entry__year">2024 – 2025</div>
+        <div class="cv-entry__role">President</div>
+        <div class="cv-entry__org">Loyola Art & Media Production</div>
+        <p class="cv-entry__desc">Led creative direction overseeing designers, photographers, and editors. Managed branding and digital campaigns for cultural and academic events.</p>
+      </div>
+    </div>
+    <div class="cv-col cv-anim">
+      <div class="cv-col__label">Capabilities</div>
+      <div class="skill-group">
+        <div class="skill-group__label">Design</div>
+        <div class="skill-pills"><span class="skill-pill">Illustrator</span><span class="skill-pill">Photoshop</span><span class="skill-pill">InDesign</span><span class="skill-pill">Figma</span><span class="skill-pill">After Effects</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group__label">Vibe-Coding & Generative</div>
+        <div class="skill-pills"><span class="skill-pill">p5.js</span><span class="skill-pill">Three.js</span><span class="skill-pill">GSAP</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group__label">Motion</div>
+        <div class="skill-pills"><span class="skill-pill">Premiere Pro</span><span class="skill-pill">DaVinci Resolve</span></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group__label">Disciplines</div>
+        <div class="skill-pills"><span class="skill-pill">Brand Identity</span><span class="skill-pill">Campaign Design</span><span class="skill-pill">Typography</span><span class="skill-pill">Visual Systems</span><span class="skill-pill">Editorial Design</span><span class="skill-pill">Art Direction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-cta-wrap magnetic-wrap">
+    <span class="footer-sub">Have a project in mind?</span>
+    <a href="mailto:sakthiak1906@gmail.com" class="footer-cta">Let's Talk</a>
+  </div>
+  <div class="footer-bar">
+    <span>© Sakthi AK 2026</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/sakthi-ak-943b40350/" target="_blank">LinkedIn</a>
+      <a href="https://www.instagram.com/sakthi.a.k_designs/" target="_blank">Instagram</a>
+    </div>
+    <span>sakthiak1906@gmail.com<br>+44 7818 003283</span>
+  </div>
+</footer>
+
+<!-- ─── CASE STUDY DRAWER ─── -->
+<div class="case-drawer" id="case-drawer">
+  <div class="drawer-nav">
+    <a href="#" class="logo" id="drawer-logo"><img src="logo.webp" alt="Sakthi AK" class="nav-logo"></a>
+    <button class="drawer-close" id="drawer-close">Close</button>
+  </div>
+  <div id="drawer-scroll-area">
+    <div class="cs-body">
+      <!-- Standard header (Hidden during Split Archive view) -->
+      <div class="cs-header" id="cs-header">
+        <h1 class="cs-title" id="cs-title">Project Title</h1>
+        <p class="cs-brief" id="cs-brief">One line description of the project goes here.</p>
+        <div class="cs-meta-grid">
+          <div class="cs-meta-item"><span>Discipline</span><p id="cs-discipline">Branding / Web</p></div>
+          <div class="cs-meta-item"><span>Role</span><p id="cs-role">Art Director</p></div>
+          <div class="cs-meta-item" id="cs-recognition-block" style="display:none;"><span>Recognition</span><p id="cs-recognition">Award Name</p></div>
+        </div>
+        <div class="cs-about-container">
+          <button class="cs-about-toggle" id="cs-about-toggle">About the Project <span>+</span></button>
+          <div class="cs-about-content" id="cs-about-content">
+            <div class="cs-about-inner">
+              <div class="cs-about-grid" id="cs-about-grid">
+                <div class="cs-about-section"><h4>Context</h4><p id="cs-context-text">Context details.</p></div>
+                <div class="cs-about-section"><h4>Strategy</h4><p id="cs-strategy-text">Strategy details.</p></div>
+                <div class="cs-about-section"><h4>Execution</h4><p id="cs-execution-text">Execution details.</p></div>
+                <div class="cs-about-section" id="cs-pub-block" style="display:none;"><h4>Publication</h4><p id="cs-pub-text">Publication details.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-gallery" id="cs-gallery"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── DYNAMIC CUSTOM CURSOR ───
+    const cursor = document.getElementById('custom-cursor');
+    // Using GSAP quickTo for buttery smooth cursor tracking
+    let xTo = gsap.quickTo(cursor, "x", {duration: 0.15, ease: "power3"}),
+        yTo = gsap.quickTo(cursor, "y", {duration: 0.15, ease: "power3"});
+
+    window.addEventListener("mousemove", e => {
+      xTo(e.clientX);
+      yTo(e.clientY);
+    });
+
+    // Handle cursor hover states dynamically across all interactive elements
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
+        cursor.classList.add('hover');
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
+        cursor.classList.remove('hover');
+      }
+    });
+
+    // ─── HERO LOCALIZED GRID LINES ───
+    const heroSection = document.getElementById('top');
+    const heroGridX = document.getElementById('hero-grid-x');
+    const heroGridY = document.getElementById('hero-grid-y');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      if (heroGridX.style.opacity === '0' || heroGridX.style.opacity === '') {
+        heroGridX.style.opacity = '1';
+        heroGridY.style.opacity = '1';
+      }
+      heroGridX.style.transform = `translateY(${y}px)`;
+      heroGridY.style.transform = `translateX(${x}px)`;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      heroGridX.style.opacity = '0';
+      heroGridY.style.opacity = '0';
+    });
+
+    // ─── CRAZY TEXT EFFECT ───
+    const crazyFonts = [
+      "'Abril Fatface', serif", "'Bungee Shade', display", "'Cinzel', serif", "'Creepster', display",
+      "'Frijole', display", "'Monoton', display", "'Permanent Marker', cursive", "'Playfair Display', serif",
+      "'Special Elite', monospace", "'VT323', monospace"
+    ];
+    const crazyContainer = document.querySelector('.crazy-container');
+    if (crazyContainer) {
+      const text = crazyContainer.innerText;
+      crazyContainer.innerHTML = '';
+      [...text].forEach(char => {
+        const span = document.createElement('span');
+        span.innerText = char;
+        span.className = 'crazy-char';
+        crazyContainer.appendChild(span);
+      });
+      const crazyChars = document.querySelectorAll('.crazy-char');
+      setInterval(() => {
+        crazyChars.forEach(char => { char.style.fontFamily = crazyFonts[Math.floor(Math.random() * crazyFonts.length)]; });
+      }, 250);
+    }
+
+    // ─── HERO CUSTOM SELECT LOGIC ───
+    const customSelectWrapper = document.getElementById('hero-select-wrapper');
+    const customSelectTrigger = document.getElementById('hero-select-trigger');
+    const customOptions = document.querySelectorAll('.custom-option');
+
+    customSelectTrigger.addEventListener('click', (e) => { e.stopPropagation(); customSelectWrapper.classList.toggle('active'); });
+    
+    customOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const projectName = option.getAttribute('data-project');
+        const gridItem = document.querySelector(`.grid-item[data-title="${projectName}"]`);
+        if (gridItem) {
+            gridItem.click();
+        } else {
+            // Check if it's the visual archive which uses a different trigger
+            const archiveTrigger = document.querySelector(`.archive-trigger-block[data-title="${projectName}"]`);
+            if (archiveTrigger) archiveTrigger.click();
+        }
+        customSelectWrapper.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('click', (e) => { if (!customSelectWrapper.contains(e.target)) customSelectWrapper.classList.remove('active'); });
+
+    // ─── MAGNETIC BUTTONS ───
+    document.querySelectorAll('.magnetic-wrap').forEach(magnet => {
+      magnet.addEventListener('mousemove', (e) => {
+        const rect = magnet.getBoundingClientRect(); const x = e.clientX - rect.left - rect.width / 2; const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(magnet, { x: x * 0.4, y: y * 0.4, duration: 0.4, ease: "power3.out" });
+      });
+      magnet.addEventListener('mouseleave', () => gsap.to(magnet, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.4)" }));
+    });
+
+    // ─── PORTFOLIO FILTER ───
+    const filterBtns = document.querySelectorAll('.fpill');
+    const gridItems = document.querySelectorAll('.grid-item');
+    const archiveTriggerBlock = document.querySelector('.archive-trigger-block');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const filterValue = btn.getAttribute('data-filter');
+        
+        // Filter normal grid items
+        gridItems.forEach(item => {
+          item.classList.remove('show'); item.classList.add('hide');
+          setTimeout(() => {
+            const categories = item.getAttribute('data-category').split(',');
+            if (filterValue === 'all' || categories.includes(filterValue)) { item.classList.remove('hide'); item.classList.add('show'); }
+          }, 350);
+        });
+
+        // Filter visual archive button
+        archiveTriggerBlock.style.display = 'none';
+        setTimeout(() => {
+          const categories = archiveTriggerBlock.getAttribute('data-category').split(',');
+          if (filterValue === 'all' || categories.includes(filterValue)) {
+             archiveTriggerBlock.style.display = 'flex';
+          }
+        }, 350);
+      });
+    });
+
+    // ─── CASE STUDY DATA ───
+    const caseStudyData = {
+
+      'Glasgow Living Identity System': {
+        discipline: 'Generative Identity',
+        role: 'Designer & Researcher',
+        brief: 'Exploring how a static city identity can be replaced with a living, generative system reflecting Glasgow’s spatial structure, architectural DNA, and changing behavioural conditions.',
+        context: 'Instead of designing a single fixed logo for Glasgow, I created a custom modular typeface entirely for Glasgow, exclusively constructed from Mackintosh architectural designs found all over the city. This custom typography serves as the universal structural skeleton common across the entire city identity. Meanwhile, a custom Flexible Visual System (FVS) tool is used to derive dynamic patterns and behaviours directly from structural design elements captured in research trip photographs.',
+        strategy: 'The identity is built as a fixed structural skeleton (universal custom Mackintosh-derived typeface), a variable content layer (patterns generated from fieldwork data via FVS), and a contextual behaviour layer (time, crowd, weather). The system does not design logos in the traditional sense — it generates them through rules.',
+        execution: 'Building the first district-specific prototype logo (City Centre) using the universal modular type system, informed by Glasgow fieldwork and FVS pattern generation, before expanding into a full generative city identity system.',
+        content: [
+          { type: 'text', title: 'Project Overview', desc: 'This project explores how a static city identity can be replaced with a living, generative system that reflects Glasgow’s spatial structure, architectural DNA, and changing behavioural conditions over time. Instead of designing a single fixed logo, the system builds a rule-based identity framework where each district can produce its own version of a mark — all derived from one underlying structural language.' },
+          { type: 'text', title: 'Core Idea', desc: 'The central idea is: A city is not one image — it is a system of districts, rhythms, and behaviours. So the identity is built as:<br><br>1. A fixed structural skeleton (Universal custom Mackintosh-derived modular typeface)<br>2. A variable content layer (Fieldwork data translated via FVS tool → colour, density, rhythm)<br>3. A contextual behaviour layer (Time, crowd, weather → visual change logic)<br><br>The system does not design logos in the traditional sense — it generates them through rules.' },
+          { type: 'image', src: 'gfont.webp' },
+          { type: 'image', src: 'fvs2.webp' },
+          { type: 'process-box', title: 'Foundation Research', desc: '<strong>1. Spatial Framework (Kevin Lynch)</strong><br>Glasgow is mapped using Lynch’s five urban elements (Paths, Edges, Districts, Nodes, Landmarks) to create a mental + physical structure of the city, used later to inform how each district behaves visually.<br><br><strong>2. Architectural DNA (Universal Typography)</strong><br>Charles Rennie Mackintosh’s geometry is analyzed and reduced into primitives (vertical bars, grid systems, circles). These are abstracted into a modular construction system which exclusively forms the custom typographic skeleton common across all of Glasgow.<br><br><strong>3. Fieldwork Input (FVS Generation)</strong><br>Primary research in Glasgow captures stone textures, grid density, light/shadow, and architectural repetition. These photographs are fed into the Flexible Visual System (FVS) tool to derive dynamic patterns from the structural designs.', images: ['city1.webp'] }, 
+          { type: 'text', title: 'System Design', desc: 'The identity is structured in 3 distinct layers:' },
+          { type: 'system-diagram' }, 
+          { type: 'image', src: 'city2.webp' },
+          { type: 'image', src: 'city3.webp' },
+          { type: 'process-box', title: 'How the City Centre Logo is Built', desc: '<strong>Step 1 — Apply Mackintosh Typographic Skeleton:</strong> The custom typeface created entirely from Mackintosh geometry is exclusively used as the universal base common across all of Glasgow. The district name ("GLASGOW" or "CITY CENTRE") is typed using this grid-constraint system.<br><br><strong>Step 2 — FVS Pattern Generation:</strong> The FVS tool takes structural details from City Centre fieldwork photos (rigid grids, narrow wynds, heavy stone geometry) and translates them into variable visual patterns.<br><br><strong>Step 3 — Apply Behaviour:</strong> Early manual tests of density compression and contrast response based on environmental data.' }, 
+          { type: 'text', title: 'Flexible Visual System (FVS) Tool', desc: 'A browser-based FVS generator was developed to derive the variable visual layer of the city identity. The tool applies rule-driven manipulation of SVG modules — grid logic, rotation, scaling, and colour systems — directly from research trip photographs to generate dynamic visual compositions.' },
+          { type: 'live-card', src: 'FVS.webp', title: 'FVS Generator Tool', desc: 'Explore the working reference and experimental visual system generator.', link: 'https://myfvs.netlify.app/' }
+        ]
+      },
+
+      'MML Rebrand': {
+        discipline: 'Identity System / Experiential Design',
+        role: 'Conceptualization, Designing, Prototyping, Coding, Testing',
+        recognition: 'Voted "Most Innovative" Project',
+        brief: 'A radical rebrand for the Marx Memorial Library: fusing archival legacy, a radio analogy, and spatial-digital ecosystems to make radical history audible again.',
+        context: 'The Marx Memorial Library (MML) was rich with working-class history but physically cluttered, inadvertently acting as a gatekeeper. First visit revealed dense Lenin/Marx imagery and limited navigation overshadowing broader narratives of collective action.',
+        strategy: 'Reading Whitehead\'s institutional critique shifted the approach: museums are "designed interpretations" that create meaning. We reframed the archive as an active transmitter rather than a static monument. Core binary opposite: NOISE x HARMONY. We abbreviated the name to "MML" (inspired by the V&A) to create distance between a heavy political name and a contemporary public identity.',
+        execution: 'Final output: monolithic MML logomark (domino + waveform + letterpress geometry), Poppins/Crimson Pro system, grunge textures evoking printing-press past. Spatial pegboard prototypes, paper-projection mapping, interactive webGL immersive page (coded from scratch) and a generative frequency tool that transforms any image into waveform identity. The brochure folds as an open doorway, translating MML\'s signal to new audiences.',
+        content: [
+          { type: 'text', title: '01. From Noise to Frequency: The Radio Spine', desc: 'Through group brainstorm, the analogy of radio as an instrument of broadcast unlocked visual language. Noise/Harmony reframed the chaotic shelves as raw signal. The final identity embodies tuning: the wave, the static, the moment of clarity.' },
+          { type: 'image', src: 'mml/old-new.mp4', loop: true },
+          { type: 'process-box', title: 'Archival Research & Strategy', desc: 'The project began by evaluating the dense, inaccessible nature of the MML archive and applying Whitehead\'s institutional critique. This realization inspired a "showing without showing" strategy — condensing overwhelming information into clear, powerful signals. Noise x Harmony became the project\'s foundational analogy of tuning a radio from static to clarity.', images: ['mml/P001.webp', 'mml/P002.webp'], desc2: 'Finally, inspired by the Victoria & Albert Museum, the institution\'s name was strategically abbreviated to "MML". This repositioning created essential distance between the library\'s heavy political heritage and its new, contemporary public identity.' },
+          { type: 'text', title: '02. Mark Making: Domino + Waveform', desc: 'The logo fuses two M\'s and a L into a stepped monolithic block: a domino effect of global movements, the texture of a printing press, and a radio waveform. The motion animation reveals this duality — static becomes signal.' },
+          { type: 'image', src: 'mml/mml-03.webp' },
+          { type: 'process-box', title: 'Logo Design Process', desc: 'The identity system was crafted by iterating on interconnected structures to fuse the letters M-M-L into a stepped block. The final mark reads as a waveform that embeds the radio concept while referencing the domino effect of global movements and the building\'s printing-press history.', images: ['mml/P003.webp'] },
+          { type: 'image', src: 'mml/typo.webp' },
+          { type: 'process-box', title: 'Typography Selection', desc: 'By analysing the typographic systems of major institutions like MoMA and The Met, the project adopted a pairing of sans-serif and serif fonts. Poppins was chosen as the primary typeface for clarity, while Crimson Pro was selected for printed publications to evoke an archival warmth.', images: ['mml/typo01.webp', 'mml/typo02.webp', 'mml/typo03.webp'] },
+          { type: 'image', src: 'mml/MML-Present_page-0001.webp' },
+          { type: 'image', src: 'mml/MML-Present_page-0002.webp' },
+          { type: 'image', src: 'mml/4Poster.webp' },
+          { type: 'image', src: 'mml/5POster.webp' },
+          { type: 'grid', images: ['mml/Poster 01.webp', 'mml/Poster02.webp', 'mml/Poster 03.webp', 'mml/Poster 05.webp', 'mml/Poster 04.webp'] },
+          { type: 'process-box', title: 'Visual Language Generation', desc: 'The visual style was developed by using Photoshop to abstract archival photographs into sound-frequency patterns, successfully navigating copyright limitations. This system integrated grunge textures, bold typography, and precise colour schemes to reflect MML\'s printing heritage while avoiding a music-brand aesthetic.', images: ['mml/14.webp', 'mml/15.webp'] },
+          { type: 'text', title: '03. Brochure: Archive of Collective Action', desc: 'The folded brochure features a cropped "L" as an open doorway, waveform topography of the library building, and an orange frequency stroke linking collection details — a tactile entry for first-time visitors.' },
+          { type: 'image', src: 'mml/Brochure01.webp' },
+          { type: 'image', src: 'mml/mml-06.webp' },
+          { type: 'process-box', title: 'Brochure Fold Failures', desc: 'An introductory folded brochure was created to function as a visual "doorway" into the archive for first-time visitors. The design utilizes an enlarged, cropped "L" from the logo, waveform graphics that link collection details, and a reusable event calendar on the reverse side to extend the object\'s life.', images: ['mml/Brochure4.webp', 'mml/Brochure2.webp', 'mml/Brochure3.webp', 'mml/Brochure1.webp'] },
+          { type: 'text', title: '04. Digital Ecosystem: WebGL Immersive Page', desc: 'A fully coded 3D webpage organised by draggable frequency lines. Each collection becomes a broadcast channel — curiosity-driven, built to hook new audiences before entering the physical library.' },
+          { type: 'image', src: 'mml/video1.mp4', loop: true },
+          { type: 'image', src: 'mml/video02.mp4', loop: true },
+          { type: 'image', src: 'mml/video03.mp4', loop: true },
+          { type: 'live-card', src: 'mml/website-01.webp', title: 'MML Digital Hub', desc: 'Explore the interactive 3D landing page that translates archive into radio-like navigation.', link: 'https://portfolio-mml02.netlify.app' },
+          { type: 'process-box', title: 'Early UI Clutter & Iteration', desc: 'Initial immersive spaces prioritised the radio analogy over usability, resulting in a cluttered UX with floating posters. These failures were instructive; elements like the frequency bar were salvaged and refined into the final interface.', images: ['mml/ui1.webp', 'mml/ui2.webp'] },
+          { type: 'text', title: '06. Generative Visual Tool', desc: 'Built a browser-based style generator that converts any uploaded image into waveform-style MML output — translating the artistic Photoshop method into live code. Empowers the institution to generate on-brand assets fluidly.' },
+          { type: 'image', src: 'mml/video04.mp4', loop: true },
+          { type: 'image', src: 'mml/video06.mp4', loop: true },
+          { type: 'live-card', src: 'mml/website-02.webp', title: 'MML Generative Tool', desc: 'Transform any image into a waveform-style MML identity.', link: 'https://mml-imgconverter.netlify.app/' },
+        { type: 'text', title: 'Special Thanks', desc: '<span style="font-size: 1.15rem; font-style: italic; color: #fff; border-left: 2px solid var(--accent); padding-left: 1.5rem; display: block; margin: 1rem 0;">"This project exists because of a shared effort. My teammate Sarah brought a level of craft and care that quietly holds everything together, shaping the outcome in ways that go far beyond the surface."</span>' }
+        ]
+      },
+
+      'Tamil Material Archive': {
+        discipline: 'Web & Publication Design',
+        role: 'Researcher & Designer',
+        brief: 'An interactive educational platform and publication exploring the material evolution of the Tamil script.',
+        context: 'Language is often treated as stable, but its form is shaped by materials. This project reframes preservation as translation — examining how Tamil letterforms evolve across stone, palm leaf, print, and digital mediums while phonetics remain consistent.',
+        strategy: 'Developed a Codex Index System classifying glyphs by material stage rather than chronology. Integrated a Phonetic Mapping system to ensure sound remains a visually documented component of the archive.',
+        execution: 'Built a multi-sensory system. The digital platform uses interaction logic to simulate material constraints. The physical archive translates digital waveforms into a screen-printed vinyl artefact and 3D sculptural letterforms.',
+        publication: 'The printed codex functions as a specimen archive. Printed on 160gsm matte coated paper to enhance texture, it utilises a strict 4-page modular spread architecture (Constraint, Analysis, Index, Evidence) to directly compare letterform transformations.',
+        content: [
+          { type: 'text', title: 'Part 1: The Publication Archive', desc: 'A comprehensive printed codex classifying glyphs by their material stages. Rather than a narrative book, it is structured as a specimen archive.' },
+          { type: 'image', src: 'tamil/Book-Mockup.webp' },
+          { type: 'image', src: 'tamil/Book-02.webp' },
+          { type: 'image', src: 'tamil/book.mp4', loop: true },
+          { type: 'process-box', title: 'Codex Index System & Architecture', desc: 'Classification is based on material stages (Stone, Palm, Print, Digital), not chronology. Each stage is documented across a strict 4-page modular spread (Constraint, Analysis, Index, Evidence) inspired by typographic specimen booklets.', images: ['tamil/image.webp', 'tamil/image02.webp'] },
+          { type: 'grid', images: ['tamil/pic02.webp', 'tamil/pic01.webp', 'tamil/pic03.webp', 'tamil/pic04.webp'] },
+          { type: 'process-box', title: 'Print Materiality & Tamil-First Sequence', desc: 'Printed on 160gsm A4 matte coated paper. Following peer feedback, the opening sequence was restructured to begin entirely in Tamil — prioritising cultural immersion over immediate academic explanation.', images: ['tamil/image04.webp', 'tamil/image03.webp'] },
+          { type: 'embed', code: '<iframe allowfullscreen="allowfullscreen" allow="clipboard-write" scrolling="no" class="fp-iframe" style="border: 1px solid lightgray; width: 100%; height: 700px; background: #ffffff;" src="https://heyzine.com/flip-book/7598306783.html"></iframe>' },
+          { type: 'image', src: 'tamil/Cover.webp' },
+          { type: 'text', title: 'Part 2: The Digital Archive', desc: 'An interactive platform that extends the publication into a dynamic environment, simulating material behaviours to explore the tactile evolution of the Tamil script online.' },
+          { type: 'image', src: 'tamil/Mac-05.webp' },
+          { type: 'image', src: 'tamil/Mac-03.webp' },
+          { type: 'text', title: '01. Immersive Entry', desc: 'A scroll-triggered Tamil poem establishes immediate cultural immersion, pacing the user\'s entry into the archive before introducing the academic framework.' },
+          { type: 'image', src: 'tamil/video01.mp4', loop: true },
+          { type: 'text', title: '02. Codex Navigation', desc: 'An integrated dropdown system utilising the Codex Index, allowing users to precisely filter and retrieve letterforms based on their publication coordinates.' },
+          { type: 'image', src: 'tamil/video02.mp4', loop: true },
+          { type: 'text', title: '03. Material Simulation: Stone', desc: 'Sustained user interaction mimics the physical resistance and heavy labour of carving glyphs into rock.' },
+          { type: 'image', src: 'tamil/stone.mp4', loop: true },
+          { type: 'text', title: '04. Material Simulation: Palm Leaf', desc: 'Lighter, continuous cursor movements reflect the delicate scratching technique required to write on dried leaves without tearing them.' },
+          { type: 'image', src: 'tamil/palm.mp4', loop: true },
+          { type: 'text', title: '05. Material Simulation: Print', desc: 'A rigid, stamping interaction replicates the mechanical uniformity, precision, and repetition of the printing press.' },
+          { type: 'image', src: 'tamil/print.mp4', loop: true },
+          { type: 'text', title: '06. Material Simulation: Digital', desc: 'Instantaneous, fluid responsiveness highlights the scalability and complete lack of physical friction in pixel-based rendering.' },
+          { type: 'image', src: 'tamil/digital.mp4', loop: true },
+          { type: 'text', title: '07. Morphology & Phonetics', desc: 'An analytical view tracking the structural deformation of the glyph across eras, paired with its native audio pronunciation.' },
+          { type: 'image', src: 'tamil/morpho.mp4', loop: true },
+          { type: 'image', src: 'tamil/sound.mp4', loop: true },
+          { type: 'text', title: '08. Table Matrix', desc: 'An interactive grid that visually maps the intersections between vowels and consonants, revealing the underlying mathematical logic of the Tamil script.' },
+          { type: 'image', src: 'tamil/table.mp4', loop: true },
+          { type: 'live-card', src: 'tamil/Mac-04.webp', title: 'Tamil Digital Archive', desc: 'Experience the interactive, phonetic translation of material letterforms.', link: 'https://tamil-archival.netlify.app/' }
+        ]
+      },
+
+      'MISUNDERSTOOD Campaign': {
+        discipline: 'Campaign / Visual Communication',
+        role: 'Art Director',
+        brief: 'A visual communication campaign exploring how compound words distort literal meaning and shape perception.',
+        context: 'Compound words are linguistic collisions where two familiar meanings merge into a new, often unexpected identity. This campaign visualises these transformations, exposing the tension between literal interpretation and cultural meaning through surreal editorial posters.',
+        strategy: 'The core approach places real objects into impossible or symbolic contexts. The surreal meaning stems entirely from the mismatch between the object and the word. Visually, the system relies on clean compositions with a strong focal point and studio-like product photography lighting.',
+        execution: 'Anchored by huge, bold sans-serif typography where the word itself becomes the visual structure. The execution demands strong grid alignment, minimal visual noise, high-contrast flat colour backgrounds, central object placement, and the brand lockup ("MISUNDERSTOOD") consistently anchoring the bottom.',
+        content: [
+          { type: 'text', title: 'Logo Identity', desc: 'The campaign\'s visual identity is anchored by a brutalist typographic system that physically manifests the concept of linguistic distortion. By fracturing the nomenclature into a claustrophobic, disproportionate stack — scaling the prefix "MIS" to visibly overpower the root "UNDER/STOOD" — the logo forces a deliberate, mechanical reading. Rendered in a high-contrast industrial sans-serif, the mark abandons traditional aesthetics in favour of structural authority.' },
+          { type: 'image', src: 'Misunderstood/Logo-06.webp', size: 'half' },
+          { type: 'image', src: 'Misunderstood/Logo-Colourful.webp', size: 'half' },
+          { type: 'process-box', title: 'Typographic Construction', desc: 'Developing the brutalist typographic system. By fracturing the nomenclature and deliberately scaling the prefix "MIS" to overpower the root, the structure physically manifests linguistic distortion.', images: ['Misunderstood/Mis.webp'] },
+          { type: 'text', title: 'The Poster System', desc: 'Each poster isolates the tension between literal interpretation and contemporary semiotics. Anchored by the central brand mark, the series relies on colour blocking and deep cinematic lighting to bridge product photography with surrealist commentary.' },
+          { type: 'poster-grid', items: [
+            { src: 'Misunderstood/Poster01.webp', title: '01. BUTTERFLY', desc: 'A literal slab of butter with realistic wings. The layout physically breaks the word "BUTTER // FLY" across the grid horizon, acting as an introduction to linguistic illusion.' },
+            { src: 'Misunderstood/Poster02.webp', title: '02. BRAINWASH', desc: 'A human brain inside an industrial washing machine drum. The visual literalises the concept of ideological control and the systematic cleansing of individual thought.' },
+            { src: 'Misunderstood/Poster03.webp', title: '03. DEADLINE', desc: 'A hyper-sharp, glowing red boundary line cutting across the negative space, presenting a dark corporate satire on the modern anxiety of existential time constraints.' },
+            { src: 'Misunderstood/Poster04.webp', title: '04. BOOKWORM', desc: 'A highly rendered biological worm consuming classic library texts. The design utilises stark green contrast to explore themes of obsession and intellectual consumption.' },
+            { src: 'Misunderstood/Poster05.webp', title: '05. COPYCAT', desc: 'An infinite loop of a cat emerging from a heavy glass scanner. The deep, moody lighting setup critiques imitation culture and the loss of originality in a digital duplication era.' }
+          ]},
+          { type: 'text', title: 'Urban Campaign Extension', desc: 'High-contrast fly-posting showcasing the repetition and grid authority of the visual system out in the wild.' },
+          { type: 'image', src: 'Misunderstood/Mockup01.webp' },
+          { type: 'image', src: 'Misunderstood/Mockup02.webp' },
+          { type: 'image', src: 'Misunderstood/Mockup03.webp' },
+          { type: 'image', src: 'Misunderstood/Mockup04.webp' },
+          { type: 'image', src: 'Misunderstood/Mockup05.webp' }
+        ]
+      },
+
+      'Visual Archive': {
+        content: [
+          { type: 'split-archive',
+            leftTitle: 'Publicity Design',
+            rightTitle: 'Lens & Motion',
+            leftImages: ['pb/Poster-1.webp', 'pb/Poster-2.webp', 'pb/Poster-3.webp', 'pb/Poster-4.webp', 'pb/Poster-5.webp', 'pb/Poster-6.webp', 'pb/Poster-7.webp', 'pb/Poster-9.webp', 'pb/Poster-10.webp', 'pb/Poster-11.webp', 'pb/Poster-13.webp', 'pb/Poster-12.webp', 'pb/Poster-23.webp', 'pb/Poster-24.webp', 'pb/Poster-25.webp', 'pb/Poster-26.webp', 'pb/Poster-27.webp', 'pb/Poster-28.webp', 'pb/Poster-29.webp', 'pb/Poster-30.webp', 'pb/Poster-31.webp', 'pb/Poster-32.webp', 'pb/Poster-33.webp', 'pb/Poster-34.webp', 'pb/Poster-35.webp', 'pb/Poster-36.webp', 'pb/Poster-37.webp', 'pb/Poster-38.webp', 'pb/Poster-39.webp', 'pb/Poster-40.webp', 'pb/Poster-41.webp', 'pb/Poster-42.webp', 'pb/Poster-43.webp', 'pb/Poster-44.webp', 'pb/Poster-45.webp', 'pb/Poster-46.webp', 'pb/Poster-47.webp', 'pb/Poster-48.webp', 'pb/Poster-49.webp', 'pb/Poster-50.webp', 'pb/Poster-51.webp', 'pb/Poster-52.webp', 'pb/Poster-53.webp', 'pb/Poster-54.webp', 'pb/Poster-55.webp', 'pb/Poster-56.webp', 'pb/Poster-57.webp'],
+            rightImages: ['Dop.mp4', 'Photo-2.webp', 'Photo-1.webp', 'Photo-3.webp', 'Photo-4.webp', 'Photo-5.webp', 'Photo-6.webp', 'Photo-7.webp', 'Photo-9.webp', 'Photo-10.webp', 'Photo-11.webp', 'Photo-12.webp', 'Photo-13.webp', 'Photo-14.webp']
+          }
+        ]
+      }
+    };
+
+    // ─── DRAWER & CONTENT INJECTION ───
+    const drawer = document.getElementById('case-drawer');
+    const drawerClose = document.getElementById('drawer-close');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    // Attach About toggle logic
+    const csAboutToggle = document.getElementById('cs-about-toggle');
+    const csAboutContent = document.getElementById('cs-about-content');
+    if (csAboutToggle && csAboutContent) {
+      csAboutToggle.addEventListener('click', () => {
+        const isOpen = csAboutToggle.classList.toggle('open');
+        csAboutContent.classList.toggle('open');
+        csAboutToggle.innerHTML = isOpen ? 'About the Project <span>−</span>' : 'About the Project <span>+</span>';
+      });
+    }
+
+    function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('active'); }
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const projectTitle = btn.getAttribute('data-title');
+        const data = caseStudyData[projectTitle];
+        if (!data) return;
+
+        const isArchive = projectTitle === 'Visual Archive';
+        if (isArchive) {
+          drawer.classList.add('is-archive');
+        } else {
+          drawer.classList.remove('is-archive');
+          if (csAboutToggle && csAboutContent) {
+            csAboutToggle.classList.remove('open');
+            csAboutContent.classList.remove('open');
+            csAboutToggle.innerHTML = 'About the Project <span>+</span>';
+          }
+          document.getElementById('cs-title').innerText = projectTitle;
+          document.getElementById('cs-brief').innerText = data.brief;
+          document.getElementById('cs-discipline').innerText = data.discipline;
+          document.getElementById('cs-role').innerText = data.role;
+          if (data.recognition) { document.getElementById('cs-recognition').innerText = data.recognition; document.getElementById('cs-recognition-block').style.display = 'block'; } else { document.getElementById('cs-recognition-block').style.display = 'none'; }
+          document.getElementById('cs-context-text').innerText = data.context;
+          document.getElementById('cs-strategy-text').innerText = data.strategy;
+          document.getElementById('cs-execution-text').innerText = data.execution;
+          if (data.publication) { document.getElementById('cs-pub-text').innerText = data.publication; document.getElementById('cs-pub-block').style.display = 'block'; } else { document.getElementById('cs-pub-block').style.display = 'none'; }
+        }
+
+        const csGallery = document.getElementById('cs-gallery');
+        csGallery.innerHTML = '';
+        let processCount = 0;
+
+        if (data.content) {
+          data.content.forEach(block => {
+            if (block.type === 'split-archive') {
+              const wrapper = document.createElement('div');
+              wrapper.className = 'split-archive-wrap';
+
+              const leftPane = document.createElement('div');
+              leftPane.className = 'split-pane';
+              leftPane.innerHTML = `<h3 class="split-pane-title">${block.leftTitle}</h3>`;
+              
+              const rightPane = document.createElement('div');
+              rightPane.className = 'split-pane';
+              rightPane.innerHTML = `<h3 class="split-pane-title">${block.rightTitle}</h3>`;
+
+              const createItem = (src, i) => {
+                const div = document.createElement('div');
+                div.className = 'split-item';
+                const isVideo = src.match(/\.(mp4|webm|ogg)$/i);
+                const media = document.createElement(isVideo ? 'video' : 'img');
+                media.src = src; media.className = 'split-img';
+                if (isVideo) { media.autoplay = true; media.loop = true; media.muted = true; media.playsInline = true; } else { media.setAttribute('loading', 'lazy'); }
+                div.appendChild(media);
+                div.addEventListener('click', () => openLightbox(src));
+                return div;
+              };
+
+              block.leftImages.forEach((src, i) => leftPane.appendChild(createItem(src, i)));
+              block.rightImages.forEach((src, i) => rightPane.appendChild(createItem(src, i)));
+
+              const divider = document.createElement('div');
+              divider.className = 'split-divider';
+
+              wrapper.appendChild(leftPane);
+              wrapper.appendChild(divider);
+              wrapper.appendChild(rightPane);
+              csGallery.appendChild(wrapper);
+
+            } else if (block.type === 'text') {
+              const div = document.createElement('div');
+              div.className = 'cs-text-block';
+              div.innerHTML = `<h3 class="cs-block-title">${block.title}</h3><p class="cs-block-desc">${block.desc}</p>`;
+              csGallery.appendChild(div);
+            } else if (block.type === 'system-diagram') {
+              const div = document.createElement('div');
+              div.className = 'cs-text-block';
+              div.innerHTML = `<div class="glasgow-system-block"><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 01</span><div class="glasgow-system-cell__title">Structural Skeleton</div><div class="glasgow-system-cell__desc">A universal modular typographic system exclusively derived from Mackintosh geometry. Acts like a container, defines visual grammar across the city.</div></div><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 02</span><div class="glasgow-system-cell__title">District Data (FVS)</div><div class="glasgow-system-cell__desc">FVS tool generates distinct patterns directly from fieldwork photos. Each district injects its own density, spatial rhythm, and texture.</div></div><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 03</span><div class="glasgow-system-cell__title">Behaviour</div><div class="glasgow-system-cell__desc">Time of day influence, crowd density effect, environmental response acting upon the FVS generated patterns.</div></div></div>`;
+              csGallery.appendChild(div);
+            } else if (block.type === 'process-box') {
+              processCount++;
+              const div = document.createElement('div');
+              div.className = 'cs-process-box';
+              const toggleId = 'ptoggle-' + processCount;
+              const contentId = 'pcontent-' + processCount;
+              let html = `<span class="process-badge">Process Lab</span><button class="cs-process-toggle" id="${toggleId}">${block.title} <span>+</span></button><div class="cs-process-content" id="${contentId}"><div class="cs-process-inner"><p class="cs-block-desc" style="margin-top: 1rem;">${block.desc}</p>`;
+              if (block.images && block.images.length > 0) {
+                html += `<div class="cs-inner-grid" style="margin-top: 2rem;">`;
+                block.images.forEach(src => { html += `<div class="cs-media-wrapper" onclick="document.getElementById('lightbox-img').src='${src}'; document.getElementById('lightbox').classList.add('active');"><img src="${src}" class="cs-media" loading="lazy"></div>`; });
+                html += `</div>`;
+              }
+              if (block.desc2) html += `<p class="cs-block-desc" style="margin-top: 2rem;">${block.desc2}</p>`;
+              html += `</div></div>`;
+              div.innerHTML = html;
+              csGallery.appendChild(div);
+              setTimeout(() => {
+                const pBtn = document.getElementById(toggleId);
+                const pContent = document.getElementById(contentId);
+                pBtn.addEventListener('click', () => {
+                  const isPOpen = pBtn.classList.toggle('open');
+                  pContent.classList.toggle('open');
+                  pBtn.innerHTML = `${block.title} <span>${isPOpen ? '−' : '+'}</span>`;
+                });
+              }, 0);
+            } else if (block.type === 'image') {
+              const wrapper = document.createElement('div');
+              wrapper.className = 'cs-media-wrapper';
+              if (block.size === 'half') wrapper.classList.add('half-size');
+              const isVideo = block.src.match(/\.(mp4|webm|ogg)$/i);
+              const media = document.createElement(isVideo ? 'video' : 'img');
+              media.src = block.src;
+              media.className = 'cs-media';
+              if (!isVideo) media.setAttribute('loading', 'lazy');
+              if (isVideo) { media.playsInline = true; if (block.loop) { media.loop = true; media.muted = true; media.autoplay = true; media.controls = false; } else { media.controls = true; } } else { wrapper.addEventListener('click', () => openLightbox(block.src)); }
+              wrapper.appendChild(media);
+              csGallery.appendChild(wrapper);
+            } else if (block.type === 'grid') {
+              const gridDiv = document.createElement('div');
+              gridDiv.className = 'cs-inner-grid';
+              block.images.forEach(src => {
+                const isVideo = src.match(/\.(mp4|webm|ogg)$/i);
+                const wrapper = document.createElement('div');
+                wrapper.className = 'cs-media-wrapper';
+                const media = document.createElement(isVideo ? 'video' : 'img');
+                media.src = src;
+                media.className = 'cs-media';
+                if (!isVideo) media.setAttribute('loading', 'lazy');
+                if (isVideo) { media.controls = true; media.playsInline = true; wrapper.style.gridColumn = "1 / -1"; } else { wrapper.addEventListener('click', () => openLightbox(src)); }
+                wrapper.appendChild(media);
+                gridDiv.appendChild(wrapper);
+              });
+              csGallery.appendChild(gridDiv);
+            } else if (block.type === 'poster-grid') {
+              const gridDiv = document.createElement('div');
+              gridDiv.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:3vw;';
+              block.items.forEach(item => {
+                const wrap = document.createElement('div');
+                const imgWrap = document.createElement('div');
+                imgWrap.className = 'cs-media-wrapper';
+                imgWrap.style.marginBottom = '1.5rem';
+                imgWrap.innerHTML = `<img src="${item.src}" class="cs-media" loading="lazy">`;
+                imgWrap.addEventListener('click', () => openLightbox(item.src));
+                const textWrap = document.createElement('div');
+                textWrap.innerHTML = `<h4 style="font-family:var(--sans);font-size:1.2rem;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:0.5rem;letter-spacing:-0.01em;">${item.title}</h4><p style="font-family:var(--sans);font-size:1.05rem;color:#ccc;line-height:1.5;">${item.desc}</p>`;
+                wrap.appendChild(imgWrap);
+                wrap.appendChild(textWrap);
+                gridDiv.appendChild(wrap);
+              });
+              csGallery.appendChild(gridDiv);
+            } else if (block.type === 'live-card') {
+              const wrapper = document.createElement('div');
+              wrapper.className = 'cs-live-card';
+              wrapper.innerHTML = `<img src="${block.src}" alt="${block.title}" class="cs-media" loading="lazy" style="cursor:default;"><div class="live-card-tab"><div class="live-card-info"><h4>${block.title}</h4><p>${block.desc}</p></div><a href="${block.link}" target="_blank" class="live-btn-primary">Visit Site ↗</a></div>`;
+              csGallery.appendChild(wrapper);
+            } else if (block.type === 'embed') {
+              const wrapper = document.createElement('div');
+              wrapper.style.cssText = 'width:100%; margin:2vw 0;';
+              wrapper.innerHTML = block.code;
+              csGallery.appendChild(wrapper);
+            }
+          });
+        }
+
+        drawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('drawer-scroll-area').scrollTo(0, 0);
+      });
+    });
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+      drawer.querySelectorAll('video').forEach(v => v.pause());
+    }
+    drawerClose.addEventListener('click', closeDrawer);
+    document.getElementById('drawer-logo').addEventListener('click', (e) => { e.preventDefault(); closeDrawer(); });
+
+    // ─── SCROLL ANIMATIONS ───
+    gsap.utils.toArray('.cv-anim').forEach(block => {
+      gsap.from(block, { scrollTrigger: { trigger: block, start: 'top 85%' }, y: 40, opacity: 0, duration: 1, ease: "power3.out" });
+    });
+  });
+</script>
+</body>
+</html>
