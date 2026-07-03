@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sakthi AK</title>
 
-<!-- Favicon -->
 <link rel="icon" href="icon.webp" type="image/png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,12 +27,19 @@
   }
 
   /* ─── BASE, RESET & CUSTOM CURSOR ─── */
-  * { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   ::selection { background: #fff; color: #000; }
   ::-webkit-scrollbar { width: 6px; background: #000; }
   ::-webkit-scrollbar-thumb { background: #444; border-radius: 0; }
+  
+  /* Prevent scroll when drawer open */
+  html.no-scroll, body.no-scroll { overflow: hidden !important; height: 100vh; }
+  
   html { scroll-behavior: smooth; background: var(--bg); color: var(--text); overflow-x: hidden; }
   body { font-family: var(--sans); font-size: 16px; -webkit-font-smoothing: antialiased; font-weight: 500; position: relative; }
+
+  /* Only hide default cursor IF custom cursor successfully loaded and initialized via JS */
+  html.has-custom-cursor * { cursor: none !important; }
 
   /* Dynamic Custom Cursor */
   .custom-cursor {
@@ -44,11 +50,12 @@
     background-color: #fff;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 100000;
+    z-index: 1000001; /* Bumped to sit above lightbox */
     border: 0px solid transparent;
     transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), background-color 0.25s var(--ease), border 0.25s var(--ease);
     mix-blend-mode: difference;
     will-change: transform;
+    opacity: 0; /* Hidden until mouse moves */
   }
   .custom-cursor.hover {
     width: 50px; height: 50px;
@@ -76,7 +83,16 @@
   .hero { 
     min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
     padding: 8rem 4vw 4vw; position: relative; overflow: hidden; 
-    background: url('arrow.webp') center/cover no-repeat;
+  }
+  
+  /* Extracted arrow into an overlay to preserve PNG composition correctly */
+  .hero-arrow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('arrow.webp') center/contain no-repeat;
+    pointer-events: none; /* Let clicks pass through to the dropdown */
+    z-index: 1;
   }
   
   /* Hero-Specific Grid Lines */
@@ -84,7 +100,7 @@
     position: absolute;
     background: rgba(255, 255, 255, 0.08);
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     opacity: 0;
     transition: opacity 0.5s ease;
     will-change: transform;
@@ -122,11 +138,9 @@
 
   .portfolio-grid { padding: 0 4vw; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4vw 2vw; }
   .grid-item { position: relative; display: block; width: 100%; transform: translateY(0); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); will-change: opacity, transform; }
-  .grid-item.featured { grid-column: 1 / -1; }
-  .grid-item.featured .grid-img { height: 100%; max-height: 50vh; object-fit: cover; object-position: center; }
   .grid-item.hide { display: none; }
   .grid-item.show { animation: fadeIn 0.8s var(--ease) forwards; }
-  .grid-img { width: 100%; height: auto; display: block; background: #111; transition: transform 0.8s var(--ease); border-radius: 2px; will-change: transform; }
+  .grid-img { width: 100%; height: auto; max-height: 50vh; object-fit: cover; object-position: center; display: block; background: #111; transition: transform 0.8s var(--ease); border-radius: 2px; will-change: transform; }
   .grid-item:hover .grid-img { transform: scale(1.03); }
 
   /* BADGES & BLINKING DOT */
@@ -157,8 +171,7 @@
   }
 
   .grid-info { margin-top: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
-  .grid-title { font-family: var(--sans); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; color: #fff; line-height: 1; transition: color 0.4s var(--ease); }
-  .featured .grid-title { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .grid-title { font-family: var(--sans); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; line-height: 1; transition: color 0.4s var(--ease); }
   .grid-tag { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 
   .glasgow-placeholder { width: 100%; height: 50vh; background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; border-radius: 2px; transition: transform 0.8s var(--ease); position: relative; overflow: hidden; }
@@ -209,8 +222,8 @@
   .footer-cta:hover { opacity: 0.5; }
   .footer-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-top: 1px solid var(--border); padding-top: 2rem; }
   .socials { display: flex; gap: 1.5rem; justify-content: center; }
-  .socials a { color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); }
-  .socials a:hover { opacity: 0.5; }
+  .footer-link { color: var(--muted); text-decoration: none; transition: opacity 0.4s var(--ease), color 0.4s var(--ease); }
+  .footer-link:hover { opacity: 0.8; color: #fff; }
   .footer-bar span:last-child { text-align: right; }
 
   /* ─── CASE STUDY DRAWER ─── */
@@ -220,15 +233,17 @@
   .drawer-nav { position: sticky; top: 0; width: 100%; padding: 1.5rem 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 9995; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
   .drawer-close { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #000; background: #fff; border: none; padding: 0.6rem 1.5rem; transition: opacity 0.4s var(--ease); border-radius: 2px; }
   .drawer-close:hover { opacity: 0.7; }
-  .cs-body { padding: 6rem 4vw 10rem; max-width: 1400px; margin: 0 auto; }
+  .cs-body { padding: 4rem 4vw 10rem; max-width: 1400px; margin: 0 auto; }
   
   /* Archive specific drawer styling (Split View) */
   .case-drawer.is-archive #drawer-scroll-area { overflow: hidden; }
-  .case-drawer.is-archive .cs-header { display: none; }
+  .case-drawer.is-archive .cs-header, .case-drawer.is-archive .cs-cover-wrap { display: none; }
   .case-drawer.is-archive .cs-body { padding: 0; max-width: 100%; height: calc(100vh - 80px); display: flex; flex-direction: column; }
   .case-drawer.is-archive .cs-gallery { height: 100%; gap: 0; }
 
   /* Standard drawer contents */
+  .cs-cover-wrap { width: 100%; height: 60vh; border-radius: 2px; overflow: hidden; margin-bottom: 3rem; background: #111; display: none; }
+  .cs-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cs-header { margin-bottom: 2rem; text-align: left; }
   .cs-title-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2rem; margin-bottom: 1rem; }
   .cs-title { font-family: var(--sans); font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: -0.02em; }
@@ -236,8 +251,10 @@
   .cs-meta-grid { display: flex; gap: 4rem; border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 0; flex-wrap: wrap; }
   .cs-meta-item span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem; }
   .cs-meta-item p { font-size: 1rem; color: #fff; font-weight: 600; font-family: var(--sans); text-transform: uppercase; }
+  
+  .cs-tools-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-  .cs-about-container { width: 100%; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .cs-about-container { width: 100%; border-bottom: 1px solid var(--border); margin-bottom: 2rem; margin-top: 2rem; }
   .cs-about-toggle { width: 100%; background: none; border: none; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: #fff; transition: color 0.4s var(--ease); }
   .cs-about-toggle:hover { color: var(--muted); }
   .cs-about-toggle span { font-family: var(--mono); font-weight: 300; display: inline-block; }
@@ -313,7 +330,7 @@
   .lightbox.active { opacity: 1; pointer-events: auto; }
   .lightbox-img { max-width: 95vw; max-height: 95vh; object-fit: contain; transform: scale(0.95); transition: transform 0.6s var(--ease); }
   .lightbox.active .lightbox-img { transform: scale(1); }
-  .lightbox-close { position: absolute; top: 2rem; right: 4vw; color: #000; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fff; border: none; padding: 0.8rem 2rem; border-radius: 50px; transition: opacity 0.4s var(--ease); }
+  .lightbox-close { position: absolute; top: 2rem; right: 4vw; color: #000; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fff; border: none; padding: 0.8rem 2rem; border-radius: 50px; transition: opacity 0.4s var(--ease); z-index: 100001; }
   .lightbox-close:hover { opacity: 0.7; }
 
   /* ─── RESPONSIVE ─── */
@@ -348,7 +365,6 @@
 </head>
 <body>
 
-<!-- Dynamic Custom Cursor -->
 <div class="custom-cursor" id="custom-cursor"></div>
 
 <div class="noise-bg"></div>
@@ -364,14 +380,16 @@
     <a href="#work" class="nav-link">Work</a>
     <a href="#about" class="nav-link">Profile</a>
     <a href="#contact" class="nav-link">Contact</a>
+    <a href="resume.pdf" download class="nav-link">Resume</a>
   </div>
 </nav>
 
 <section class="hero" id="top">
   
-  <!-- Hero-Only Grid Lines -->
   <div class="hero-grid-x" id="hero-grid-x"></div>
   <div class="hero-grid-y" id="hero-grid-y"></div>
+  
+  <div class="hero-arrow"></div>
 
   <div class="hero-center-content">
     <h1 class="main-hero-text">
@@ -407,8 +425,7 @@
   </div>
 
   <div class="portfolio-grid" id="portfolio-grid">
-    <!-- 1. MML Rebrand -->
-    <div class="grid-item featured open-modal-btn" data-category="branding,web" data-title="MML Rebrand">
+    <div class="grid-item open-modal-btn" data-category="branding,web" data-title="MML Rebrand">
       <div class="item-badge case-study">Case Study</div>
       <img src="mml/mml-02.webp" alt="MML Rebrand" class="grid-img">
       <div class="grid-info">
@@ -417,8 +434,7 @@
       </div>
     </div>
 
-    <!-- 2. Tamil Archive -->
-    <div class="grid-item featured open-modal-btn" data-category="web,branding" data-title="Tamil Material Archive">
+    <div class="grid-item open-modal-btn" data-category="web,branding" data-title="Tamil Material Archive">
       <div class="item-badge case-study">Case Study</div>
       <img src="tamil/Cover.webp" alt="Tamil Archive" class="grid-img">
       <div class="grid-info">
@@ -427,8 +443,7 @@
       </div>
     </div>
 
-    <!-- 3. Misunderstood -->
-    <div class="grid-item featured open-modal-btn" data-category="campaign,branding" data-title="MISUNDERSTOOD Campaign">
+    <div class="grid-item open-modal-btn" data-category="campaign,branding" data-title="MISUNDERSTOOD Campaign">
       <div class="item-badge case-study">Case Study</div>
       <img src="Misunderstood/Mockup01.webp" alt="MISUNDERSTOOD Campaign" class="grid-img">
       <div class="grid-info">
@@ -437,8 +452,7 @@
       </div>
     </div>
 
-    <!-- 4. Glasgow Living Identity System -->
-    <div class="grid-item featured open-modal-btn" data-category="branding,web" data-title="Glasgow Living Identity System">
+    <div class="grid-item open-modal-btn" data-category="branding,web" data-title="Glasgow Living Identity System">
       <div class="item-badge in-progress">MA Project · In Progress</div>
       <img src="city2.webp" alt="Glasgow Living Identity System" class="grid-img">
       <div class="grid-info">
@@ -447,14 +461,12 @@
       </div>
     </div>
 
-    <!-- Visual Archive Button Trigger -->
     <div class="archive-trigger-block open-modal-btn" data-category="archive" data-title="Visual Archive">
       <button class="archive-btn">Explore Visual Archive</button>
     </div>
   </div>
 </section>
 
-<!-- ─── PROFILE ─── -->
 <section id="about" class="about">
   <h2 class="about__title">Profile</h2>
   <div class="about__container">
@@ -539,14 +551,16 @@
   <div class="footer-bar">
     <span>© Sakthi AK 2026</span>
     <div class="socials">
-      <a href="https://www.linkedin.com/in/sakthi-ak-943b40350/" target="_blank">LinkedIn</a>
-      <a href="https://www.instagram.com/sakthi.a.k_designs/" target="_blank">Instagram</a>
+      <a href="https://www.linkedin.com/in/sakthi-ak-943b40350/" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="https://www.instagram.com/sakthi.a.k_designs/" target="_blank" class="footer-link">Instagram</a>
     </div>
-    <span>sakthiak1906@gmail.com<br>+44 7818 003283</span>
+    <span>
+      <a href="mailto:sakthiak1906@gmail.com" class="footer-link">sakthiak1906@gmail.com</a><br>
+      <a href="tel:+447818003283" class="footer-link">+44 7818 003283</a>
+    </span>
   </div>
 </footer>
 
-<!-- ─── CASE STUDY DRAWER ─── -->
 <div class="case-drawer" id="case-drawer">
   <div class="drawer-nav">
     <a href="#" class="logo" id="drawer-logo"><img src="logo.webp" alt="Sakthi AK" class="nav-logo"></a>
@@ -554,13 +568,21 @@
   </div>
   <div id="drawer-scroll-area">
     <div class="cs-body">
-      <!-- Standard header (Hidden during Split Archive view) -->
+      
+      <div class="cs-cover-wrap" id="cs-cover-wrap">
+        <img id="cs-cover-img" src="" alt="Cover Image" class="cs-cover-img">
+      </div>
+
       <div class="cs-header" id="cs-header">
         <h1 class="cs-title" id="cs-title">Project Title</h1>
         <p class="cs-brief" id="cs-brief">One line description of the project goes here.</p>
         <div class="cs-meta-grid">
           <div class="cs-meta-item"><span>Discipline</span><p id="cs-discipline">Branding / Web</p></div>
           <div class="cs-meta-item"><span>Role</span><p id="cs-role">Art Director</p></div>
+          <div class="cs-meta-item" id="cs-tools-container" style="display:none;">
+            <span>Tools</span>
+            <div class="cs-tools-list" id="cs-tools"></div>
+          </div>
           <div class="cs-meta-item" id="cs-recognition-block" style="display:none;"><span>Recognition</span><p id="cs-recognition">Award Name</p></div>
         </div>
         <div class="cs-about-container">
@@ -586,13 +608,31 @@
   document.addEventListener("DOMContentLoaded", () => {
     gsap.registerPlugin(ScrollTrigger);
 
+    // ─── TOOL SVG LOGO HELPER ───
+    const getToolBadge = (tool) => {
+      let svg = '';
+      const t = tool.toLowerCase();
+      if (t.includes('figma')) svg = `<svg width="12" height="12" viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 33.7467 14.7467 38 9.5 38C4.25329 38 0 33.7467 0 28.5C0 23.2533 4.25329 19 9.5 19L19 19V28.5Z" fill="#0ACF83"/><path d="M0 9.5C0 4.25329 4.25329 0 9.5 0L19 0V19L9.5 19C4.25329 19 0 14.7467 0 9.5Z" fill="#F24E1E"/><path d="M38 9.5C38 14.7467 33.7467 19 28.5 19L19 19V0L28.5 0C33.7467 0 38 4.25329 38 9.5Z" fill="#FF7262"/><path d="M38 28.5C38 23.2533 33.7467 19 28.5 19L19 19V38L28.5 38C33.7467 38 38 33.7467 38 28.5Z" fill="#1ABCFE"/><path d="M9.5 57C14.7467 57 19 52.7467 19 47.5V38L9.5 38C4.25329 38 0 42.2533 0 47.5C0 52.7467 4.25329 57 9.5 57Z" fill="#11CE36"/></svg>`;
+      else if (t.includes('illustrator')) svg = `<div style="width:12px;height:12px;background:#330000;color:#FF9A00;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ai</div>`;
+      else if (t.includes('photoshop')) svg = `<div style="width:12px;height:12px;background:#001E36;color:#31A8FF;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ps</div>`;
+      else if (t.includes('indesign')) svg = `<div style="width:12px;height:12px;background:#190036;color:#FF3366;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Id</div>`;
+      else if (t.includes('after effects')) svg = `<div style="width:12px;height:12px;background:#00005B;color:#9999FF;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ae</div>`;
+      else svg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+      return `<span style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);padding:0.3rem 0.7rem;border-radius:50px;font-size:0.75rem;">${svg} ${tool}</span>`;
+    };
+
     // ─── DYNAMIC CUSTOM CURSOR ───
     const cursor = document.getElementById('custom-cursor');
     // Using GSAP quickTo for buttery smooth cursor tracking
     let xTo = gsap.quickTo(cursor, "x", {duration: 0.15, ease: "power3"}),
         yTo = gsap.quickTo(cursor, "y", {duration: 0.15, ease: "power3"});
 
+    // Safe cursor initialization: Only hide default cursor when custom cursor successfully fires
     window.addEventListener("mousemove", e => {
+      if (!document.documentElement.classList.contains('has-custom-cursor')) {
+        document.documentElement.classList.add('has-custom-cursor');
+        cursor.style.opacity = 1;
+      }
       xTo(e.clientX);
       yTo(e.clientY);
     });
@@ -722,8 +762,10 @@
     const caseStudyData = {
 
       'Glasgow Living Identity System': {
+        cover: 'city2.webp',
         discipline: 'Generative Identity',
         role: 'Designer & Researcher',
+        tools: ['p5.js', 'Illustrator', 'Figma'],
         brief: 'Exploring how a static city identity can be replaced with a living, generative system reflecting Glasgow’s spatial structure, architectural DNA, and changing behavioural conditions.',
         context: 'Instead of designing a single fixed logo for Glasgow, I created a custom modular typeface entirely for Glasgow, exclusively constructed from Mackintosh architectural designs found all over the city. This custom typography serves as the universal structural skeleton common across the entire city identity. Meanwhile, a custom Flexible Visual System (FVS) tool is used to derive dynamic patterns and behaviours directly from structural design elements captured in research trip photographs.',
         strategy: 'The identity is built as a fixed structural skeleton (universal custom Mackintosh-derived typeface), a variable content layer (patterns generated from fieldwork data via FVS), and a contextual behaviour layer (time, crowd, weather). The system does not design logos in the traditional sense — it generates them through rules.',
@@ -745,8 +787,10 @@
       },
 
       'MML Rebrand': {
+        cover: 'mml/mml-02.webp',
         discipline: 'Identity System / Experiential Design',
         role: 'Conceptualization, Designing, Prototyping, Coding, Testing',
+        tools: ['Illustrator','Photoshop', 'Figma', 'WebGL', 'Three.js'],
         recognition: 'Voted "Most Innovative" Project',
         brief: 'A radical rebrand for the Marx Memorial Library: fusing archival legacy, a radio analogy, and spatial-digital ecosystems to make radical history audible again.',
         context: 'The Marx Memorial Library (MML) was rich with working-class history but physically cluttered, inadvertently acting as a gatekeeper. First visit revealed dense Lenin/Marx imagery and limited navigation overshadowing broader narratives of collective action.',
@@ -786,8 +830,10 @@
       },
 
       'Tamil Material Archive': {
+        cover: 'tamil/Cover.webp',
         discipline: 'Web & Publication Design',
         role: 'Researcher & Designer',
+        tools: ['Photoshop','Illustrator','InDesign', 'Figma', 'Web Development'],
         brief: 'An interactive educational platform and publication exploring the material evolution of the Tamil script.',
         context: 'Language is often treated as stable, but its form is shaped by materials. This project reframes preservation as translation — examining how Tamil letterforms evolve across stone, palm leaf, print, and digital mediums while phonetics remain consistent.',
         strategy: 'Developed a Codex Index System classifying glyphs by material stage rather than chronology. Integrated a Phonetic Mapping system to ensure sound remains a visually documented component of the archive.',
@@ -828,8 +874,10 @@
       },
 
       'MISUNDERSTOOD Campaign': {
+        cover: 'Misunderstood/Mockup01.webp',
         discipline: 'Campaign / Visual Communication',
         role: 'Art Director',
+        tools: ['Photoshop', 'Illustrator'],
         brief: 'A visual communication campaign exploring how compound words distort literal meaning and shape perception.',
         context: 'Compound words are linguistic collisions where two familiar meanings merge into a new, often unexpected identity. This campaign visualises these transformations, exposing the tension between literal interpretation and cultural meaning through surreal editorial posters.',
         strategy: 'The core approach places real objects into impossible or symbolic contexts. The surreal meaning stems entirely from the mismatch between the object and the word. Visually, the system relies on clean compositions with a strong focal point and studio-like product photography lighting.',
@@ -874,6 +922,8 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxClose = document.getElementById('lightbox-close');
+    const csCoverWrap = document.getElementById('cs-cover-wrap');
+    const csCoverImg = document.getElementById('cs-cover-img');
 
     // Attach About toggle logic
     const csAboutToggle = document.getElementById('cs-about-toggle');
@@ -907,10 +957,30 @@
             csAboutContent.classList.remove('open');
             csAboutToggle.innerHTML = 'About the Project <span>+</span>';
           }
+          
+          // Inject Cover Image
+          if (data.cover) {
+            csCoverImg.src = data.cover;
+            csCoverWrap.style.display = 'block';
+          } else {
+            csCoverWrap.style.display = 'none';
+          }
+
           document.getElementById('cs-title').innerText = projectTitle;
           document.getElementById('cs-brief').innerText = data.brief;
           document.getElementById('cs-discipline').innerText = data.discipline;
           document.getElementById('cs-role').innerText = data.role;
+          
+          // Inject Tools list 
+          const toolsContainer = document.getElementById('cs-tools-container');
+          const toolsList = document.getElementById('cs-tools');
+          if (data.tools && data.tools.length > 0) {
+            toolsList.innerHTML = data.tools.map(tool => getToolBadge(tool)).join('');
+            toolsContainer.style.display = 'block';
+          } else {
+            toolsContainer.style.display = 'none';
+          }
+
           if (data.recognition) { document.getElementById('cs-recognition').innerText = data.recognition; document.getElementById('cs-recognition-block').style.display = 'block'; } else { document.getElementById('cs-recognition-block').style.display = 'none'; }
           document.getElementById('cs-context-text').innerText = data.context;
           document.getElementById('cs-strategy-text').innerText = data.strategy;
@@ -1054,14 +1124,16 @@
         }
 
         drawer.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        document.documentElement.classList.add('no-scroll');
+        document.body.classList.add('no-scroll');
         document.getElementById('drawer-scroll-area').scrollTo(0, 0);
       });
     });
 
     function closeDrawer() {
       drawer.classList.remove('open');
-      document.body.style.overflow = '';
+      document.documentElement.classList.remove('no-scroll');
+      document.body.classList.remove('no-scroll');
       drawer.querySelectorAll('video').forEach(v => v.pause());
     }
     drawerClose.addEventListener('click', closeDrawer);
