@@ -351,7 +351,7 @@
   @media (max-width: 900px) {
     .nav-right { display: none; }
     .about__container { grid-template-columns: 1fr; }
-    .about__image-wrap { order: -1; max-width: 400px; }
+    .about__image-wrap { display: none !important; } /* Hidden entirely on mobile */
     .cv-grid { grid-template-columns: 1fr; }
     .cv-col { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 0; }
     .cv-col:last-child { border-bottom: none; padding-left: 0; }
@@ -360,6 +360,10 @@
     .live-card-tab { flex-direction: column; text-align: left; align-items: flex-start; }
     .footer-bar { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
     .footer-bar span:last-child { text-align: center; }
+    
+    /* Disable custom cursor entirely on mobile devices */
+    .custom-cursor { display: none !important; }
+    html.has-custom-cursor * { cursor: auto !important; }
   }
 </style>
 </head>
@@ -629,6 +633,9 @@
 
     // Safe cursor initialization: Only hide default cursor when custom cursor successfully fires
     window.addEventListener("mousemove", e => {
+      // Prevent custom cursor logic on mobile devices
+      if (window.innerWidth <= 900) return; 
+
       if (!document.documentElement.classList.contains('has-custom-cursor')) {
         document.documentElement.classList.add('has-custom-cursor');
         cursor.style.opacity = 1;
@@ -639,11 +646,13 @@
 
     // Handle cursor hover states dynamically across all interactive elements
     document.addEventListener('mouseover', (e) => {
+      if (window.innerWidth <= 900) return; // Prevent logic on mobile
       if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
         cursor.classList.add('hover');
       }
     });
     document.addEventListener('mouseout', (e) => {
+      if (window.innerWidth <= 900) return; // Prevent logic on mobile
       if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
         cursor.classList.remove('hover');
       }
