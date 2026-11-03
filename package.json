@@ -1,0 +1,11 @@
+{
+  "name": "sakthi-portfolio",
+  "private": true,
+  "scripts": {
+    "images": "node scripts/build-images.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/serve.mjs",
+    "all": "npm run images && npm run build && npm run check"
+  }
+}

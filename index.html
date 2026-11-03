@@ -2,1157 +2,761 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakthi AK</title>
-
-<link rel="icon" href="icon.webp" type="image/png">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakthi</title>
+<meta name="description" content="Portfolio of Sakthi AK: Misunderstood, Tamil Material Archive, IN5NITE Expressions (Glasgow) and the Marx Memorial Library rebrand.">
+<meta name="theme-color" id="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://sakthiak.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sakthi AK — Graphic Designer">
+<meta property="og:description" content="Portfolio of Sakthi AK: Misunderstood, Tamil Material Archive, IN5NITE Expressions (Glasgow) and the Marx Memorial Library rebrand.">
+<meta property="og:url" content="https://sakthiak.com/">
+<script>try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<link rel="icon" id="favicon" type="image/png" sizes="256x256" href="assets/img/favicon-light.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Poppins:ital,wght@0,400;0,500;1,400;1,500&family=Abril+Fatface&family=Bungee+Shade&family=Cinzel:wght@700&family=Creepster&family=Frijole&family=Monoton&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,900&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-<style>
-  :root {
-    --bg: #000000;
-    --text: #ffffff;
-    --muted: #888888;
-    --border: rgba(255, 255, 255, 0.15);
-    --accent: #ffffff;
-    --sans: 'Gotham', sans-serif;
-    --mono: 'DM Mono', monospace;
-    --poppins: 'Poppins', sans-serif;
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* ─── BASE, RESET & CUSTOM CURSOR ─── */
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: #fff; color: #000; }
-  ::-webkit-scrollbar { width: 6px; background: #000; }
-  ::-webkit-scrollbar-thumb { background: #444; border-radius: 0; }
-  
-  /* Prevent scroll when drawer open */
-  html.no-scroll, body.no-scroll { overflow: hidden !important; height: 100vh; }
-  
-  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); overflow-x: hidden; }
-  body { font-family: var(--sans); font-size: 16px; -webkit-font-smoothing: antialiased; font-weight: 500; position: relative; }
-
-  /* Only hide default cursor IF custom cursor successfully loaded and initialized via JS */
-  html.has-custom-cursor * { cursor: none !important; }
-
-  /* Dynamic Custom Cursor */
-  .custom-cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 10px; height: 10px;
-    margin-top: -5px; margin-left: -5px;
-    background-color: #fff;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1000001; /* Bumped to sit above lightbox */
-    border: 0px solid transparent;
-    transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), background-color 0.25s var(--ease), border 0.25s var(--ease);
-    mix-blend-mode: difference;
-    will-change: transform;
-    opacity: 0; /* Hidden until mouse moves */
-  }
-  .custom-cursor.hover {
-    width: 50px; height: 50px;
-    margin-top: -25px; margin-left: -25px;
-    background-color: rgba(255, 255, 255, 0.15); 
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    mix-blend-mode: difference;
-  }
-
-  /* ─── VERY SUBTLE STATIC NOISE ─── */
-  .noise-bg {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999; opacity: 0.025;
-    background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="3" numOctaves="1" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
-  }
-
-  /* ─── NAVIGATION ─── */
-  nav { position: fixed; top: 0; width: 100%; padding: 2rem 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 100; mix-blend-mode: difference; }
-  .nav-logo { height: 58px; width: auto; display: block; }
-  .nav-right { display: flex; gap: 3rem; align-items: center; }
-  .nav-link { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); }
-  .nav-link:hover { opacity: 0.5; }
-  .magnetic-wrap { display: inline-block; padding: 1rem; }
-
-  /* ─── HERO & LOCALIZED GRID ─── */
-  .hero { 
-    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
-    padding: 8rem 4vw 4vw; position: relative; overflow: hidden; 
-  }
-  
-  /* Extracted arrow into an overlay to preserve PNG composition correctly */
-  .hero-arrow {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: url('arrow.webp') center/contain no-repeat;
-    pointer-events: none; /* Let clicks pass through to the dropdown */
-    z-index: 1;
-  }
-  
-  /* Hero-Specific Grid Lines */
-  .hero-grid-x, .hero-grid-y {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.08);
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    will-change: transform;
-  }
-  .hero-grid-x { top: 0; left: 0; width: 100%; height: 1px; }
-  .hero-grid-y { top: 0; left: 0; width: 1px; height: 100%; }
-
-  .hero-center-content { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.2rem; z-index: 10; flex-wrap: wrap; position: relative; }
-  
-  .main-hero-text { font-family: var(--sans); font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: 0; color: #fff; margin: 0; display: flex; align-items: center; gap: 0.4rem; }
-  .crazy-container { display: inline-block; width: 3.6em; text-align: center; color: #fff; white-space: nowrap; }
-  .crazy-char { display: inline-block; }
-
-  /* Dropdown */
-  .custom-select-wrapper { position: relative; font-family: var(--poppins); z-index: 20; }
-  .custom-select-trigger { background: #ffffff; color: #000000; padding: 0.5rem 1rem; border-radius: 6px; font-size: clamp(1rem, 1.5vw, 1.4rem); font-style: italic; font-weight: 500; display: flex; align-items: center; justify-content: space-between; min-width: 240px; cursor: pointer; transition: background 0.3s ease; }
-  .custom-select-trigger:hover { background: #c6c6c6; }
-  .dropdown-arrow { font-size: 0.7rem; font-style: normal; transition: transform 0.3s var(--ease); }
-  .custom-select-wrapper.active .dropdown-arrow { transform: rotate(180deg); }
-  .custom-select-options { position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; background: #ffffff; border-radius: 6px; overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.4s var(--ease), opacity 0.3s ease; z-index: 20; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-  .custom-select-wrapper.active .custom-select-options { max-height: 300px; opacity: 1; }
-  .custom-option { padding: 0.8rem 1rem; color: #333; font-size: 0.9rem; font-style: normal; transition: background 0.2s ease, color 0.2s ease; border-bottom: 1px solid #eee; }
-  .custom-option:last-child { border-bottom: none; }
-  .custom-option:hover { background: #b9b9b9; color: #000; }
-
-  .scroll-indicator { position: absolute; bottom: 3rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; transition: color 0.3s ease; z-index: 10; }
-  .scroll-indicator:hover { color: #fff; }
-  .scroll-arrow { display: inline-block; animation: bounce 2s infinite var(--ease); }
-
-  /* ─── WORKS SECTION ─── */
-  .works-section { padding: 8rem 0; border-top: 1px solid var(--border); }
-  .filter-row { padding: 0 4vw 4rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .fpill { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.6rem 1.4rem; border-radius: 100px; transition: color 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease); }
-  .fpill:hover, .fpill.on { color: #000; background: #fff; border-color: #fff; }
-
-  .portfolio-grid { padding: 0 4vw; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4vw 2vw; }
-  .grid-item { position: relative; display: block; width: 100%; transform: translateY(0); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); will-change: opacity, transform; }
-  .grid-item.hide { display: none; }
-  .grid-item.show { animation: fadeIn 0.8s var(--ease) forwards; }
-  .grid-img { width: 100%; height: auto; max-height: 50vh; object-fit: cover; object-position: center; display: block; background: #111; transition: transform 0.8s var(--ease); border-radius: 2px; will-change: transform; }
-  .grid-item:hover .grid-img { transform: scale(1.03); }
-
-  /* BADGES & BLINKING DOT */
-  .item-badge { position: absolute; top: 1.5rem; left: 1.5rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); color: #fff; font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.4rem 0.8rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.15); z-index: 10; }
-  .item-badge.case-study { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
-  
-  .item-badge.in-progress { 
-    background: rgba(255, 255, 255, 0.111); 
-    color: var(--accent); 
-    border-color: rgba(255, 255, 255, 0.5); 
-    font-weight: 600; 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-  }
-  .item-badge.in-progress::before {
-    content: '';
-    display: block;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background-color: #00ff00;
-    box-shadow: 0 0 8px #00ff00;
-    animation: blinkDot 1.2s infinite alternate ease-in-out;
-  }
-  @keyframes blinkDot {
-    from { opacity: 1; transform: scale(1); }
-    to { opacity: 0.3; transform: scale(0.8); }
-  }
-
-  .grid-info { margin-top: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
-  .grid-title { font-family: var(--sans); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; line-height: 1; transition: color 0.4s var(--ease); }
-  .grid-tag { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-
-  .glasgow-placeholder { width: 100%; height: 50vh; background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; border-radius: 2px; transition: transform 0.8s var(--ease); position: relative; overflow: hidden; }
-  .glasgow-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(245,166,35,0.06) 39px, rgba(245,166,35,0.06) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(245,166,35,0.06) 39px, rgba(245,166,35,0.06) 40px); }
-  .glasgow-placeholder-text { font-family: var(--mono); font-size: clamp(2rem, 6vw, 6rem); font-weight: 800; color: rgba(255, 255, 255, 0.25); text-transform: uppercase; letter-spacing: -0.02em; position: relative; z-index: 1; text-align: center; line-height: 0.9; }
-  .glasgow-placeholder-sub { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.5); position: relative; z-index: 1; }
-  .grid-item:hover .glasgow-placeholder { transform: scale(1.02); }
-
-  /* ─── VISUAL ARCHIVE BUTTON TRIGGER ─── */
-  .archive-trigger-block { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; padding: 6rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
-  .archive-btn { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); padding: 1rem 3rem; border-radius: 100px; transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease); }
-  .archive-trigger-block:hover .archive-btn { background: #fff; color: #000; border-color: #fff; transform: translateY(-2px); }
-
-  /* ─── ABOUT / CV / FOOTER ─── */
-  .about { padding: 10rem 4vw; border-top: 1px solid var(--border); }
-  .about__title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 4rem; }
-  .about__container { display: grid; grid-template-columns: 2fr 1fr; gap: 6vw; align-items: start; margin-bottom: 8rem; }
-  .about__bio { font-family: var(--sans); font-size: clamp(1.1rem, 1.2vw, 2rem); line-height: 1.45; font-weight: 500; color: var(--muted); }
-  .about__bio strong { font-weight: 700; color: #fff; }
-  .availability-tag { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #4caf50; border: 1px solid rgba(76,175,80,0.4); border-radius: 50px; padding: 0.4rem 1rem; margin-top: 2rem; }
-  .about__image-wrap { width: 120%; position: relative; overflow: hidden; background: transparent; transform: translateY(-6rem) translateX(-3rem); }
-  .about__image { width: 100%; height: auto; display: block; }
-  .cv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .cv-col { padding: 4rem 3rem 4rem 0; border-right: 1px solid var(--border); }
-  .cv-col:last-child { border-right: none; padding-right: 0; padding-left: 3rem; }
-  .cv-col:nth-child(2) { padding-left: 3rem; }
-  .cv-col__label { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; margin-bottom: 3rem; display: flex; align-items: center; gap: 0.8rem; }
-  .cv-col__label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: #fff; }
-  .cv-entry { margin-bottom: 3rem; transition: transform 0.6s var(--ease); }
-  .cv-entry:hover { transform: translateX(12px); }
-  .cv-entry:last-child { margin-bottom: 0; }
-  .cv-entry__year { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
-  .cv-entry__role { font-size: 1.25rem; font-weight: 700; text-transform: uppercase; line-height: 1.2; margin-bottom: 0.25rem; }
-  .cv-entry__org { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-weight: 400; margin-bottom: 1rem; }
-  .cv-entry__desc { font-family: var(--sans); font-size: 1rem; color: #aaa; line-height: 1.5; font-weight: 500; }
-  .skill-group { margin-bottom: 2.5rem; }
-  .skill-group__label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skill-pill { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 0.4rem 0.8rem; transition: background 0.4s ease, color 0.4s ease; }
-  .skill-pill:hover { background: #fff; color: #000; }
-  .skill-pill.code { border-color: rgba(245,166,35,0.4); color: var(--accent); }
-  .skill-pill.code:hover { background: var(--accent); color: #000; border-color: var(--accent); }
-
-  footer { padding: 8rem 4vw 4rem; border-top: 1px solid var(--border); background: #000; }
-  .footer-cta-wrap { margin-bottom: 6rem; }
-  .footer-sub { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: block; }
-  .footer-cta { font-family: var(--sans); font-size: clamp(3rem, 8vw, 10rem); font-weight: 800; text-transform: uppercase; line-height: 0.85; letter-spacing: -0.04em; color: #fff; text-decoration: none; transition: opacity 0.4s var(--ease); display: inline-block; }
-  .footer-cta:hover { opacity: 0.5; }
-  .footer-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-top: 1px solid var(--border); padding-top: 2rem; }
-  .socials { display: flex; gap: 1.5rem; justify-content: center; }
-  .footer-link { color: var(--muted); text-decoration: none; transition: opacity 0.4s var(--ease), color 0.4s var(--ease); }
-  .footer-link:hover { opacity: 0.8; color: #fff; }
-  .footer-bar span:last-child { text-align: right; }
-
-  /* ─── CASE STUDY DRAWER ─── */
-  .case-drawer { position: fixed; inset: 0; background: var(--bg); z-index: 9990; transform: translateY(100%); transition: transform 0.8s var(--ease); will-change: transform; overflow: hidden; }
-  .case-drawer.open { transform: translateY(0%); }
-  #drawer-scroll-area { width: 100%; height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
-  .drawer-nav { position: sticky; top: 0; width: 100%; padding: 1.5rem 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 9995; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .drawer-close { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #000; background: #fff; border: none; padding: 0.6rem 1.5rem; transition: opacity 0.4s var(--ease); border-radius: 2px; }
-  .drawer-close:hover { opacity: 0.7; }
-  .cs-body { padding: 4rem 4vw 10rem; max-width: 1400px; margin: 0 auto; }
-  
-  /* Archive specific drawer styling (Split View) */
-  .case-drawer.is-archive #drawer-scroll-area { overflow: hidden; }
-  .case-drawer.is-archive .cs-header, .case-drawer.is-archive .cs-cover-wrap { display: none; }
-  .case-drawer.is-archive .cs-body { padding: 0; max-width: 100%; height: calc(100vh - 80px); display: flex; flex-direction: column; }
-  .case-drawer.is-archive .cs-gallery { height: 100%; gap: 0; }
-
-  /* Standard drawer contents */
-  .cs-cover-wrap { width: 100%; height: 60vh; border-radius: 2px; overflow: hidden; margin-bottom: 3rem; background: #111; display: none; }
-  .cs-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cs-header { margin-bottom: 2rem; text-align: left; }
-  .cs-title-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2rem; margin-bottom: 1rem; }
-  .cs-title { font-family: var(--sans); font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: -0.02em; }
-  .cs-brief { font-family: var(--sans); font-size: 1.2rem; line-height: 1.5; color: #ccc; max-width: 900px; margin-bottom: 2rem; }
-  .cs-meta-grid { display: flex; gap: 4rem; border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 0; flex-wrap: wrap; }
-  .cs-meta-item span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem; }
-  .cs-meta-item p { font-size: 1rem; color: #fff; font-weight: 600; font-family: var(--sans); text-transform: uppercase; }
-  
-  .cs-tools-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-  .cs-about-container { width: 100%; border-bottom: 1px solid var(--border); margin-bottom: 2rem; margin-top: 2rem; }
-  .cs-about-toggle { width: 100%; background: none; border: none; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: #fff; transition: color 0.4s var(--ease); }
-  .cs-about-toggle:hover { color: var(--muted); }
-  .cs-about-toggle span { font-family: var(--mono); font-weight: 300; display: inline-block; }
-  .cs-about-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease); }
-  .cs-about-content.open { grid-template-rows: 1fr; }
-  .cs-about-inner { overflow: hidden; }
-  .cs-about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4vw; margin-top: 1rem; padding-bottom: 3rem; }
-  .cs-about-section h4 { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.5rem; }
-  .cs-about-section p { font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; color: #aaa; }
-
-  .cs-gallery { display: flex; flex-direction: column; gap: 4vw; width: 100%; }
-  .cs-text-block { margin: 1rem 0 0 0; padding-top: 2rem; border-top: 1px solid var(--border); }
-  .cs-block-title { font-family: var(--sans); font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: -0.01em; }
-  .cs-block-desc { font-family: var(--sans); font-size: 1.15rem; color: #ccc; max-width: 900px; line-height: 1.5; }
-  .cs-media-wrapper { width: 100%; display: block; background: #111; border-radius: 2px; overflow: hidden; }
-  .cs-media { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.8s var(--ease); }
-  .cs-media-wrapper:hover .cs-media { transform: scale(1.02); }
-  .cs-inner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; width: 100%; }
-  .cs-media-wrapper.half-size { width: 50%; margin: 0 auto; }
-  
-  .glasgow-system-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 2px; overflow: hidden; background: rgba(245,166,35,0.1); margin-top: 2vw;}
-  .glasgow-system-cell { padding: 2rem 1.5rem; background: #0a0a0a; display: flex; flex-direction: column; gap: 0.5rem; }
-  .glasgow-system-cell__num { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; }
-  .glasgow-system-cell__title { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: #fff; text-transform: uppercase; }
-  .glasgow-system-cell__desc { font-family: var(--mono); font-size: 0.75rem; color: #666; line-height: 1.5; }
-  
-  .cs-live-card { position: relative; width: 100%; border-radius: 2px; overflow: hidden; background: #111; margin-top: 2vw; }
-  .cs-live-card .cs-media { width: 100%; height: auto; max-height: 80vh; object-fit: cover; display: block; }
-  .live-card-tab { position: absolute; bottom: 2vw; left: 2vw; right: 2vw; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); padding: 2rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
-  .live-card-info { flex: 1; }
-  .live-card-info h4 { font-family: var(--sans); font-size: 1.8rem; color: #fff; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 700; letter-spacing: -0.02em; }
-  .live-card-info p { font-family: var(--sans); font-size: 1.1rem; color: #aaa; margin: 0; line-height: 1.4; }
-  .live-btn-primary { background: #fff; color: #000; padding: 1rem 2.5rem; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; text-decoration: none; border-radius: 50px; font-weight: 600; transition: opacity 0.4s var(--ease); white-space: nowrap; letter-spacing: 0.05em; }
-  .live-btn-primary:hover { opacity: 0.8; }
-  
-  .cs-process-box { background: #ffffff; padding: 2.5vw 3.5vw; border-radius: 4px; margin: 1.5vw 0; color: #000; }
-  .cs-process-toggle { width: 100%; background: none; border: none; padding: 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 1.4rem; font-weight: 700; color: #000; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
-  .cs-process-toggle span { font-family: var(--mono); font-weight: 300; display: inline-block; }
-  .cs-process-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
-  .cs-process-content.open { grid-template-rows: 1fr; }
-  .cs-process-inner { overflow: hidden; }
-  .cs-process-box .cs-block-desc { color: #444; margin-bottom: 1.5rem; font-family: var(--sans); font-size: 1rem; line-height: 1.5; max-width: 900px; }
-  .cs-process-box .cs-media-wrapper { border: 1px solid #ddd; background: #f9f9f9; }
-  .process-badge { font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; background: #000; color: #fff; padding: 0.3rem 0.6rem; display: inline-block; margin-bottom: 1rem; border-radius: 2px; }
-
-  /* ─── SPLIT VIEW ARCHIVE (Smaller & Denser) ─── */
-  .split-archive-wrap { display: flex; width: 100%; height: 100%; position: relative; }
-  .split-divider { width: 1px; background: rgba(255,255,255,0.15); height: 100%; flex-shrink: 0; z-index: 50; }
-  
-  .split-pane { 
-    flex: 1; height: 100%; overflow-y: auto; padding: 4vw 2vw 15vw 2vw; 
-    display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 2rem; position: relative;
-    -ms-overflow-style: none; scrollbar-width: none; 
-  }
-  .split-pane::-webkit-scrollbar { width: 0; background: transparent; }
-  
-  .split-pane-title { width: 100%; font-family: var(--sans); font-size: 1.4rem; color: #fff; text-transform: uppercase; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4rem; position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,0.8); padding: 1rem 2rem; border-radius: 50px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); text-align: center; }
-  
-  .split-item { 
-    width: 42%; 
-    margin-bottom: -5%; 
-    position: relative; z-index: 1; transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), z-index 0s; 
-  }
-  .split-item:hover { transform: scale(1.15) translateY(-2%) !important; z-index: 10; }
-  
-  .split-item:nth-child(even) { margin-top: 10%; transform: rotate(3deg); }
-  .split-item:nth-child(odd) { transform: rotate(-2deg); }
-  
-  .split-img { width: 100%; height: auto; border-radius: 2px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); display: block; object-fit: contain; max-height: 40vh; background: #050505; }
-
-  /* Lightbox */
-  .lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,0.98); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease); will-change: opacity; }
-  .lightbox.active { opacity: 1; pointer-events: auto; }
-  .lightbox-img { max-width: 95vw; max-height: 95vh; object-fit: contain; transform: scale(0.95); transition: transform 0.6s var(--ease); }
-  .lightbox.active .lightbox-img { transform: scale(1); }
-  .lightbox-close { position: absolute; top: 2rem; right: 4vw; color: #000; font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fff; border: none; padding: 0.8rem 2rem; border-radius: 50px; transition: opacity 0.4s var(--ease); z-index: 100001; }
-  .lightbox-close:hover { opacity: 0.7; }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 768px) {
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .grid-title { font-size: 1.4rem; }
-    .cs-process-toggle { font-size: 1.2rem; }
-    .cs-media-wrapper.half-size { width: 100%; }
-    .glasgow-system-block { grid-template-columns: 1fr; }
-    .hero-center-content { flex-direction: column; text-align: center; }
-    .custom-select-wrapper { width: 100%; max-width: 320px; margin: 0 auto; }
-    .split-archive-wrap { flex-direction: column; overflow-y: auto; }
-    .split-pane { height: auto; padding-bottom: 4rem; width: 100%; }
-    .split-divider { width: 100%; height: 1px; }
-    .split-item { width: 80%; } 
-    .split-item:nth-child(even) { margin-top: 0; }
-  }
-  @media (max-width: 900px) {
-    .nav-right { display: none; }
-    .about__container { grid-template-columns: 1fr; }
-    .about__image-wrap { display: none !important; } /* Hidden entirely on mobile */
-    .cv-grid { grid-template-columns: 1fr; }
-    .cv-col { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 0; }
-    .cv-col:last-child { border-bottom: none; padding-left: 0; }
-    .cv-col:nth-child(2) { padding-left: 0; }
-    .cs-meta-grid { flex-direction: column; gap: 2rem; }
-    .live-card-tab { flex-direction: column; text-align: left; align-items: flex-start; }
-    .footer-bar { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
-    .footer-bar span:last-child { text-align: center; }
-    
-    /* Disable custom cursor entirely on mobile devices */
-    .custom-cursor { display: none !important; }
-    html.has-custom-cursor * { cursor: auto !important; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sakthi AK","url":"https://sakthiak.com/","email":"sakthishriak@gmail.com","telephone":"+44 7818 003283","sameAs":["https://www.linkedin.com/in/sakthi-ak/","https://www.instagram.com/sakthi.a.k_designs/"]}</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<div class="custom-cursor" id="custom-cursor"></div>
-
-<div class="noise-bg"></div>
-
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close">Close</button>
-  <img src="" alt="Expanded View" class="lightbox-img" id="lightbox-img">
-</div>
-
-<nav id="nav">
-  <a href="#top" class="logo"><img src="logo.webp" alt="Sakthi AK" class="nav-logo"></a>
-  <div class="nav-right">
-    <a href="#work" class="nav-link">Work</a>
-    <a href="#about" class="nav-link">Profile</a>
-    <a href="#contact" class="nav-link">Contact</a>
-    <a href="resume.pdf" download class="nav-link">Resume</a>
-  </div>
+<nav class="nav" aria-label="Primary">
+  <a class="nav__logo" href="#top" aria-label="Sakthi AK, back to top"><picture><source type="image/avif" srcset="assets/img/brand-logo-640.avif 640w, assets/img/brand-logo-939.avif 939w" sizes="120px"><source type="image/webp" srcset="assets/img/brand-logo-640.webp 640w, assets/img/brand-logo-939.webp 939w" sizes="120px"><img src="assets/img/brand-logo-939.webp" width="939" height="263" alt="" loading="eager" decoding="async" fetchpriority="high"></picture></a>
+  <div class="nav__links"><a href="#work">Work</a><a href="#about">Profile</a><a href="#contact">Contact</a><a href="Sakthi_Resume.pdf" target="_blank" rel="noopener">Resume</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg></button></div>
 </nav>
 
-<section class="hero" id="top">
-  
-  <div class="hero-grid-x" id="hero-grid-x"></div>
-  <div class="hero-grid-y" id="hero-grid-y"></div>
-  
-  <div class="hero-arrow"></div>
+<main id="main">
+<header class="site-hero" id="top" data-hero="c">
+  <div class="site-hero__inner">
+    <div class="hero-tiles"><a class="hero-tile" href="#/misunderstood" style="--i:0;--pos:50% 50%;--zoom:1" aria-label="Misunderstood — view project"><picture><source type="image/avif" srcset="assets/img/misunderstood-02-brain-wash-640.avif 640w, assets/img/misunderstood-02-brain-wash-1280.avif 1280w, assets/img/misunderstood-02-brain-wash-1920.avif 1920w" sizes="(max-width:700px) 50vw, 25vw"><source type="image/webp" srcset="assets/img/misunderstood-02-brain-wash-640.webp 640w, assets/img/misunderstood-02-brain-wash-1280.webp 1280w, assets/img/misunderstood-02-brain-wash-1920.webp 1920w" sizes="(max-width:700px) 50vw, 25vw"><img src="assets/img/misunderstood-02-brain-wash-1280.webp" width="1920" height="1173" alt="Misunderstood posters Butter Fly and Brain Wash on a street wall" loading="eager" decoding="async" fetchpriority="high" class="hero-tile__img"></picture></a><a class="hero-tile" href="#/tamil" style="--i:1;--pos:52% 50%;--zoom:1.3" aria-label="Tamil Material Archive — view project"><picture><source type="image/avif" srcset="assets/img/tamil-07-letterform-poster-640.avif 640w, assets/img/tamil-07-letterform-poster-1280.avif 1280w, assets/img/tamil-07-letterform-poster-1920.avif 1920w" sizes="(max-width:700px) 50vw, 25vw"><source type="image/webp" srcset="assets/img/tamil-07-letterform-poster-640.webp 640w, assets/img/tamil-07-letterform-poster-1280.webp 1280w, assets/img/tamil-07-letterform-poster-1920.webp 1920w" sizes="(max-width:700px) 50vw, 25vw"><img src="assets/img/tamil-07-letterform-poster-1280.webp" width="1920" height="1280" alt="Tamil letterform poster resting on an inscribed stone" loading="eager" decoding="async" fetchpriority="high" class="hero-tile__img"></picture></a><a class="hero-tile" href="#/mml" style="--i:2;--pos:50% 40%;--zoom:1" aria-label="Marx Memorial Library — view project"><picture><source type="image/avif" srcset="assets/img/mml-02-logo-banner-640.avif 640w, assets/img/mml-02-logo-banner-1280.avif 1280w, assets/img/mml-02-logo-banner-1920.avif 1920w" sizes="(max-width:700px) 50vw, 25vw"><source type="image/webp" srcset="assets/img/mml-02-logo-banner-640.webp 640w, assets/img/mml-02-logo-banner-1280.webp 1280w, assets/img/mml-02-logo-banner-1920.webp 1920w" sizes="(max-width:700px) 50vw, 25vw"><img src="assets/img/mml-02-logo-banner-1280.webp" width="1920" height="1080" alt="MML logo banner hung on the library building" loading="eager" decoding="async" fetchpriority="high" class="hero-tile__img"></picture></a><a class="hero-tile" href="#/glasgow" style="--i:3;--pos:50% 50%;--zoom:1" aria-label="IN5NITE Expressions — view project"><picture><source type="image/avif" srcset="assets/img/glasgow-04-badges-640.avif 640w, assets/img/glasgow-04-badges-1280.avif 1280w, assets/img/glasgow-04-badges-1920.avif 1920w" sizes="(max-width:700px) 50vw, 25vw"><source type="image/webp" srcset="assets/img/glasgow-04-badges-640.webp 640w, assets/img/glasgow-04-badges-1280.webp 1280w, assets/img/glasgow-04-badges-1920.webp 1920w" sizes="(max-width:700px) 50vw, 25vw"><img src="assets/img/glasgow-04-badges-1280.webp" width="1920" height="1080" alt="Glasgow district badges set into dark stone" loading="eager" decoding="async" fetchpriority="high" class="hero-tile__img"></picture></a></div>
+    <h1 class="hero-wordmark"><picture><source type="image/avif" srcset="assets/img/brand-logo-640.avif 640w, assets/img/brand-logo-939.avif 939w" sizes="(max-width:900px) 80vw, 40vw"><source type="image/webp" srcset="assets/img/brand-logo-640.webp 640w, assets/img/brand-logo-939.webp 939w" sizes="(max-width:900px) 80vw, 40vw"><img src="assets/img/brand-logo-939.webp" width="939" height="263" alt="Sakthi AK, graphic designer" loading="eager" decoding="async" fetchpriority="high"></picture></h1>
+  </div>
+</header>
 
-  <div class="hero-center-content">
-    <h1 class="main-hero-text">
-      You know how <span class="crazy-container">crazy</span> i went on 
-    </h1>
-    <div class="custom-select-wrapper" id="hero-select-wrapper">
-      <div class="custom-select-trigger" id="hero-select-trigger">
-        <span id="hero-select-placeholder">....</span>
-        <span class="dropdown-arrow">▼</span>
+<section id="work" aria-label="Work">
+  <div class="work-bar">
+    <h2>Work</h2>
+    <div class="pills" role="group" aria-label="Filter projects"><button type="button" class="pill" data-filter="all" aria-pressed="true">All</button><button type="button" class="pill" data-filter="branding" aria-pressed="false">Branding</button><button type="button" class="pill" data-filter="web" aria-pressed="false">Web &amp; Interactive</button><button type="button" class="pill" data-filter="campaign" aria-pressed="false">Campaigns</button><button type="button" class="pill" data-filter="archive" aria-pressed="false">Archive</button></div>
+  </div>
+  <div class="cards"><a class="card" href="#/misunderstood" data-categories="campaign,branding" aria-label="Open project: Misunderstood"><article class="page page--hero" aria-labelledby="card-misunderstood-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-01-hero-640.avif 640w, assets/img/misunderstood-01-hero-1280.avif 1280w, assets/img/misunderstood-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-01-hero-640.webp 640w, assets/img/misunderstood-01-hero-1280.webp 1280w, assets/img/misunderstood-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-01-hero-1280.webp" width="1920" height="1081" alt="Five Misunderstood posters (Butter Fly, Brain Wash, Dead Line, Book Worm, Copy Cat) on a fence in a forest" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">01 / CAMPAIGN · POSTER SERIES</p>
+    <h2 class="hero__title" id="card-misunderstood-title">MISUNDERSTOOD</h2>
+    <p class="hero__line">Words that betray their own meaning.</p>
+    <p class="hero__tag">POSTERS · CAMPAIGN SYSTEM</p>
+  </div>
+</article><span class="card__cta" aria-hidden="true">View project ↗</span></a>
+<a class="card" href="#/tamil" data-categories="web,branding" aria-label="Open project: Tamil Material Archive"><article class="page page--hero" aria-labelledby="card-tamil-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-01-hero-640.avif 640w, assets/img/tamil-01-hero-1280.avif 1280w, assets/img/tamil-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-01-hero-640.webp 640w, assets/img/tamil-01-hero-1280.webp 1280w, assets/img/tamil-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-01-hero-1280.webp" width="1920" height="1080" alt="Desktop computer showing the Tamil archive, resting on a stone slab against a red wall" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">02 / ARCHIVE · PUBLICATION · WEB</p>
+    <h2 class="hero__title" id="card-tamil-title">TAMIL<br>MATERIAL<br>ARCHIVE</h2>
+    <p class="hero__line">Language is often treated as stable, but its form is shaped by what it’s written on.</p>
+    <p class="hero__tag">PUBLICATION · 3D WEB ARCHIVE · UYIR MEI LP SLEEVE</p>
+  </div>
+</article><span class="card__cta" aria-hidden="true">View project ↗</span></a>
+<a class="card" href="#/glasgow" data-categories="branding,web" aria-label="Open project: IN5NITE Expressions"><article class="page page--hero" aria-labelledby="card-glasgow-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-01-hero-640.avif 640w, assets/img/glasgow-01-hero-1280.avif 1280w, assets/img/glasgow-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-01-hero-640.webp 640w, assets/img/glasgow-01-hero-1280.webp 1280w, assets/img/glasgow-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-01-hero-1280.webp" width="1920" height="1080" alt="Five Glasgow district posters in street display cases on a night-time brick wall" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">03 / CITY IDENTITY · GENERATIVE SYSTEM</p>
+    <h2 class="hero__title" id="card-glasgow-title">IN5NITE EXPRESSIONS</h2>
+    <p class="hero__line">A city logo that speaks.</p>
+    <p class="hero__tag">GENERATIVE IDENTITY · DISTRICT BADGES · TYPEFACE · WEBSITE</p>
+  </div>
+</article><span class="card__cta" aria-hidden="true">View project ↗</span></a>
+<a class="card" href="#/mml" data-categories="branding,web" aria-label="Open project: MML"><article class="page page--hero" aria-labelledby="card-mml-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-01-hero-640.avif 640w, assets/img/mml-01-hero-1280.avif 1280w, assets/img/mml-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-01-hero-640.webp 640w, assets/img/mml-01-hero-1280.webp 1280w, assets/img/mml-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-01-hero-1280.webp" width="1920" height="1080" alt="The orange-red stepped MML waveform logo on deep navy" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">04 / REBRAND</p>
+    <h2 class="hero__title" id="card-mml-title">MML</h2>
+    <p class="hero__line">Noise, turned into harmony.</p>
+    <p class="hero__tag">LOGO · VISUAL SYSTEM · POSTERS · BROCHURE</p>
+  </div>
+</article><span class="card__cta" aria-hidden="true">View project ↗</span></a></div>
+</section>
+
+<div id="projects">
+<section class="project" id="misunderstood" data-view aria-label="01 Misunderstood">
+<div class="pv-bar"><a class="pv-back" href="#work">← All work</a><span class="pv-count">01 / 04 · Misunderstood</span><span class="pv-nav"><a href="#/mml" aria-label="Previous project: MML">← Prev</a><a href="#/tamil" aria-label="Next project: Tamil Material Archive">Next →</a></span></div>
+<article class="page page--hero" aria-labelledby="view-misunderstood-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-01-hero-640.avif 640w, assets/img/misunderstood-01-hero-1280.avif 1280w, assets/img/misunderstood-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-01-hero-640.webp 640w, assets/img/misunderstood-01-hero-1280.webp 1280w, assets/img/misunderstood-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-01-hero-1280.webp" width="1920" height="1081" alt="Five Misunderstood posters (Butter Fly, Brain Wash, Dead Line, Book Worm, Copy Cat) on a fence in a forest" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">01 / CAMPAIGN · POSTER SERIES</p>
+    <h2 class="hero__title" id="view-misunderstood-title">MISUNDERSTOOD</h2>
+    <p class="hero__line">Words that betray their own meaning.</p>
+    <p class="hero__tag">POSTERS · CAMPAIGN SYSTEM</p>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-misunderstood-urban">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-misunderstood-urban">Urban rollout</h3>
+      <div class="pp__body"><p>Fly-posted in high contrast, the series repeats down the street. The grid holds it together.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-02-brain-wash-640.avif 640w, assets/img/misunderstood-02-brain-wash-1280.avif 1280w, assets/img/misunderstood-02-brain-wash-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-02-brain-wash-640.webp 640w, assets/img/misunderstood-02-brain-wash-1280.webp 1280w, assets/img/misunderstood-02-brain-wash-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-02-brain-wash-1280.webp" width="1920" height="1173" alt="Brain Wash poster on a roadside billboard against a blue sky" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - BRAIN WASH, ROADSIDE BILLBOARD</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-03-butter-fly-640.avif 640w, assets/img/misunderstood-03-butter-fly-1280.avif 1280w, assets/img/misunderstood-03-butter-fly-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-03-butter-fly-640.webp 640w, assets/img/misunderstood-03-butter-fly-1280.webp 1280w, assets/img/misunderstood-03-butter-fly-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-03-butter-fly-1280.webp" width="1920" height="1032" alt="Butter Fly poster on a transit screen" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - BUTTER FLY, TRANSIT SCREEN</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-04-book-worm-640.avif 640w, assets/img/misunderstood-04-book-worm-1280.avif 1280w, assets/img/misunderstood-04-book-worm-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-04-book-worm-640.webp 640w, assets/img/misunderstood-04-book-worm-1280.webp 1280w, assets/img/misunderstood-04-book-worm-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-04-book-worm-1280.webp" width="1920" height="999" alt="Book Worm banner on a lamp post under trees" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - BOOK WORM, LAMP POST BANNER</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/misunderstood-05-dead-line-640.avif 640w, assets/img/misunderstood-05-dead-line-1280.avif 1280w, assets/img/misunderstood-05-dead-line-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/misunderstood-05-dead-line-640.webp 640w, assets/img/misunderstood-05-dead-line-1280.webp 1280w, assets/img/misunderstood-05-dead-line-1920.webp 1920w" sizes="100vw"><img src="assets/img/misunderstood-05-dead-line-1280.webp" width="1920" height="1042" alt="Dead Line poster on an ivy-covered wall billboard" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - DEAD LINE, WALL BILLBOARD</span></figcaption>
+  </div>
+</figure>
+<article class="page page--text" data-layout="indent" aria-labelledby="misunderstood-name">
+  <div class="page__inner">
+    <div class="strip"><div class="abs abs--h strip__item" style="--x:75;--y:75;--w:1306;--h:369"><button type="button" class="zoom" data-lightbox="assets/img/misunderstood-06-logo-1500.webp" data-alt="Misunderstood logotype on a purple curling sheet" aria-label="Enlarge image: Misunderstood logotype on a purple curling sheet"><picture><source type="image/avif" srcset="assets/img/misunderstood-06-logo-640.avif 640w, assets/img/misunderstood-06-logo-1280.avif 1280w, assets/img/misunderstood-06-logo-1500.avif 1500w" sizes="(max-width:700px) 100vw, 90vw"><source type="image/webp" srcset="assets/img/misunderstood-06-logo-640.webp 640w, assets/img/misunderstood-06-logo-1280.webp 1280w, assets/img/misunderstood-06-logo-1500.webp 1500w" sizes="(max-width:700px) 100vw, 90vw"><img src="assets/img/misunderstood-06-logo-1280.webp" width="1500" height="1125" alt="Misunderstood logotype on a purple curling sheet" loading="lazy" decoding="async"></picture></button></div></div>
+    <div class="cols">
+      <div class="col col--name"><h3 id="misunderstood-name">MISUNDERSTOOD</h3></div>
+      <div class="col col--body">
+        
+        <h4>CONTEXT</h4><p>Compound words get read in a blink and almost never looked at.</p>
+        <h4>IDEA</h4><p>Take them literally. Two images collide until the word means something it shouldn’t.</p>
       </div>
-
-      <div class="custom-select-options" id="hero-select-options">
-        <div class="custom-option" data-project="MML Rebrand">making an archive stop being static.</div>
-        <div class="custom-option" data-project="Tamil Material Archive">mapping the oldest language as it evolves over time.</div>
-        <div class="custom-option" data-project="MISUNDERSTOOD Campaign">making words visually betray their own meaning.</div>
-        <div class="custom-option" data-project="Glasgow Living Identity System">making a city logo that speaks.</div>
+      <div class="col col--deliv">
+        <h4>DELIVERABLES</h4>
+        <ul class="dash"><li>Five-poster series: Butter Fly, Brain Wash, Dead Line, Book Worm, Copy Cat</li><li>Campaign system and typographic treatment</li></ul>
       </div>
     </div>
   </div>
-  
-  <div class="scroll-indicator" onclick="document.getElementById('work').scrollIntoView({behavior: 'smooth'})">
-    Nah, lemme scroll <span class="scroll-arrow">↓</span>
+</article>
+<article class="page page--process" aria-labelledby="pr-misunderstood-logo">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-misunderstood-logo">Logo</h3>
+      <div class="pp__body"><p>&quot;MIS&quot; is scaled up over &quot;UNDER/STOOD&quot;, so the word gets read the wrong way round.</p><p>Heavy industrial sans, nothing decorative.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process pp--img" aria-labelledby="pr-misunderstood-typo">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="1"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/Misunderstood-Mis.webp" data-alt="Process image 1 for Typographic Construction" aria-label="Enlarge image: Process image 1 for Typographic Construction"><img src="assets/process/Misunderstood-Mis.webp" width="1568" height="1310" alt="Process image 1 for Typographic Construction" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-misunderstood-typo">Type construction</h3>
+      <div class="pp__body"><p>The word is broken into a tight, uneven stack. Scaling &quot;MIS&quot; over the root makes the distortion visible.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-misunderstood-poster-system">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-misunderstood-poster-system">Poster system</h3>
+      <div class="pp__body"><p>Each poster sets the literal reading against what the word usually means. Colour blocking and dark, cinematic lighting hold the series together.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-misunderstood-posters">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-misunderstood-posters">The five posters</h3>
+      <div class="pp__body"><p>Butter Fly: a slab of butter with wings, the word broken across the grid.</p><p>Brain Wash: a brain inside a washing machine drum.</p><p>Dead Line: a glowing red line cutting across empty space.</p><p>Book Worm: a worm eating through classic library books, in stark green.</p><p>Copy Cat: a cat looping out of a glass scanner, again and again.</p></div>
+    </div>
+  </div>
+</article>
+<div class="pv-end"><a class="btn" href="#/tamil">Next: Tamil Material Archive →</a><a class="textlink" href="#work">Back to all work</a></div>
+</section>
+<section class="project" id="tamil" data-view aria-label="02 Tamil Material Archive">
+<div class="pv-bar"><a class="pv-back" href="#work">← All work</a><span class="pv-count">02 / 04 · Tamil Material Archive</span><span class="pv-nav"><a href="#/misunderstood" aria-label="Previous project: Misunderstood">← Prev</a><a href="#/glasgow" aria-label="Next project: IN5NITE Expressions">Next →</a></span></div>
+<article class="page page--hero" aria-labelledby="view-tamil-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-01-hero-640.avif 640w, assets/img/tamil-01-hero-1280.avif 1280w, assets/img/tamil-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-01-hero-640.webp 640w, assets/img/tamil-01-hero-1280.webp 1280w, assets/img/tamil-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-01-hero-1280.webp" width="1920" height="1080" alt="Desktop computer showing the Tamil archive, resting on a stone slab against a red wall" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">02 / ARCHIVE · PUBLICATION · WEB</p>
+    <h2 class="hero__title" id="view-tamil-title">TAMIL<br>MATERIAL<br>ARCHIVE</h2>
+    <p class="hero__line">Language is often treated as stable, but its form is shaped by what it’s written on.</p>
+    <p class="hero__tag">PUBLICATION · 3D WEB ARCHIVE · UYIR MEI LP SLEEVE</p>
+  </div>
+</article>
+<article class="page page--text" data-layout="indent" aria-labelledby="tamil-name">
+  <div class="page__inner">
+    <div class="strip"><div class="abs abs--h strip__item" style="--x:75;--y:157;--w:327;--h:265"><button type="button" class="zoom" data-lightbox="assets/img/tamil-02-stone-1000.webp" data-alt="Tamil letters carved into stone" aria-label="Enlarge image: Tamil letters carved into stone"><picture><source type="image/avif" srcset="assets/img/tamil-02-stone-640.avif 640w, assets/img/tamil-02-stone-1000.avif 1000w" sizes="(max-width:700px) 100vw, 22vw"><source type="image/webp" srcset="assets/img/tamil-02-stone-640.webp 640w, assets/img/tamil-02-stone-1000.webp 1000w" sizes="(max-width:700px) 100vw, 22vw"><img src="assets/img/tamil-02-stone-1000.webp" width="1000" height="750" alt="Tamil letters carved into stone" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h strip__item" style="--x:413;--y:157;--w:267;--h:246"><button type="button" class="zoom" data-lightbox="assets/img/tamil-03-palm-leaf-1024.webp" data-alt="Stack of Tamil palm-leaf manuscripts" aria-label="Enlarge image: Stack of Tamil palm-leaf manuscripts"><picture><source type="image/avif" srcset="assets/img/tamil-03-palm-leaf-640.avif 640w, assets/img/tamil-03-palm-leaf-1024.avif 1024w" sizes="(max-width:700px) 100vw, 18vw"><source type="image/webp" srcset="assets/img/tamil-03-palm-leaf-640.webp 640w, assets/img/tamil-03-palm-leaf-1024.webp 1024w" sizes="(max-width:700px) 100vw, 18vw"><img src="assets/img/tamil-03-palm-leaf-1024.webp" width="1024" height="1024" alt="Stack of Tamil palm-leaf manuscripts" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h strip__item" style="--x:692;--y:157;--w:309;--h:286"><button type="button" class="zoom" data-lightbox="assets/img/tamil-04-print-598.webp" data-alt="A page of printed Tamil text" aria-label="Enlarge image: A page of printed Tamil text"><picture><source type="image/avif" srcset="assets/img/tamil-04-print-598.avif 598w" sizes="(max-width:700px) 100vw, 21vw"><source type="image/webp" srcset="assets/img/tamil-04-print-598.webp 598w" sizes="(max-width:700px) 100vw, 21vw"><img src="assets/img/tamil-04-print-598.webp" width="598" height="885" alt="A page of printed Tamil text" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h strip__item" style="--x:1013;--y:157;--w:368;--h:288"><button type="button" class="zoom" data-lightbox="assets/img/tamil-05-digital-621.webp" data-alt="Early web search results in Tamil" aria-label="Enlarge image: Early web search results in Tamil"><picture><source type="image/avif" srcset="assets/img/tamil-05-digital-621.avif 621w" sizes="(max-width:700px) 100vw, 25vw"><source type="image/webp" srcset="assets/img/tamil-05-digital-621.webp 621w" sizes="(max-width:700px) 100vw, 25vw"><img src="assets/img/tamil-05-digital-621.webp" width="621" height="450" alt="Early web search results in Tamil" loading="lazy" decoding="async"></picture></button></div></div>
+    <div class="cols">
+      <div class="col col--name"><h3 id="tamil-name">TAMIL MATERIAL ARCHIVE</h3></div>
+      <div class="col col--body">
+        
+        <h4>CONTEXT</h4><p>Tamil has been cut in stone, scratched on palm leaf, set in metal and now runs as code. Its history is usually told as text. This project tells it as material.</p>
+        <h4>IDEA</h4><p>Four eras, each with its own visual rules: epigraphic, manuscript, mechanical, algorithmic.</p>
+      </div>
+      <div class="col col--deliv">
+        <h4>DELIVERABLES</h4>
+        <ul class="dash"><li>Script-history publication</li><li>Four-era visual system</li><li>3D web environment (Three.js)</li><li>Uyir Mei LP sleeve: screen-printed, 12 vowels and 18 consonants as waveforms</li></ul>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-tamil-pub-intro">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-tamil-pub-intro">Publication</h3>
+      <div class="pp__body"><p>A printed codex that sorts letterforms by material: stone, palm leaf, print, digital. It works like a specimen book, not a story.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-06-lp-cover-640.avif 640w, assets/img/tamil-06-lp-cover-1280.avif 1280w, assets/img/tamil-06-lp-cover-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-06-lp-cover-640.webp 640w, assets/img/tamil-06-lp-cover-1280.webp 1280w, assets/img/tamil-06-lp-cover-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-06-lp-cover-1280.webp" width="1920" height="1072" alt="Uyir Mei LP sleeve on a record player beside a shelf of vinyl" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - UYIR MEI LP COVER</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-07-letterform-poster-640.avif 640w, assets/img/tamil-07-letterform-poster-1280.avif 1280w, assets/img/tamil-07-letterform-poster-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-07-letterform-poster-640.webp 640w, assets/img/tamil-07-letterform-poster-1280.webp 1280w, assets/img/tamil-07-letterform-poster-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-07-letterform-poster-1280.webp" width="1920" height="1280" alt="Black letterform poster with red Tamil glyphs resting on inscribed stone" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - LETTERFORM POSTER</span></figcaption>
+  </div>
+</figure>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="LP SLEEVE"><div class="abs abs--h dp__img" style="--x:75;--y:222;--w:217;--h:223"><button type="button" class="zoom" data-lightbox="assets/img/tamil-08-lp-sleeve-front-422.webp" data-alt="A hand holding the Uyir Mei LP sleeve" aria-label="Enlarge image: A hand holding the Uyir Mei LP sleeve"><picture><source type="image/avif" srcset="assets/img/tamil-08-lp-sleeve-front-422.avif 422w" sizes="(max-width:700px) 48vw, 15vw"><source type="image/webp" srcset="assets/img/tamil-08-lp-sleeve-front-422.webp 422w" sizes="(max-width:700px) 48vw, 15vw"><img src="assets/img/tamil-08-lp-sleeve-front-422.webp" width="422" height="562" alt="A hand holding the Uyir Mei LP sleeve" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:345;--y:222;--w:218;--h:223"><button type="button" class="zoom" data-lightbox="assets/img/tamil-09-lp-sleeve-waveform-435.webp" data-alt="A hand holding a sleeve printed with blue waveforms" aria-label="Enlarge image: A hand holding a sleeve printed with blue waveforms"><picture><source type="image/avif" srcset="assets/img/tamil-09-lp-sleeve-waveform-435.avif 435w" sizes="(max-width:700px) 48vw, 15vw"><source type="image/webp" srcset="assets/img/tamil-09-lp-sleeve-waveform-435.webp 435w" sizes="(max-width:700px) 48vw, 15vw"><img src="assets/img/tamil-09-lp-sleeve-waveform-435.webp" width="435" height="580" alt="A hand holding a sleeve printed with blue waveforms" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:75;--y:516;--w:200">LP SLEEVE</h3><div class="abs dp__text" style="--x:345;--y:516;--w:240"><p>The sound of Tamil has barely changed. A native speaker recorded 12 vowels and 18 consonants, and each sound became a waveform on the sleeve.</p><p>Two screen-printed layers overprint: red for history, blue for sound, violet where they meet.</p></div></section><section class="dp__group" aria-label="POSTER"><div class="abs abs--h dp__img" style="--x:722;--y:222;--w:340;--h:483"><button type="button" class="zoom" data-lightbox="assets/img/tamil-10-poster-wall-1805.webp" data-alt="The black letterform poster pinned to a studio wall" aria-label="Enlarge image: The black letterform poster pinned to a studio wall"><picture><source type="image/avif" srcset="assets/img/tamil-10-poster-wall-640.avif 640w, assets/img/tamil-10-poster-wall-1280.avif 1280w, assets/img/tamil-10-poster-wall-1805.avif 1805w" sizes="(max-width:700px) 48vw, 23vw"><source type="image/webp" srcset="assets/img/tamil-10-poster-wall-640.webp 640w, assets/img/tamil-10-poster-wall-1280.webp 1280w, assets/img/tamil-10-poster-wall-1805.webp 1805w" sizes="(max-width:700px) 48vw, 23vw"><img src="assets/img/tamil-10-poster-wall-1280.webp" width="1805" height="3209" alt="The black letterform poster pinned to a studio wall" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:1134;--y:590;--w:248">POSTER</h3><div class="abs dp__text" style="--x:1134;--y:614;--w:248"><p>One letter, க (ka), is traced through four material eras (stone, palm leaf, print, screen) on a strict 12-column grid, so the change reads step by step.</p></div></section></div></article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-11-book-cover-640.avif 640w, assets/img/tamil-11-book-cover-1280.avif 1280w, assets/img/tamil-11-book-cover-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-11-book-cover-640.webp 640w, assets/img/tamil-11-book-cover-1280.webp 1280w, assets/img/tamil-11-book-cover-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-11-book-cover-1280.webp" width="1920" height="1399" alt="Black book covers with large white Tamil letterforms laid out in a diagonal grid" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - BOOK COVER</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-12-spreads-640.avif 640w, assets/img/tamil-12-spreads-1280.avif 1280w, assets/img/tamil-12-spreads-1725.avif 1725w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-12-spreads-640.webp 640w, assets/img/tamil-12-spreads-1280.webp 1280w, assets/img/tamil-12-spreads-1725.webp 1725w" sizes="100vw"><img src="assets/img/tamil-12-spreads-1280.webp" width="1725" height="1294" alt="Open spreads of the publication showing specimen pages" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - PUBLICATION SPREADS</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process pp--img" aria-labelledby="pr-tamil-codex">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="2"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/tamil-image.webp" data-alt="Process image 1 for Codex Index System &amp; Architecture" aria-label="Enlarge image: Process image 1 for Codex Index System &amp; Architecture"><img src="assets/process/tamil-image.webp" width="2656" height="1706" alt="Process image 1 for Codex Index System &amp; Architecture" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/tamil-image02.webp" data-alt="Process image 2 for Codex Index System &amp; Architecture" aria-label="Enlarge image: Process image 2 for Codex Index System &amp; Architecture"><img src="assets/process/tamil-image02.webp" width="1218" height="888" alt="Process image 2 for Codex Index System &amp; Architecture" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-tamil-codex">Codex system</h3>
+      <div class="pp__body"><p>Letters are grouped by material, not by date. Each stage gets a four-page spread: Constraint, Analysis, Index, Evidence.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/Book.mp4" aria-label="Publication (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Publication</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process pp--img" aria-labelledby="pr-tamil-print">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="2"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/tamil-image04.webp" data-alt="Process image 1 for Print Materiality &amp; Tamil-First Sequence" aria-label="Enlarge image: Process image 1 for Print Materiality &amp; Tamil-First Sequence"><img src="assets/process/tamil-image04.webp" width="3024" height="4032" alt="Process image 1 for Print Materiality &amp; Tamil-First Sequence" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/tamil-image03.webp" data-alt="Process image 2 for Print Materiality &amp; Tamil-First Sequence" aria-label="Enlarge image: Process image 2 for Print Materiality &amp; Tamil-First Sequence"><img src="assets/process/tamil-image03.webp" width="3024" height="4032" alt="Process image 2 for Print Materiality &amp; Tamil-First Sequence" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-tamil-print">Print</h3>
+      <div class="pp__body"><p>Printed on 160gsm A4 matte paper. After peer feedback, the book now opens entirely in Tamil, before any explanation.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--motion" aria-label="PUBLICATION FLIPBOOK"><div class="page__inner"><h3 class="reel__head">PUBLICATION FLIPBOOK</h3><div class="reel__embed"><iframe title="Tamil Material Archive, publication flipbook" src="https://heyzine.com/flip-book/7598306783.html" loading="lazy" allowfullscreen allow="clipboard-write"></iframe><p><a class="textlink" href="https://heyzine.com/flip-book/7598306783.html" target="_blank" rel="noopener">Open the flipbook<span aria-hidden="true"> ↗</span></a></p></div></div></article>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="PUBLICATION AND WEBSITE"><div class="abs abs--h dp__img" style="--x:75;--y:88;--w:270;--h:198"><button type="button" class="zoom" data-lightbox="assets/img/tamil-14-publication-b-650.webp" data-alt="Two photographs of the printed publication" aria-label="Enlarge image: Two photographs of the printed publication"><picture><source type="image/avif" srcset="assets/img/tamil-14-publication-b-640.avif 640w, assets/img/tamil-14-publication-b-650.avif 650w" sizes="(max-width:700px) 48vw, 19vw"><source type="image/webp" srcset="assets/img/tamil-14-publication-b-640.webp 640w, assets/img/tamil-14-publication-b-650.webp 650w" sizes="(max-width:700px) 48vw, 19vw"><img src="assets/img/tamil-14-publication-b-650.webp" width="650" height="476" alt="Two photographs of the printed publication" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:420;--y:88;--w:270;--h:358"><button type="button" class="zoom" data-lightbox="assets/img/tamil-13-publication-a-1920.webp" data-alt="A hand holding the printed publication" aria-label="Enlarge image: A hand holding the printed publication"><picture><source type="image/avif" srcset="assets/img/tamil-13-publication-a-640.avif 640w, assets/img/tamil-13-publication-a-1280.avif 1280w, assets/img/tamil-13-publication-a-1920.avif 1920w" sizes="(max-width:700px) 48vw, 19vw"><source type="image/webp" srcset="assets/img/tamil-13-publication-a-640.webp 640w, assets/img/tamil-13-publication-a-1280.webp 1280w, assets/img/tamil-13-publication-a-1920.webp 1920w" sizes="(max-width:700px) 48vw, 19vw"><img src="assets/img/tamil-13-publication-a-1280.webp" width="1920" height="2560" alt="A hand holding the printed publication" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:766;--y:88;--w:270;--h:358"><button type="button" class="zoom" data-lightbox="assets/img/tamil-15-publication-c-443.webp" data-alt="The archive website on a laptop beside the open publication" aria-label="Enlarge image: The archive website on a laptop beside the open publication"><picture><source type="image/avif" srcset="assets/img/tamil-15-publication-c-443.avif 443w" sizes="(max-width:700px) 48vw, 19vw"><source type="image/webp" srcset="assets/img/tamil-15-publication-c-443.webp 443w" sizes="(max-width:700px) 48vw, 19vw"><img src="assets/img/tamil-15-publication-c-443.webp" width="443" height="591" alt="The archive website on a laptop beside the open publication" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:75;--y:516;--w:300">PUBLICATION AND WEBSITE</h3><div class="abs dp__text" style="--x:420;--y:516;--w:270"><p>The publication reads like a specimen book: stone, palm, print and digital, four pages each. Every letterform has a codex ID (material, type, number), so STN-U-01 is the first vowel in stone.</p></div><div class="abs dp__text" style="--x:766;--y:516;--w:270"><p>The website uses the same IDs. You carve, scratch or stamp each letter and hear its sound.</p><p class="dp__links"><a class="textlink" href="https://tamil-archival.netlify.app/" target="_blank" rel="noopener">tamil-archival.netlify.app<span aria-hidden="true"> ↗</span></a></p></div></section></div></article>
+<article class="page page--process" aria-labelledby="pr-tamil-digital-intro">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-tamil-digital-intro">Digital archive</h3>
+      <div class="pp__body"><p>A web platform that extends the publication. Materials are simulated on screen so you can feel how the script changed.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-16-interaction-640.avif 640w, assets/img/tamil-16-interaction-1280.avif 1280w, assets/img/tamil-16-interaction-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-16-interaction-640.webp 640w, assets/img/tamil-16-interaction-1280.webp 1280w, assets/img/tamil-16-interaction-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-16-interaction-1280.webp" width="1920" height="1080" alt="A laptop on stone beside the printed publication, a hand on the trackpad" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - INTERACTION PART WITH THE PUBLICATION</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/video01.mp4" aria-label="Immersive Entry (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Immersive Entry</span><small>A scroll-triggered Tamil poem establishes immediate cultural immersion, pacing the user's entry into the archive before introducing the academic framework.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/video02.mp4" aria-label="Codex Navigation (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Codex Navigation</span><small>An integrated dropdown system utilising the Codex Index, allowing users to precisely filter and retrieve letterforms based on their publication coordinates.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/stone.mp4" aria-label="Material Simulation: Stone (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Material Simulation: Stone</span><small>Sustained user interaction mimics the physical resistance and heavy labour of carving glyphs into rock.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/palm.mp4" aria-label="Material Simulation: Palm Leaf (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Material Simulation: Palm Leaf</span><small>Lighter, continuous cursor movements reflect the delicate scratching technique required to write on dried leaves without tearing them.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/print.mp4" aria-label="Material Simulation: Print (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Material Simulation: Print</span><small>A rigid, stamping interaction replicates the mechanical uniformity, precision, and repetition of the printing press.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/digital.mp4" aria-label="Material Simulation: Digital (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Material Simulation: Digital</span><small>Instantaneous, fluid responsiveness highlights the scalability and complete lack of physical friction in pixel-based rendering.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-17-morphology-640.avif 640w, assets/img/tamil-17-morphology-1280.avif 1280w, assets/img/tamil-17-morphology-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-17-morphology-640.webp 640w, assets/img/tamil-17-morphology-1280.webp 1280w, assets/img/tamil-17-morphology-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-17-morphology-1280.webp" width="1920" height="1440" alt="Laptop on stone showing one Tamil letterform across four eras" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - MORPHOLOGY: ONE LETTERFORM, FOUR ERAS</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/morpho.mp4" aria-label="Morphology &amp; Phonetics (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Morphology &amp; Phonetics</span><small>An analytical view tracking the structural deformation of the glyph across eras, paired with its native audio pronunciation.</small></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/sound.mp4" aria-label="Phonetics: native audio pronunciation (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Phonetics: native audio pronunciation</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/tamil-18-matrix-640.avif 640w, assets/img/tamil-18-matrix-1280.avif 1280w, assets/img/tamil-18-matrix-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/tamil-18-matrix-640.webp 640w, assets/img/tamil-18-matrix-1280.webp 1280w, assets/img/tamil-18-matrix-1920.webp 1920w" sizes="100vw"><img src="assets/img/tamil-18-matrix-1280.webp" width="1920" height="1440" alt="Laptop showing the Uyir Mei matrix of vowel and consonant combinations" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - UYIRMEI MATRIX: 216 COMBINATIONS</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="tamil/table.mp4" aria-label="Table Matrix (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Table Matrix</span><small>An interactive grid that visually maps the intersections between vowels and consonants, revealing the underlying mathematical logic of the Tamil script.</small></figcaption>
+  </div>
+</figure>
+<div class="pv-end"><a class="btn" href="#/glasgow">Next: IN5NITE Expressions →</a><a class="textlink" href="#work">Back to all work</a></div>
+</section>
+<section class="project" id="glasgow" data-view aria-label="03 IN5NITE Expressions">
+<div class="pv-bar"><a class="pv-back" href="#work">← All work</a><span class="pv-count">03 / 04 · IN5NITE Expressions</span><span class="pv-nav"><a href="#/tamil" aria-label="Previous project: Tamil Material Archive">← Prev</a><a href="#/mml" aria-label="Next project: MML">Next →</a></span></div>
+<article class="page page--hero" aria-labelledby="view-glasgow-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-01-hero-640.avif 640w, assets/img/glasgow-01-hero-1280.avif 1280w, assets/img/glasgow-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-01-hero-640.webp 640w, assets/img/glasgow-01-hero-1280.webp 1280w, assets/img/glasgow-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-01-hero-1280.webp" width="1920" height="1080" alt="Five Glasgow district posters in street display cases on a night-time brick wall" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">03 / CITY IDENTITY · GENERATIVE SYSTEM</p>
+    <h2 class="hero__title" id="view-glasgow-title">IN5NITE EXPRESSIONS</h2>
+    <p class="hero__line">A city logo that speaks.</p>
+    <p class="hero__tag">GENERATIVE IDENTITY · DISTRICT BADGES · TYPEFACE · WEBSITE</p>
+  </div>
+</article>
+<article class="page page--text" data-layout="left" aria-labelledby="glasgow-name">
+  <div class="page__inner">
+    <div class="strip"><div class="abs abs--h strip__item" style="--x:75;--y:74;--w:616;--h:372"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-02-kelvingrove-1137.webp" data-alt="Red sandstone building in Glasgow" aria-label="Enlarge image: Red sandstone building in Glasgow"><picture><source type="image/avif" srcset="assets/img/glasgow-02-kelvingrove-640.avif 640w, assets/img/glasgow-02-kelvingrove-1137.avif 1137w" sizes="(max-width:700px) 100vw, 42vw"><source type="image/webp" srcset="assets/img/glasgow-02-kelvingrove-640.webp 640w, assets/img/glasgow-02-kelvingrove-1137.webp 1137w" sizes="(max-width:700px) 100vw, 42vw"><img src="assets/img/glasgow-02-kelvingrove-1137.webp" width="1137" height="758" alt="Red sandstone building in Glasgow" loading="lazy" decoding="async"></picture></button></div></div>
+    <div class="cols">
+      <div class="col col--name"><h3 id="glasgow-name">IN5NITE EXPRESSIONS</h3></div>
+      <div class="col col--body">
+        
+        <h4>CONTEXT</h4><p>Cities usually get one fixed mark.</p>
+        <h4>IDEA</h4><p>Glasgow’s identity is generated, not drawn. Five districts share one flexible visual system and shift with time of day and crowd density, so the mark is never the same twice.</p>
+      </div>
+      <div class="col col--deliv" data-cols="2">
+        <h4>DELIVERABLES</h4>
+        <ul class="dash"><li>Generative identity system (vessel, time of day, crowd density)</li><li>Five district badges</li><li>FVS generator: a custom tool that builds each district’s vessel</li><li>Mack Display typeface, built from Mackintosh architecture</li><li>Poster system</li><li>Motion film</li><li>Public website with embedded generator</li><li>Brand book</li></ul>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-glasgow-overview">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-overview">Overview</h3>
+      <div class="pp__body"><p>A city identity that is generated, not fixed. Each district gets its own version of the mark, all built from one structural language.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-glasgow-core-idea">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-core-idea">Core idea</h3>
+      <div class="pp__body"><p>A city is not one image. The identity has three parts: a fixed Mackintosh-based skeleton, fieldwork data, and behaviour that responds to time, crowds and weather.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-03-motion-film-640.avif 640w, assets/img/glasgow-03-motion-film-1280.avif 1280w, assets/img/glasgow-03-motion-film-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-03-motion-film-640.webp 640w, assets/img/glasgow-03-motion-film-1280.webp 1280w, assets/img/glasgow-03-motion-film-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-03-motion-film-1280.webp" width="1920" height="1280" alt="Laptop held in a hand showing the motion film title “What if one city could have infinite expressions”" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - WHAT IF ONE CITY COULD HAVE IN5NITE EXPRESSIONS: THE MOTION FILM</span></figcaption>
+  </div>
+</figure>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="HOW IT WORKS"><h3 class="abs dp__head" style="--x:689;--y:366;--w:240">HOW IT WORKS</h3><div class="abs dp__text" style="--x:937;--y:366;--w:243"><p>Every district badge runs on one engine: a fixed architectural vessel, a colour that shifts with the time of day, and a layer driven by crowd density.</p></div></section></div></article>
+<article class="page page--process" aria-labelledby="pr-glasgow-layers">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-layers">System design</h3>
+      <div class="pp__body"><p>Three layers: a skeleton built from Mackintosh geometry, district patterns from the FVS tool, and behaviour that shifts with time of day, crowds and environment.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process pp--img" aria-labelledby="pr-glasgow-research">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="1"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/city1.webp" data-alt="Process image 1 for Foundation Research" aria-label="Enlarge image: Process image 1 for Foundation Research"><img src="assets/process/city1.webp" width="1134" height="1342" alt="Process image 1 for Foundation Research" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-research">Research</h3>
+      <div class="pp__body"><p>Lynch’s five urban elements map the city. Mackintosh’s geometry is reduced to bars, grids and circles. Fieldwork photos of stone, grids and light feed the FVS tool.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-04-badges-640.avif 640w, assets/img/glasgow-04-badges-1280.avif 1280w, assets/img/glasgow-04-badges-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-04-badges-640.webp 640w, assets/img/glasgow-04-badges-1280.webp 1280w, assets/img/glasgow-04-badges-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-04-badges-1280.webp" width="1920" height="1080" alt="Glasgow district badges set into dark stone" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - THE FIVE DISTRICT BADGES</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process" aria-labelledby="pr-glasgow-city-centre">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-city-centre">City Centre logo</h3>
+      <div class="pp__body"><p>The name is set in the Mackintosh typeface. The FVS tool turns City Centre photos (rigid grids, narrow wynds, heavy stone) into pattern. Early tests then change density and contrast with the environment.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-glasgow-fvs">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-glasgow-fvs">FVS tool</h3>
+      <div class="pp__body"><p>A browser tool that turns research-trip photos into patterns, using grid logic, rotation, scale and colour on SVG modules.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="FVS TOOL"><div class="abs abs--h dp__img" style="--x:75;--y:222;--w:792;--h:518"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-05-fvs-tool-1431.webp" data-alt="The FVS generator interface with module shapes and a matrix of badge fragments" aria-label="Enlarge image: The FVS generator interface with module shapes and a matrix of badge fragments"><picture><source type="image/avif" srcset="assets/img/glasgow-05-fvs-tool-640.avif 640w, assets/img/glasgow-05-fvs-tool-1280.avif 1280w, assets/img/glasgow-05-fvs-tool-1431.avif 1431w" sizes="(max-width:700px) 48vw, 54vw"><source type="image/webp" srcset="assets/img/glasgow-05-fvs-tool-640.webp 640w, assets/img/glasgow-05-fvs-tool-1280.webp 1280w, assets/img/glasgow-05-fvs-tool-1431.webp 1431w" sizes="(max-width:700px) 48vw, 54vw"><img src="assets/img/glasgow-05-fvs-tool-1280.webp" width="1431" height="822" alt="The FVS generator interface with module shapes and a matrix of badge fragments" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:940;--y:554;--w:200">FVS TOOL</h3><div class="abs dp__text" style="--x:940;--y:600;--w:262"><p>I built the Flexible Visual System (FVS) generator to derive each district’s vessel from fieldwork photography.</p><p>Import a shape, assign fragments, expand it into a matrix, export as SVG or PNG.</p><p class="dp__links"><a class="textlink" href="https://myfvs.netlify.app/" target="_blank" rel="noopener">myfvs.netlify.app<span aria-hidden="true"> ↗</span></a></p></div></section></div></article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-06-public-site-640.avif 640w, assets/img/glasgow-06-public-site-1280.avif 1280w, assets/img/glasgow-06-public-site-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-06-public-site-640.webp 640w, assets/img/glasgow-06-public-site-1280.webp 1280w, assets/img/glasgow-06-public-site-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-06-public-site-1280.webp" width="1920" height="1080" alt="The Glasgow public site open on a laptop in front of a green backdrop" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - THE PUBLIC SITE: FIVE DISTRICTS, TOOLKIT AND GENERATOR</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-07-mack-display-640.avif 640w, assets/img/glasgow-07-mack-display-1280.avif 1280w, assets/img/glasgow-07-mack-display-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-07-mack-display-640.webp 640w, assets/img/glasgow-07-mack-display-1280.webp 1280w, assets/img/glasgow-07-mack-display-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-07-mack-display-1280.webp" width="1920" height="1080" alt="Mack Display alphabet specimen on a sheet of paper" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - MACK DISPLAY, SPECIMEN</span></figcaption>
+  </div>
+</figure>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="TYPE AND POSTERS"><div class="abs abs--h dp__img" style="--x:75;--y:125;--w:207;--h:293"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-08-poster-stone-circle-416.webp" data-alt="Eighthill Stone Circle poster in purple" aria-label="Enlarge image: Eighthill Stone Circle poster in purple"><picture><source type="image/avif" srcset="assets/img/glasgow-08-poster-stone-circle-416.avif 416w" sizes="(max-width:700px) 30vw, 14vw"><source type="image/webp" srcset="assets/img/glasgow-08-poster-stone-circle-416.webp 416w" sizes="(max-width:700px) 30vw, 14vw"><img src="assets/img/glasgow-08-poster-stone-circle-416.webp" width="416" height="589" alt="Eighthill Stone Circle poster in purple" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:350;--y:125;--w:207;--h:293"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-09-poster-museum-416.webp" data-alt="Riverside Museum poster in orange" aria-label="Enlarge image: Riverside Museum poster in orange"><picture><source type="image/avif" srcset="assets/img/glasgow-09-poster-museum-416.avif 416w" sizes="(max-width:700px) 30vw, 14vw"><source type="image/webp" srcset="assets/img/glasgow-09-poster-museum-416.webp 416w" sizes="(max-width:700px) 30vw, 14vw"><img src="assets/img/glasgow-09-poster-museum-416.webp" width="416" height="589" alt="Riverside Museum poster in orange" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:625;--y:125;--w:207;--h:293"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-10-poster-goma-416.webp" data-alt="Gallery of Modern Art poster in blue" aria-label="Enlarge image: Gallery of Modern Art poster in blue"><picture><source type="image/avif" srcset="assets/img/glasgow-10-poster-goma-416.avif 416w" sizes="(max-width:700px) 30vw, 14vw"><source type="image/webp" srcset="assets/img/glasgow-10-poster-goma-416.webp 416w" sizes="(max-width:700px) 30vw, 14vw"><img src="assets/img/glasgow-10-poster-goma-416.webp" width="416" height="589" alt="Gallery of Modern Art poster in blue" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:900;--y:125;--w:207;--h:293"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-11-poster-langside-416.webp" data-alt="Langside Hall poster in red" aria-label="Enlarge image: Langside Hall poster in red"><picture><source type="image/avif" srcset="assets/img/glasgow-11-poster-langside-416.avif 416w" sizes="(max-width:700px) 30vw, 14vw"><source type="image/webp" srcset="assets/img/glasgow-11-poster-langside-416.webp 416w" sizes="(max-width:700px) 30vw, 14vw"><img src="assets/img/glasgow-11-poster-langside-416.webp" width="416" height="589" alt="Langside Hall poster in red" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:1175;--y:125;--w:207;--h:293"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-12-poster-cathedral-416.webp" data-alt="Glasgow Cathedral poster in green" aria-label="Enlarge image: Glasgow Cathedral poster in green"><picture><source type="image/avif" srcset="assets/img/glasgow-12-poster-cathedral-416.avif 416w" sizes="(max-width:700px) 30vw, 14vw"><source type="image/webp" srcset="assets/img/glasgow-12-poster-cathedral-416.webp 416w" sizes="(max-width:700px) 30vw, 14vw"><img src="assets/img/glasgow-12-poster-cathedral-416.webp" width="416" height="589" alt="Glasgow Cathedral poster in green" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:420;--y:516;--w:270;text-align:right">TYPE AND POSTERS</h3><div class="abs dp__text" style="--x:765;--y:516;--w:272"><p>Mack Display is a typeface built from Mackintosh architecture found across Glasgow.</p></div><div class="abs dp__text" style="--x:1108;--y:516;--w:272"><p>It sets the poster series, one landmark per district (Eighthill Stone Circle, Riverside Museum, Gallery of Modern Art, Glasgow Cathedral, Langside Hall), each in its district’s colour.</p></div></section></div></article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-13-merch-640.avif 640w, assets/img/glasgow-13-merch-1280.avif 1280w, assets/img/glasgow-13-merch-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-13-merch-640.webp 640w, assets/img/glasgow-13-merch-1280.webp 1280w, assets/img/glasgow-13-merch-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-13-merch-1280.webp" width="1920" height="1080" alt="Five people wearing district-coloured tees and caps and carrying totes" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - MERCH: TEES, CAPS, TOTES</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/glasgow-14-brand-book-640.avif 640w, assets/img/glasgow-14-brand-book-1280.avif 1280w, assets/img/glasgow-14-brand-book-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/glasgow-14-brand-book-640.webp 640w, assets/img/glasgow-14-brand-book-1280.webp 1280w, assets/img/glasgow-14-brand-book-1920.webp 1920w" sizes="100vw"><img src="assets/img/glasgow-14-brand-book-1280.webp" width="1920" height="1072" alt="Brand guidelines booklet showing the five district badges" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - BRAND GUIDELINES</span></figcaption>
+  </div>
+</figure>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="MERCH AND BRAND BOOK"><div class="abs abs--h dp__img" style="--x:75;--y:148;--w:616;--h:372"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-15-merch-caps-1376.webp" data-alt="Caps in the five district colours on a plinth" aria-label="Enlarge image: Caps in the five district colours on a plinth"><picture><source type="image/avif" srcset="assets/img/glasgow-15-merch-caps-640.avif 640w, assets/img/glasgow-15-merch-caps-1280.avif 1280w, assets/img/glasgow-15-merch-caps-1376.avif 1376w" sizes="(max-width:700px) 48vw, 42vw"><source type="image/webp" srcset="assets/img/glasgow-15-merch-caps-640.webp 640w, assets/img/glasgow-15-merch-caps-1280.webp 1280w, assets/img/glasgow-15-merch-caps-1376.webp 1376w" sizes="(max-width:700px) 48vw, 42vw"><img src="assets/img/glasgow-15-merch-caps-1280.webp" width="1376" height="760" alt="Caps in the five district colours on a plinth" loading="lazy" decoding="async"></picture></button></div><div class="abs abs--h dp__img" style="--x:758;--y:148;--w:624;--h:372"><button type="button" class="zoom" data-lightbox="assets/img/glasgow-16-merch-totes-1193.webp" data-alt="Tote bags in the five district colours on a wooden stool and crate" aria-label="Enlarge image: Tote bags in the five district colours on a wooden stool and crate"><picture><source type="image/avif" srcset="assets/img/glasgow-16-merch-totes-640.avif 640w, assets/img/glasgow-16-merch-totes-1193.avif 1193w" sizes="(max-width:700px) 48vw, 43vw"><source type="image/webp" srcset="assets/img/glasgow-16-merch-totes-640.webp 640w, assets/img/glasgow-16-merch-totes-1193.webp 1193w" sizes="(max-width:700px) 48vw, 43vw"><img src="assets/img/glasgow-16-merch-totes-1193.webp" width="1193" height="684" alt="Tote bags in the five district colours on a wooden stool and crate" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:420;--y:592;--w:270;text-align:right">MERCH AND BRAND BOOK</h3><div class="abs dp__text" style="--x:765;--y:592;--w:270"><p>The system leaves the screen on tees, caps and totes. Worn together, the five districts still read as five places, not one system blurring into sameness.</p></div><div class="abs dp__text" style="--x:1108;--y:592;--w:270"><p>Brand guidelines hold the rules for the badges, colour and type.</p></div></section></div></article>
+<div class="pv-end"><a class="btn" href="#/mml">Next: MML →</a><a class="textlink" href="#work">Back to all work</a></div>
+</section>
+<section class="project" id="mml" data-view aria-label="04 MML">
+<div class="pv-bar"><a class="pv-back" href="#work">← All work</a><span class="pv-count">04 / 04 · MML</span><span class="pv-nav"><a href="#/glasgow" aria-label="Previous project: IN5NITE Expressions">← Prev</a><a href="#/misunderstood" aria-label="Next project: Misunderstood">Next →</a></span></div>
+<article class="page page--hero" aria-labelledby="view-mml-title">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-01-hero-640.avif 640w, assets/img/mml-01-hero-1280.avif 1280w, assets/img/mml-01-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-01-hero-640.webp 640w, assets/img/mml-01-hero-1280.webp 1280w, assets/img/mml-01-hero-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-01-hero-1280.webp" width="1920" height="1080" alt="The orange-red stepped MML waveform logo on deep navy" loading="lazy" decoding="async" class="page__img"></picture>
+    <p class="hero__label">04 / REBRAND</p>
+    <h2 class="hero__title" id="view-mml-title">MML</h2>
+    <p class="hero__line">Noise, turned into harmony.</p>
+    <p class="hero__tag">LOGO · VISUAL SYSTEM · POSTERS · BROCHURE</p>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-02-logo-banner-640.avif 640w, assets/img/mml-02-logo-banner-1280.avif 1280w, assets/img/mml-02-logo-banner-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-02-logo-banner-640.webp 640w, assets/img/mml-02-logo-banner-1280.webp 1280w, assets/img/mml-02-logo-banner-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-02-logo-banner-1280.webp" width="1920" height="1080" alt="MML logo banner hung across the library building facade" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - LOGO BANNER ON THE BUILDING</span></figcaption>
+  </div>
+</figure>
+<article class="page page--text" data-layout="indent" aria-labelledby="mml-name">
+  <div class="page__inner">
+    <div class="strip"><div class="abs abs--h strip__item" style="--x:75;--y:74;--w:616;--h:372"><button type="button" class="zoom" data-lightbox="assets/img/mml-03-building-1920.webp" data-alt="An MML banner hung between the columns of the library building" aria-label="Enlarge image: An MML banner hung between the columns of the library building"><picture><source type="image/avif" srcset="assets/img/mml-03-building-640.avif 640w, assets/img/mml-03-building-1280.avif 1280w, assets/img/mml-03-building-1920.avif 1920w" sizes="(max-width:700px) 100vw, 42vw"><source type="image/webp" srcset="assets/img/mml-03-building-640.webp 640w, assets/img/mml-03-building-1280.webp 1280w, assets/img/mml-03-building-1920.webp 1920w" sizes="(max-width:700px) 100vw, 42vw"><img src="assets/img/mml-03-building-1280.webp" width="1920" height="1080" alt="An MML banner hung between the columns of the library building" loading="lazy" decoding="async"></picture></button></div></div>
+    <div class="cols">
+      <div class="col col--name"><h3 id="mml-name">MARX MEMORIAL LIBRARY</h3></div>
+      <div class="col col--body">
+        <p class="note">Voted “MOST INNOVATIVE PROJECT”</p>
+        <h4>CONTEXT</h4><p>An archive isn’t neutral. How it’s arranged decides what gets seen.</p>
+        <h4>IDEA</h4><p>MML becomes the Archive of Collective Action: a radio tuning in a century of voices. The logo steps like a waveform. Orange-red, navy, cream.</p>
+      </div>
+      <div class="col col--deliv">
+        <h4>DELIVERABLES</h4>
+        <ul class="dash"><li>Identity system: logo, typography, colour</li><li>Poster series</li><li>Tri-fold brochure</li><li>Exhibition display and projection</li><li>Immersive 3D web page and generative waveform tool</li></ul>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-mml-radio">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-radio">The radio idea</h3>
+      <div class="pp__body"><p>A group brainstorm led to radio. Noise and harmony turned the chaotic shelves into signal, and the identity is the moment of tuning in.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/Old-new.mp4" aria-label="From Noise to Frequency (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - From Noise to Frequency</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-research">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="2"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-P001.webp" data-alt="Process image 1 for Archival Research &amp; Strategy" aria-label="Enlarge image: Process image 1 for Archival Research &amp; Strategy"><img src="assets/process/mml-P001.webp" width="1024" height="1024" alt="Process image 1 for Archival Research &amp; Strategy" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-P002.webp" data-alt="Process image 2 for Archival Research &amp; Strategy" aria-label="Enlarge image: Process image 2 for Archival Research &amp; Strategy"><img src="assets/process/mml-P002.webp" width="1024" height="1024" alt="Process image 2 for Archival Research &amp; Strategy" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-research">Research</h3>
+      <div class="pp__body"><p>The archive is dense and hard to enter, so the idea is to show without showing: boil it down to a few clear signals. Following the V&amp;A, the name is shortened to MML, which puts some distance between the library’s political history and its new public face.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-mml-mark">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-mark">The mark</h3>
+      <div class="pp__body"><p>Two Ms and an L fuse into one stepped block. It reads as dominoes, a printing press and a radio waveform at once.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-logo-process">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="1"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-P003.webp" data-alt="Process image 1 for Logo Design Process" aria-label="Enlarge image: Process image 1 for Logo Design Process"><img src="assets/process/mml-P003.webp" width="3410" height="1578" alt="Process image 1 for Logo Design Process" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-logo-process">Logo process</h3>
+      <div class="pp__body"><p>The three letters were iterated into a single stepped block. The final mark reads as a waveform and nods to the building’s printing-press history.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-typography">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="3"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-typo01.webp" data-alt="Process image 1 for Typography Selection" aria-label="Enlarge image: Process image 1 for Typography Selection"><img src="assets/process/mml-typo01.webp" width="1791" height="1792" alt="Process image 1 for Typography Selection" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-typo02.webp" data-alt="Process image 2 for Typography Selection" aria-label="Enlarge image: Process image 2 for Typography Selection"><img src="assets/process/mml-typo02.webp" width="3264" height="2347" alt="Process image 2 for Typography Selection" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-typo03.webp" data-alt="Process image 3 for Typography Selection" aria-label="Enlarge image: Process image 3 for Typography Selection"><img src="assets/process/mml-typo03.webp" width="1952" height="2167" alt="Process image 3 for Typography Selection" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-typography">Typography</h3>
+      <div class="pp__body"><p>Poppins for clarity, Crimson Pro for printed pieces to bring some archival warmth. The pairing comes from looking at MoMA and The Met.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-04-poster-case-640.avif 640w, assets/img/mml-04-poster-case-1280.avif 1280w, assets/img/mml-04-poster-case-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-04-poster-case-640.webp 640w, assets/img/mml-04-poster-case-1280.webp 1280w, assets/img/mml-04-poster-case-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-04-poster-case-1280.webp" width="1920" height="1280" alt="MML posters in a street bus-shelter display case" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - POSTER SERIES, STREET DISPLAY CASE</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-05-poster-wall-640.avif 640w, assets/img/mml-05-poster-wall-1280.avif 1280w, assets/img/mml-05-poster-wall-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-05-poster-wall-640.webp 640w, assets/img/mml-05-poster-wall-1280.webp 1280w, assets/img/mml-05-poster-wall-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-05-poster-wall-1280.webp" width="1920" height="1280" alt="Large 1933–43 MML poster mounted on a concrete wall" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - 1933–43 POSTER ON THE CONCRETE WALL</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-visual-language">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="2"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-14.webp" data-alt="Process image 1 for Visual Language Generation" aria-label="Enlarge image: Process image 1 for Visual Language Generation"><img src="assets/process/mml-14.webp" width="2000" height="1414" alt="Process image 1 for Visual Language Generation" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-15.webp" data-alt="Process image 2 for Visual Language Generation" aria-label="Enlarge image: Process image 2 for Visual Language Generation"><img src="assets/process/mml-15.webp" width="2000" height="1414" alt="Process image 2 for Visual Language Generation" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-visual-language">Visual language</h3>
+      <div class="pp__body"><p>Archival photographs are abstracted in Photoshop into sound-frequency patterns. Grunge texture, bold type and a tight palette nod to the printing heritage without looking like a music brand.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-06-brochure-640.avif 640w, assets/img/mml-06-brochure-1280.avif 1280w, assets/img/mml-06-brochure-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-06-brochure-640.webp 640w, assets/img/mml-06-brochure-1280.webp 1280w, assets/img/mml-06-brochure-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-06-brochure-1280.webp" width="1920" height="1080" alt="Tri-fold MML brochure and a 2026 calendar on navy" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - TRI-FOLD BROCHURE AND 2026 CALENDAR</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process" aria-labelledby="pr-mml-brochure">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-brochure">Brochure</h3>
+      <div class="pp__body"><p>A cropped &quot;L&quot; opens like a doorway. Waveform lines of the building and an orange stroke link the collection details.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-fold">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="4"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-Brochure4.webp" data-alt="Process image 1 for Brochure Fold Failures" aria-label="Enlarge image: Process image 1 for Brochure Fold Failures"><img src="assets/process/mml-Brochure4.webp" width="2486" height="1169" alt="Process image 1 for Brochure Fold Failures" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-Brochure2.webp" data-alt="Process image 2 for Brochure Fold Failures" aria-label="Enlarge image: Process image 2 for Brochure Fold Failures"><img src="assets/process/mml-Brochure2.webp" width="2486" height="1169" alt="Process image 2 for Brochure Fold Failures" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-Brochure3.webp" data-alt="Process image 3 for Brochure Fold Failures" aria-label="Enlarge image: Process image 3 for Brochure Fold Failures"><img src="assets/process/mml-Brochure3.webp" width="2486" height="1169" alt="Process image 3 for Brochure Fold Failures" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-Brochure1.webp" data-alt="Process image 4 for Brochure Fold Failures" aria-label="Enlarge image: Process image 4 for Brochure Fold Failures"><img src="assets/process/mml-Brochure1.webp" width="1167" height="2486" alt="Process image 4 for Brochure Fold Failures" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-fold">Folded brochure</h3>
+      <div class="pp__body"><p>A doorway into the archive for first-time visitors. The back is a reusable events calendar.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--detail"><div class="page__inner"><section class="dp__group" aria-label="NOISE TO HARMONY"><div class="abs abs--h dp__img" style="--x:208;--y:258;--w:442;--h:313"><button type="button" class="zoom" data-lightbox="assets/img/mml-07-portraits-1106.webp" data-alt="Two portraits side by side, one photographic and one rendered as a waveform pattern" aria-label="Enlarge image: Two portraits side by side, one photographic and one rendered as a waveform pattern"><picture><source type="image/avif" srcset="assets/img/mml-07-portraits-640.avif 640w, assets/img/mml-07-portraits-1106.avif 1106w" sizes="(max-width:700px) 48vw, 30vw"><source type="image/webp" srcset="assets/img/mml-07-portraits-640.webp 640w, assets/img/mml-07-portraits-1106.webp 1106w" sizes="(max-width:700px) 48vw, 30vw"><img src="assets/img/mml-07-portraits-1106.webp" width="1106" height="783" alt="Two portraits side by side, one photographic and one rendered as a waveform pattern" loading="lazy" decoding="async"></picture></button></div><h3 class="abs dp__head" style="--x:764;--y:366;--w:200">NOISE TO HARMONY</h3><div class="abs dp__text" style="--x:986;--y:366;--w:270"><p>The logo steps like a waveform: noise settling into harmony. The same orange-red, navy and cream carry it across the poster series, a tri-fold brochure with the 2026 calendar on the reverse, and the library’s own building.</p><p class="dp__links"><a class="textlink" href="https://mml-imgconverter.netlify.app/" target="_blank" rel="noopener">MML Generative Tool<span aria-hidden="true"> ↗</span></a></p></div></section></div></article>
+<article class="page page--process" aria-labelledby="pr-mml-digital">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-digital">Immersive web page</h3>
+      <div class="pp__body"><p>A coded 3D page built around draggable frequency lines. Each collection is a channel, meant to pull in new audiences before they visit.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--fullbleed">
+  <div class="page__inner">
+    <picture class="page__bg"><source type="image/avif" srcset="assets/img/mml-08-immersive-640.avif 640w, assets/img/mml-08-immersive-1280.avif 1280w, assets/img/mml-08-immersive-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/img/mml-08-immersive-640.webp 640w, assets/img/mml-08-immersive-1280.webp 1280w, assets/img/mml-08-immersive-1920.webp 1920w" sizes="100vw"><img src="assets/img/mml-08-immersive-1280.webp" width="1920" height="1080" alt="The immersive MML web page open on a laptop" loading="lazy" decoding="async" class="page__img"></picture>
+    <figcaption class="chip"><span>FIG - IMMERSIVE WEBPAGE</span> <a class="chip__link" href="https://portfolio-mml02.netlify.app" target="_blank" rel="noopener">VIEW LIVE ↗</a></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/video1.mp4" aria-label="Digital Ecosystem: WebGL Immersive Page (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Digital Ecosystem: WebGL Immersive Page</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/video02.mp4" aria-label="Digital Ecosystem: WebGL Immersive Page (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Digital Ecosystem: WebGL Immersive Page</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/video03.mp4" aria-label="Digital Ecosystem: WebGL Immersive Page (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Digital Ecosystem: WebGL Immersive Page</span></figcaption>
+  </div>
+</figure>
+<article class="page page--process pp--img" aria-labelledby="pr-mml-ui-clutter">
+  <div class="page__inner">
+    <div class="pp__imgs" data-count="2"><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-ui1.webp" data-alt="Process image 1 for Early UI Clutter &amp; Iteration" aria-label="Enlarge image: Process image 1 for Early UI Clutter &amp; Iteration"><img src="assets/process/mml-ui1.webp" width="1560" height="912" alt="Process image 1 for Early UI Clutter &amp; Iteration" loading="lazy" decoding="async"></button></div><div class="pp__img"><button type="button" class="zoom" data-lightbox="assets/process/mml-ui2.webp" data-alt="Process image 2 for Early UI Clutter &amp; Iteration" aria-label="Enlarge image: Process image 2 for Early UI Clutter &amp; Iteration"><img src="assets/process/mml-ui2.webp" width="2082" height="1122" alt="Process image 2 for Early UI Clutter &amp; Iteration" loading="lazy" decoding="async"></button></div></div>
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-ui-clutter">Early UI</h3>
+      <div class="pp__body"><p>The first version leaned too hard on the radio idea and got cluttered, with posters floating everywhere. The frequency bar survived and became the final interface.</p></div>
+    </div>
+  </div>
+</article>
+<article class="page page--process" aria-labelledby="pr-mml-generative">
+  <div class="page__inner">
+    
+    <div class="pp__grid">
+      <h3 class="pp__title" id="pr-mml-generative">Generative tool</h3>
+      <div class="pp__body"><p>A browser tool that turns any uploaded image into MML-style waveform output: the Photoshop method as code, so the library can make its own on-brand assets.</p></div>
+    </div>
+  </div>
+</article>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/video04.mp4" aria-label="Generative Visual Tool (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Generative Visual Tool</span></figcaption>
+  </div>
+</figure>
+<figure class="page page--video">
+  <div class="page__inner">
+    <video muted loop playsinline preload="none" data-src="mml/video06.mp4" aria-label="Generative Visual Tool (looping screen recording)"></video>
+    <figcaption class="chip chip--multi"><span>FIG - Generative Visual Tool</span></figcaption>
+  </div>
+</figure>
+<article class="page page--motion" aria-label="MML notes"><div class="page__inner"><blockquote class="reel__thanks"><p>“This project exists because of a shared effort. My teammate Sarah brought a level of craft and care that quietly holds everything together, shaping the outcome in ways that go far beyond the surface.”</p><footer>Special thanks</footer></blockquote></div></article>
+<div class="pv-end"><a class="btn" href="#/misunderstood">Next: Misunderstood →</a><a class="textlink" href="#work">Back to all work</a></div>
+</section>
+</div>
+
+<section class="archive-cta" id="archive" data-categories="archive" aria-label="Visual Archive">
+  <div class="archive-cta__in">
+    <p class="archive-cta__label">Visual Archive</p>
+    <p class="archive-cta__text">Film and music posters, photography and a cinematography showreel.</p>
+    <button type="button" class="btn" data-open-archive aria-haspopup="dialog">Explore Visual Archive</button>
   </div>
 </section>
 
-<section id="work" class="works-section">
-  <div class="filter-row">
-    <button class="fpill on" data-filter="all">All</button>
-    <button class="fpill" data-filter="branding">Branding</button>
-    <button class="fpill" data-filter="web">Web & Interactive</button>
-    <button class="fpill" data-filter="campaign">Campaigns</button>
-    <button class="fpill" data-filter="archive">Archive</button>
-  </div>
-
-  <div class="portfolio-grid" id="portfolio-grid">
-    <div class="grid-item open-modal-btn" data-category="branding,web" data-title="MML Rebrand">
-      <div class="item-badge case-study">Case Study</div>
-      <img src="mml/mml-02.webp" alt="MML Rebrand" class="grid-img">
-      <div class="grid-info">
-        <h3 class="grid-title">MML Rebrand</h3>
-        <span class="grid-tag">Branding / Web</span>
-      </div>
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about__grid">
+    <div class="about__intro reveal">
+      <h2 class="about__label" id="about-title">Profile</h2>
+      <div class="about__bio"><p>Graphic designer specialising in branding and brand identity. I start from research and context, then build visual systems that work across print, screen and the street. Previously six months at OPN Advertising, Chennai, delivering brand and campaign work to live deadlines.</p><p>Seeking a junior graphic design role in a creative studio or agency.</p></div>
+      <p class="availability">Available for permanent UK roles from September 2026 · PSW visa · No sponsorship required</p>
     </div>
-
-    <div class="grid-item open-modal-btn" data-category="web,branding" data-title="Tamil Material Archive">
-      <div class="item-badge case-study">Case Study</div>
-      <img src="tamil/Cover.webp" alt="Tamil Archive" class="grid-img">
-      <div class="grid-info">
-        <h3 class="grid-title">Tamil Archive</h3>
-        <span class="grid-tag">Web / Publication</span>
-      </div>
-    </div>
-
-    <div class="grid-item open-modal-btn" data-category="campaign,branding" data-title="MISUNDERSTOOD Campaign">
-      <div class="item-badge case-study">Case Study</div>
-      <img src="Misunderstood/Mockup01.webp" alt="MISUNDERSTOOD Campaign" class="grid-img">
-      <div class="grid-info">
-        <h3 class="grid-title">MISUNDERSTOOD</h3>
-        <span class="grid-tag">Campaign / Posters</span>
-      </div>
-    </div>
-
-    <div class="grid-item open-modal-btn" data-category="branding,web" data-title="Glasgow Living Identity System">
-      <div class="item-badge in-progress">MA Project · In Progress</div>
-      <img src="city2.webp" alt="Glasgow Living Identity System" class="grid-img">
-      <div class="grid-info">
-        <h3 class="grid-title">Glasgow Living Identity System</h3>
-        <span class="grid-tag">Generative identity</span>
-      </div>
-    </div>
-
-    <div class="archive-trigger-block open-modal-btn" data-category="archive" data-title="Visual Archive">
-      <button class="archive-btn">Explore Visual Archive</button>
+    <div class="about__image reveal"><picture><source type="image/avif" srcset="assets/img/portrait-640.avif 640w, assets/img/portrait-1123.avif 1123w" sizes="(max-width:900px) 70vw, 24vw"><source type="image/webp" srcset="assets/img/portrait-640.webp 640w, assets/img/portrait-1123.webp 1123w" sizes="(max-width:900px) 70vw, 24vw"><img src="assets/img/portrait-1123.webp" width="1123" height="1080" alt="Portrait of Sakthi AK" loading="lazy" decoding="async"></picture></div>
+    <div class="cv reveal">
+      <section class="cv-sec" aria-labelledby="cv-exp">
+        <h3 class="cv-sec__label" id="cv-exp">Experience</h3>
+        <div class="cv-sec__rows">
+          <div class="cv-row"><p class="cv-date">Feb - Aug 2025</p><div class="cv-main"><p class="cv-role">Graphic Designer</p><p class="cv-org">OPN Advertising Agency, Chennai, India</p></div><ul class="cv-pts"><li>Designed campaign posters and digital assets for 6+ corporate and cultural clients across print, digital and video.</li><li>Took briefs to final artwork on live agency deadlines.</li><li>Kept brands consistent across concepts and formats.</li></ul></div><div class="cv-row"><p class="cv-date">June 2024 - April 2025</p><div class="cv-main"><p class="cv-role">President</p><p class="cv-org">Media &amp; Production Team, Loyola College, Chennai, India</p></div><ul class="cv-pts"><li>Led a student creative team across video, photography, live streaming and design for events of 10,000+ visitors</li><li>Directed visual identity, communications and media coverage in print and digital</li><li>Concept to publication across concurrent projects</li></ul></div><div class="cv-row"><p class="cv-date">2022 - 2025</p><div class="cv-main"><p class="cv-role">Freelance Graphic Designer</p></div><ul class="cv-pts"><li>Designed brand identities, posters and event collateral for film, fashion and cultural clients.</li><li>Managed clients end to end, from brief to production-ready artwork.</li></ul></div><div class="cv-row"><p class="cv-date">Nov 2025 - present</p><div class="cv-main"><p class="cv-role">Retail Assistant</p><p class="cv-org">Sainsbury’s, M&amp;S Food, Waitrose, Farnham, UK</p></div><div></div></div>
+        </div>
+      </section>
+      <section class="cv-sec" aria-labelledby="cv-edu">
+        <h3 class="cv-sec__label" id="cv-edu">Education</h3>
+        <div class="cv-sec__rows">
+          <div class="cv-row"><p class="cv-date">2025 - 2026</p><div class="cv-main"><p class="cv-role">MA Graphic Design</p></div><p class="cv-org cv-org--side">University for the Creative Arts (UCA), Farnham</p></div><div class="cv-row"><p class="cv-date">2022 - 2025</p><div class="cv-main"><p class="cv-role">BSc Visual Communication</p></div><p class="cv-org cv-org--side">Loyola College (Madras University), Chennai</p></div>
+        </div>
+      </section>
+      <section class="cv-sec" aria-labelledby="cv-skl">
+        <h3 class="cv-sec__label" id="cv-skl">Skills</h3>
+        <div class="cv-sec__rows">
+          <div class="cv-row cv-row--skill"><p class="cv-date">Design</p><div class="cv-tags"><span class="cv-tag">Brand Identity</span><span class="cv-tag">Campaign Design</span><span class="cv-tag">Typography</span><span class="cv-tag">Visual Systems</span><span class="cv-tag">Editorial Design</span><span class="cv-tag">Art Direction</span><span class="cv-tag">Motion Graphics</span></div></div><div class="cv-row cv-row--skill"><p class="cv-date">Software</p><div class="cv-tags"><span class="cv-tag">Adobe CC (Illustrator, InDesign, Photoshop, After Effects, Premiere Pro)</span><span class="cv-tag">DaVinci Resolve</span><span class="cv-tag">Figma</span></div></div><div class="cv-row cv-row--skill"><p class="cv-date">Generative Coding</p><div class="cv-tags"><span class="cv-tag">p5.js</span><span class="cv-tag">Three.js</span><span class="cv-tag">GSAP (AI-assisted)</span></div></div><div class="cv-row cv-row--skill"><p class="cv-date">Languages</p><div class="cv-tags"><span class="cv-tag">English (fluent)</span><span class="cv-tag">Tamil (native)</span></div></div>
+        </div>
+      </section>
     </div>
   </div>
 </section>
+</main>
 
-<section id="about" class="about">
-  <h2 class="about__title">Profile</h2>
-  <div class="about__container">
-    <div>
-      <p class="about__bio">
-        I approach design as a mechanism for <strong>cultural translation and strategic storytelling.</strong>
-        My practice is research-first, I start with a question about the audience before making a single visual decision.
-        <br><br>
-        Originating from Tamil Nadu, my core work spans <strong>brand identity, campaign design, and generative visual systems.</strong>
-        Foundational training in photography and cinematography allows me to direct projects with
-        cinematic precision bridging concept and high-craft execution across disciplines.
-        <br><br>
-        Currently completing an <strong>MA Graphic Design at the University for the Creative Arts (UCA)</strong>,
-        with a final project building a generative, rule-based visual identity system for Glasgow 
-        grounded in Lynchian urban fieldwork and parametric typography.
-      </p>
-      <div class="availability-tag">Available for permanent UK roles from September 2026 · PSW visa · No sponsorship required</div>
-    </div>
-    <div class="about__image-wrap">
-      <img src="Me.webp" alt="Sakthi AK" class="about__image" loading="lazy">
-    </div>
-  </div>
-
-  <div class="cv-grid">
-    <div class="cv-col cv-anim">
-      <div class="cv-col__label">Education</div>
-      <div class="cv-entry">
-        <div class="cv-entry__year">2025 – 2026</div>
-        <div class="cv-entry__role">MA Graphic Design</div>
-        <div class="cv-entry__org">University for the Creative Arts</div>
-        <p class="cv-entry__desc">Final project: Glasgow Living Identity System — a generative, rule-based identity built on Lynchian urban mapping. Also researching cultural semiotics and the material evolution of Tamil typography.</p>
-      </div>
-      <div class="cv-entry">
-        <div class="cv-entry__year">2022 – 2025</div>
-        <div class="cv-entry__role">BSc Visual Communication</div>
-        <div class="cv-entry__org">Loyola College, Chennai</div>
-        <p class="cv-entry__desc">Rigorous grounding in print design, typography, photography, and cinematography. Executed foundational branding projects.</p>
-      </div>
-    </div>
-    <div class="cv-col cv-anim">
-      <div class="cv-col__label">Experience</div>
-      <div class="cv-entry">
-        <div class="cv-entry__year">2025</div>
-        <div class="cv-entry__role">Graphic Designer</div>
-        <div class="cv-entry__org">OPN Advertising Agency</div>
-        <p class="cv-entry__desc">Produced campaign assets and branding materials for corporate and cultural clients. Worked within a fast-paced creative team from brief to final delivery across print and digital channels.</p>
-      </div>
-      <div class="cv-entry">
-        <div class="cv-entry__year">2024 – 2025</div>
-        <div class="cv-entry__role">President</div>
-        <div class="cv-entry__org">Loyola Art & Media Production</div>
-        <p class="cv-entry__desc">Led creative direction overseeing designers, photographers, and editors. Managed branding and digital campaigns for cultural and academic events.</p>
-      </div>
-    </div>
-    <div class="cv-col cv-anim">
-      <div class="cv-col__label">Capabilities</div>
-      <div class="skill-group">
-        <div class="skill-group__label">Design</div>
-        <div class="skill-pills"><span class="skill-pill">Illustrator</span><span class="skill-pill">Photoshop</span><span class="skill-pill">InDesign</span><span class="skill-pill">Figma</span><span class="skill-pill">After Effects</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group__label">Vibe-Coding & Generative</div>
-        <div class="skill-pills"><span class="skill-pill">p5.js</span><span class="skill-pill">Three.js</span><span class="skill-pill">GSAP</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group__label">Motion</div>
-        <div class="skill-pills"><span class="skill-pill">Premiere Pro</span><span class="skill-pill">DaVinci Resolve</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group__label">Disciplines</div>
-        <div class="skill-pills"><span class="skill-pill">Brand Identity</span><span class="skill-pill">Campaign Design</span><span class="skill-pill">Typography</span><span class="skill-pill">Visual Systems</span><span class="skill-pill">Editorial Design</span><span class="skill-pill">Art Direction</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="footer-cta-wrap magnetic-wrap">
-    <span class="footer-sub">Have a project in mind?</span>
-    <a href="mailto:sakthiak1906@gmail.com" class="footer-cta">Let's Talk</a>
-  </div>
-  <div class="footer-bar">
-    <span>© Sakthi AK 2026</span>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/sakthi-ak-943b40350/" target="_blank" class="footer-link">LinkedIn</a>
-      <a href="https://www.instagram.com/sakthi.a.k_designs/" target="_blank" class="footer-link">Instagram</a>
-    </div>
-    <span>
-      <a href="mailto:sakthiak1906@gmail.com" class="footer-link">sakthiak1906@gmail.com</a><br>
-      <a href="tel:+447818003283" class="footer-link">+44 7818 003283</a>
-    </span>
+<footer id="contact" class="closing" aria-label="Contact">
+  <div class="closing__inner">
+    <p class="closing__wordmark" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/brand-logo-640.avif 640w, assets/img/brand-logo-939.avif 939w" sizes="(max-width:900px) 70vw, 24vw"><source type="image/webp" srcset="assets/img/brand-logo-640.webp 640w, assets/img/brand-logo-939.webp 939w" sizes="(max-width:900px) 70vw, 24vw"><img src="assets/img/brand-logo-939.webp" width="939" height="263" alt="" loading="lazy" decoding="async"></picture></p>
+    <div class="closing__cta"><span>Have a project in mind?</span><span class="magnetic"><a class="btn" href="mailto:sakthishriak@gmail.com">Let's Talk</a></span></div>
+    <ul class="closing__links">
+      <li><a href="mailto:sakthishriak@gmail.com">sakthishriak@gmail.com</a></li>
+      <li><a href="tel:+447818003283">+44 7818 003283</a></li>
+      <li><a href="https://www.linkedin.com/in/sakthi-ak/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/sakthi.a.k_designs/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <p class="closing__fine">© Sakthi AK 2026</p>
   </div>
 </footer>
 
-<div class="case-drawer" id="case-drawer">
-  <div class="drawer-nav">
-    <a href="#" class="logo" id="drawer-logo"><img src="logo.webp" alt="Sakthi AK" class="nav-logo"></a>
-    <button class="drawer-close" id="drawer-close">Close</button>
-  </div>
-  <div id="drawer-scroll-area">
-    <div class="cs-body">
-      
-      <div class="cs-cover-wrap" id="cs-cover-wrap">
-        <img id="cs-cover-img" src="" alt="Cover Image" class="cs-cover-img">
+<div class="drawer" id="archive-drawer" role="dialog" aria-modal="true" aria-label="Visual Archive" inert>
+  <div class="drawer__bar"><a href="#top" data-close-archive aria-label="Close archive"><picture><source type="image/avif" srcset="assets/img/brand-logo-640.avif 640w, assets/img/brand-logo-939.avif 939w" sizes="120px"><source type="image/webp" srcset="assets/img/brand-logo-640.webp 640w, assets/img/brand-logo-939.webp 939w" sizes="120px"><img src="assets/img/brand-logo-939.webp" width="939" height="263" alt="Sakthi AK" loading="lazy" decoding="async"></picture></a><button type="button" class="drawer__close" data-close-archive>Close</button></div>
+  <div class="arch">
+    <div class="arch__head">
+      <div><h2 class="arch__title">Visual Archive</h2><p class="arch__blurb">Film and music posters, photography and a cinematography showreel.</p></div>
+      <div class="arch__tools" role="group" aria-label="Filter archive">
+        <button type="button" class="pill" data-arch="all" aria-pressed="true">All</button>
+        <button type="button" class="pill" data-arch="left" aria-pressed="false">Publicity Design</button>
+        <button type="button" class="pill" data-arch="right" aria-pressed="false">Photography</button>
+        <button type="button" class="pill arch__shuffle" id="arch-shuffle">Shuffle ↻</button>
       </div>
-
-      <div class="cs-header" id="cs-header">
-        <h1 class="cs-title" id="cs-title">Project Title</h1>
-        <p class="cs-brief" id="cs-brief">One line description of the project goes here.</p>
-        <div class="cs-meta-grid">
-          <div class="cs-meta-item"><span>Discipline</span><p id="cs-discipline">Branding / Web</p></div>
-          <div class="cs-meta-item"><span>Role</span><p id="cs-role">Art Director</p></div>
-          <div class="cs-meta-item" id="cs-tools-container" style="display:none;">
-            <span>Tools</span>
-            <div class="cs-tools-list" id="cs-tools"></div>
-          </div>
-          <div class="cs-meta-item" id="cs-recognition-block" style="display:none;"><span>Recognition</span><p id="cs-recognition">Award Name</p></div>
-        </div>
-        <div class="cs-about-container">
-          <button class="cs-about-toggle" id="cs-about-toggle">About the Project <span>+</span></button>
-          <div class="cs-about-content" id="cs-about-content">
-            <div class="cs-about-inner">
-              <div class="cs-about-grid" id="cs-about-grid">
-                <div class="cs-about-section"><h4>Context</h4><p id="cs-context-text">Context details.</p></div>
-                <div class="cs-about-section"><h4>Strategy</h4><p id="cs-strategy-text">Strategy details.</p></div>
-                <div class="cs-about-section"><h4>Execution</h4><p id="cs-execution-text">Execution details.</p></div>
-                <div class="cs-about-section" id="cs-pub-block" style="display:none;"><h4>Publication</h4><p id="cs-pub-text">Publication details.</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="cs-gallery" id="cs-gallery"></div>
     </div>
+    <section class="reel-feature" id="arch-reel" data-cat="right" aria-label="Cinematography showreel">
+      <video id="reel-video" playsinline preload="none" poster="assets/img/showreel-poster.webp" data-reel="Dop.mp4" aria-label="Cinematography showreel"></video>
+      <div class="reel-feature__bar">
+        <div><p class="reel-feature__label">Showreel</p><h3 class="reel-feature__title">Cinematography Showreel</h3></div>
+        <button type="button" class="btn reel-feature__btn" id="reel-play">Watch the reel</button>
+      </div>
+    </section>
+    <div class="board" id="archive-board"></div>
   </div>
 </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
+  <button type="button" class="lightbox__close" id="lightbox-close">Close</button>
+  <img id="lightbox-img" alt="" width="1920" height="1080">
+</div>
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // ─── TOOL SVG LOGO HELPER ───
-    const getToolBadge = (tool) => {
-      let svg = '';
-      const t = tool.toLowerCase();
-      if (t.includes('figma')) svg = `<svg width="12" height="12" viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 33.7467 14.7467 38 9.5 38C4.25329 38 0 33.7467 0 28.5C0 23.2533 4.25329 19 9.5 19L19 19V28.5Z" fill="#0ACF83"/><path d="M0 9.5C0 4.25329 4.25329 0 9.5 0L19 0V19L9.5 19C4.25329 19 0 14.7467 0 9.5Z" fill="#F24E1E"/><path d="M38 9.5C38 14.7467 33.7467 19 28.5 19L19 19V0L28.5 0C33.7467 0 38 4.25329 38 9.5Z" fill="#FF7262"/><path d="M38 28.5C38 23.2533 33.7467 19 28.5 19L19 19V38L28.5 38C33.7467 38 38 33.7467 38 28.5Z" fill="#1ABCFE"/><path d="M9.5 57C14.7467 57 19 52.7467 19 47.5V38L9.5 38C4.25329 38 0 42.2533 0 47.5C0 52.7467 4.25329 57 9.5 57Z" fill="#11CE36"/></svg>`;
-      else if (t.includes('illustrator')) svg = `<div style="width:12px;height:12px;background:#330000;color:#FF9A00;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ai</div>`;
-      else if (t.includes('photoshop')) svg = `<div style="width:12px;height:12px;background:#001E36;color:#31A8FF;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ps</div>`;
-      else if (t.includes('indesign')) svg = `<div style="width:12px;height:12px;background:#190036;color:#FF3366;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Id</div>`;
-      else if (t.includes('after effects')) svg = `<div style="width:12px;height:12px;background:#00005B;color:#9999FF;font-size:7px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:2px;">Ae</div>`;
-      else svg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
-      return `<span style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);padding:0.3rem 0.7rem;border-radius:50px;font-size:0.75rem;">${svg} ${tool}</span>`;
-    };
-
-    // ─── DYNAMIC CUSTOM CURSOR ───
-    const cursor = document.getElementById('custom-cursor');
-    // Using GSAP quickTo for buttery smooth cursor tracking
-    let xTo = gsap.quickTo(cursor, "x", {duration: 0.15, ease: "power3"}),
-        yTo = gsap.quickTo(cursor, "y", {duration: 0.15, ease: "power3"});
-
-    // Safe cursor initialization: Only hide default cursor when custom cursor successfully fires
-    window.addEventListener("mousemove", e => {
-      // Prevent custom cursor logic on mobile devices
-      if (window.innerWidth <= 900) return; 
-
-      if (!document.documentElement.classList.contains('has-custom-cursor')) {
-        document.documentElement.classList.add('has-custom-cursor');
-        cursor.style.opacity = 1;
-      }
-      xTo(e.clientX);
-      yTo(e.clientY);
-    });
-
-    // Handle cursor hover states dynamically across all interactive elements
-    document.addEventListener('mouseover', (e) => {
-      if (window.innerWidth <= 900) return; // Prevent logic on mobile
-      if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
-        cursor.classList.add('hover');
-      }
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (window.innerWidth <= 900) return; // Prevent logic on mobile
-      if (e.target.closest('a, button, .custom-option, .grid-item, .split-item, .cs-media-wrapper, .scroll-indicator, .custom-select-trigger, .archive-trigger-block, .cs-about-toggle, .lightbox-close, .fpill, .magnetic-wrap')) {
-        cursor.classList.remove('hover');
-      }
-    });
-
-    // ─── HERO LOCALIZED GRID LINES ───
-    const heroSection = document.getElementById('top');
-    const heroGridX = document.getElementById('hero-grid-x');
-    const heroGridY = document.getElementById('hero-grid-y');
-
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      if (heroGridX.style.opacity === '0' || heroGridX.style.opacity === '') {
-        heroGridX.style.opacity = '1';
-        heroGridY.style.opacity = '1';
-      }
-      heroGridX.style.transform = `translateY(${y}px)`;
-      heroGridY.style.transform = `translateX(${x}px)`;
-    });
-
-    heroSection.addEventListener('mouseleave', () => {
-      heroGridX.style.opacity = '0';
-      heroGridY.style.opacity = '0';
-    });
-
-    // ─── CRAZY TEXT EFFECT ───
-    const crazyFonts = [
-      "'Abril Fatface', serif", "'Bungee Shade', display", "'Cinzel', serif", "'Creepster', display",
-      "'Frijole', display", "'Monoton', display", "'Permanent Marker', cursive", "'Playfair Display', serif",
-      "'Special Elite', monospace", "'VT323', monospace"
-    ];
-    const crazyContainer = document.querySelector('.crazy-container');
-    if (crazyContainer) {
-      const text = crazyContainer.innerText;
-      crazyContainer.innerHTML = '';
-      [...text].forEach(char => {
-        const span = document.createElement('span');
-        span.innerText = char;
-        span.className = 'crazy-char';
-        crazyContainer.appendChild(span);
-      });
-      const crazyChars = document.querySelectorAll('.crazy-char');
-      setInterval(() => {
-        crazyChars.forEach(char => { char.style.fontFamily = crazyFonts[Math.floor(Math.random() * crazyFonts.length)]; });
-      }, 250);
-    }
-
-    // ─── HERO CUSTOM SELECT LOGIC ───
-    const customSelectWrapper = document.getElementById('hero-select-wrapper');
-    const customSelectTrigger = document.getElementById('hero-select-trigger');
-    const customOptions = document.querySelectorAll('.custom-option');
-
-    customSelectTrigger.addEventListener('click', (e) => { e.stopPropagation(); customSelectWrapper.classList.toggle('active'); });
-    
-    customOptions.forEach(option => {
-      option.addEventListener('click', () => {
-        const projectName = option.getAttribute('data-project');
-        const gridItem = document.querySelector(`.grid-item[data-title="${projectName}"]`);
-        if (gridItem) {
-            gridItem.click();
-        } else {
-            // Check if it's the visual archive which uses a different trigger
-            const archiveTrigger = document.querySelector(`.archive-trigger-block[data-title="${projectName}"]`);
-            if (archiveTrigger) archiveTrigger.click();
-        }
-        customSelectWrapper.classList.remove('active');
-      });
-    });
-
-    document.addEventListener('click', (e) => { if (!customSelectWrapper.contains(e.target)) customSelectWrapper.classList.remove('active'); });
-
-    // ─── MAGNETIC BUTTONS ───
-    document.querySelectorAll('.magnetic-wrap').forEach(magnet => {
-      magnet.addEventListener('mousemove', (e) => {
-        const rect = magnet.getBoundingClientRect(); const x = e.clientX - rect.left - rect.width / 2; const y = e.clientY - rect.top - rect.height / 2;
-        gsap.to(magnet, { x: x * 0.4, y: y * 0.4, duration: 0.4, ease: "power3.out" });
-      });
-      magnet.addEventListener('mouseleave', () => gsap.to(magnet, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.4)" }));
-    });
-
-    // ─── PORTFOLIO FILTER ───
-    const filterBtns = document.querySelectorAll('.fpill');
-    const gridItems = document.querySelectorAll('.grid-item');
-    const archiveTriggerBlock = document.querySelector('.archive-trigger-block');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('on'));
-        btn.classList.add('on');
-        const filterValue = btn.getAttribute('data-filter');
-        
-        // Filter normal grid items
-        gridItems.forEach(item => {
-          item.classList.remove('show'); item.classList.add('hide');
-          setTimeout(() => {
-            const categories = item.getAttribute('data-category').split(',');
-            if (filterValue === 'all' || categories.includes(filterValue)) { item.classList.remove('hide'); item.classList.add('show'); }
-          }, 350);
-        });
-
-        // Filter visual archive button
-        archiveTriggerBlock.style.display = 'none';
-        setTimeout(() => {
-          const categories = archiveTriggerBlock.getAttribute('data-category').split(',');
-          if (filterValue === 'all' || categories.includes(filterValue)) {
-             archiveTriggerBlock.style.display = 'flex';
-          }
-        }, 350);
-      });
-    });
-
-    // ─── CASE STUDY DATA ───
-    const caseStudyData = {
-
-      'Glasgow Living Identity System': {
-        cover: 'city2.webp',
-        discipline: 'Generative Identity',
-        role: 'Designer & Researcher',
-        tools: ['p5.js', 'Illustrator', 'Figma'],
-        brief: 'Exploring how a static city identity can be replaced with a living, generative system reflecting Glasgow’s spatial structure, architectural DNA, and changing behavioural conditions.',
-        context: 'Instead of designing a single fixed logo for Glasgow, I created a custom modular typeface entirely for Glasgow, exclusively constructed from Mackintosh architectural designs found all over the city. This custom typography serves as the universal structural skeleton common across the entire city identity. Meanwhile, a custom Flexible Visual System (FVS) tool is used to derive dynamic patterns and behaviours directly from structural design elements captured in research trip photographs.',
-        strategy: 'The identity is built as a fixed structural skeleton (universal custom Mackintosh-derived typeface), a variable content layer (patterns generated from fieldwork data via FVS), and a contextual behaviour layer (time, crowd, weather). The system does not design logos in the traditional sense — it generates them through rules.',
-        execution: 'Building the first district-specific prototype logo (City Centre) using the universal modular type system, informed by Glasgow fieldwork and FVS pattern generation, before expanding into a full generative city identity system.',
-        content: [
-          { type: 'text', title: 'Project Overview', desc: 'This project explores how a static city identity can be replaced with a living, generative system that reflects Glasgow’s spatial structure, architectural DNA, and changing behavioural conditions over time. Instead of designing a single fixed logo, the system builds a rule-based identity framework where each district can produce its own version of a mark — all derived from one underlying structural language.' },
-          { type: 'text', title: 'Core Idea', desc: 'The central idea is: A city is not one image — it is a system of districts, rhythms, and behaviours. So the identity is built as:<br><br>1. A fixed structural skeleton (Universal custom Mackintosh-derived modular typeface)<br>2. A variable content layer (Fieldwork data translated via FVS tool → colour, density, rhythm)<br>3. A contextual behaviour layer (Time, crowd, weather → visual change logic)<br><br>The system does not design logos in the traditional sense — it generates them through rules.' },
-          { type: 'image', src: 'gfont.webp' },
-          { type: 'image', src: 'fvs2.webp' },
-          { type: 'process-box', title: 'Foundation Research', desc: '<strong>1. Spatial Framework (Kevin Lynch)</strong><br>Glasgow is mapped using Lynch’s five urban elements (Paths, Edges, Districts, Nodes, Landmarks) to create a mental + physical structure of the city, used later to inform how each district behaves visually.<br><br><strong>2. Architectural DNA (Universal Typography)</strong><br>Charles Rennie Mackintosh’s geometry is analyzed and reduced into primitives (vertical bars, grid systems, circles). These are abstracted into a modular construction system which exclusively forms the custom typographic skeleton common across all of Glasgow.<br><br><strong>3. Fieldwork Input (FVS Generation)</strong><br>Primary research in Glasgow captures stone textures, grid density, light/shadow, and architectural repetition. These photographs are fed into the Flexible Visual System (FVS) tool to derive dynamic patterns from the structural designs.', images: ['city1.webp'] }, 
-          { type: 'text', title: 'System Design', desc: 'The identity is structured in 3 distinct layers:' },
-          { type: 'system-diagram' }, 
-          { type: 'image', src: 'city2.webp' },
-          { type: 'image', src: 'city3.webp' },
-          { type: 'process-box', title: 'How the City Centre Logo is Built', desc: '<strong>Step 1 — Apply Mackintosh Typographic Skeleton:</strong> The custom typeface created entirely from Mackintosh geometry is exclusively used as the universal base common across all of Glasgow. The district name ("GLASGOW" or "CITY CENTRE") is typed using this grid-constraint system.<br><br><strong>Step 2 — FVS Pattern Generation:</strong> The FVS tool takes structural details from City Centre fieldwork photos (rigid grids, narrow wynds, heavy stone geometry) and translates them into variable visual patterns.<br><br><strong>Step 3 — Apply Behaviour:</strong> Early manual tests of density compression and contrast response based on environmental data.' }, 
-          { type: 'text', title: 'Flexible Visual System (FVS) Tool', desc: 'A browser-based FVS generator was developed to derive the variable visual layer of the city identity. The tool applies rule-driven manipulation of SVG modules — grid logic, rotation, scaling, and colour systems — directly from research trip photographs to generate dynamic visual compositions.' },
-          { type: 'live-card', src: 'FVS.webp', title: 'FVS Generator Tool', desc: 'Explore the working reference and experimental visual system generator.', link: 'https://myfvs.netlify.app/' }
-        ]
-      },
-
-      'MML Rebrand': {
-        cover: 'mml/mml-02.webp',
-        discipline: 'Identity System / Experiential Design',
-        role: 'Conceptualization, Designing, Prototyping, Coding, Testing',
-        tools: ['Illustrator','Photoshop', 'Figma', 'WebGL', 'Three.js'],
-        recognition: 'Voted "Most Innovative" Project',
-        brief: 'A radical rebrand for the Marx Memorial Library: fusing archival legacy, a radio analogy, and spatial-digital ecosystems to make radical history audible again.',
-        context: 'The Marx Memorial Library (MML) was rich with working-class history but physically cluttered, inadvertently acting as a gatekeeper. First visit revealed dense Lenin/Marx imagery and limited navigation overshadowing broader narratives of collective action.',
-        strategy: 'Reading Whitehead\'s institutional critique shifted the approach: museums are "designed interpretations" that create meaning. We reframed the archive as an active transmitter rather than a static monument. Core binary opposite: NOISE x HARMONY. We abbreviated the name to "MML" (inspired by the V&A) to create distance between a heavy political name and a contemporary public identity.',
-        execution: 'Final output: monolithic MML logomark (domino + waveform + letterpress geometry), Poppins/Crimson Pro system, grunge textures evoking printing-press past. Spatial pegboard prototypes, paper-projection mapping, interactive webGL immersive page (coded from scratch) and a generative frequency tool that transforms any image into waveform identity. The brochure folds as an open doorway, translating MML\'s signal to new audiences.',
-        content: [
-          { type: 'text', title: '01. From Noise to Frequency: The Radio Spine', desc: 'Through group brainstorm, the analogy of radio as an instrument of broadcast unlocked visual language. Noise/Harmony reframed the chaotic shelves as raw signal. The final identity embodies tuning: the wave, the static, the moment of clarity.' },
-          { type: 'image', src: 'mml/old-new.mp4', loop: true },
-          { type: 'process-box', title: 'Archival Research & Strategy', desc: 'The project began by evaluating the dense, inaccessible nature of the MML archive and applying Whitehead\'s institutional critique. This realization inspired a "showing without showing" strategy — condensing overwhelming information into clear, powerful signals. Noise x Harmony became the project\'s foundational analogy of tuning a radio from static to clarity.', images: ['mml/P001.webp', 'mml/P002.webp'], desc2: 'Finally, inspired by the Victoria & Albert Museum, the institution\'s name was strategically abbreviated to "MML". This repositioning created essential distance between the library\'s heavy political heritage and its new, contemporary public identity.' },
-          { type: 'text', title: '02. Mark Making: Domino + Waveform', desc: 'The logo fuses two M\'s and a L into a stepped monolithic block: a domino effect of global movements, the texture of a printing press, and a radio waveform. The motion animation reveals this duality — static becomes signal.' },
-          { type: 'image', src: 'mml/mml-03.webp' },
-          { type: 'process-box', title: 'Logo Design Process', desc: 'The identity system was crafted by iterating on interconnected structures to fuse the letters M-M-L into a stepped block. The final mark reads as a waveform that embeds the radio concept while referencing the domino effect of global movements and the building\'s printing-press history.', images: ['mml/P003.webp'] },
-          { type: 'image', src: 'mml/typo.webp' },
-          { type: 'process-box', title: 'Typography Selection', desc: 'By analysing the typographic systems of major institutions like MoMA and The Met, the project adopted a pairing of sans-serif and serif fonts. Poppins was chosen as the primary typeface for clarity, while Crimson Pro was selected for printed publications to evoke an archival warmth.', images: ['mml/typo01.webp', 'mml/typo02.webp', 'mml/typo03.webp'] },
-          { type: 'image', src: 'mml/MML-Present_page-0001.webp' },
-          { type: 'image', src: 'mml/MML-Present_page-0002.webp' },
-          { type: 'image', src: 'mml/4Poster.webp' },
-          { type: 'image', src: 'mml/5POster.webp' },
-          { type: 'grid', images: ['mml/Poster 01.webp', 'mml/Poster02.webp', 'mml/Poster 03.webp', 'mml/Poster 05.webp', 'mml/Poster 04.webp'] },
-          { type: 'process-box', title: 'Visual Language Generation', desc: 'The visual style was developed by using Photoshop to abstract archival photographs into sound-frequency patterns, successfully navigating copyright limitations. This system integrated grunge textures, bold typography, and precise colour schemes to reflect MML\'s printing heritage while avoiding a music-brand aesthetic.', images: ['mml/14.webp', 'mml/15.webp'] },
-          { type: 'text', title: '03. Brochure: Archive of Collective Action', desc: 'The folded brochure features a cropped "L" as an open doorway, waveform topography of the library building, and an orange frequency stroke linking collection details — a tactile entry for first-time visitors.' },
-          { type: 'image', src: 'mml/Brochure01.webp' },
-          { type: 'image', src: 'mml/mml-06.webp' },
-          { type: 'process-box', title: 'Brochure Fold Failures', desc: 'An introductory folded brochure was created to function as a visual "doorway" into the archive for first-time visitors. The design utilizes an enlarged, cropped "L" from the logo, waveform graphics that link collection details, and a reusable event calendar on the reverse side to extend the object\'s life.', images: ['mml/Brochure4.webp', 'mml/Brochure2.webp', 'mml/Brochure3.webp', 'mml/Brochure1.webp'] },
-          { type: 'text', title: '04. Digital Ecosystem: WebGL Immersive Page', desc: 'A fully coded 3D webpage organised by draggable frequency lines. Each collection becomes a broadcast channel — curiosity-driven, built to hook new audiences before entering the physical library.' },
-          { type: 'image', src: 'mml/video1.mp4', loop: true },
-          { type: 'image', src: 'mml/video02.mp4', loop: true },
-          { type: 'image', src: 'mml/video03.mp4', loop: true },
-          { type: 'live-card', src: 'mml/website-01.webp', title: 'MML Digital Hub', desc: 'Explore the interactive 3D landing page that translates archive into radio-like navigation.', link: 'https://portfolio-mml02.netlify.app' },
-          { type: 'process-box', title: 'Early UI Clutter & Iteration', desc: 'Initial immersive spaces prioritised the radio analogy over usability, resulting in a cluttered UX with floating posters. These failures were instructive; elements like the frequency bar were salvaged and refined into the final interface.', images: ['mml/ui1.webp', 'mml/ui2.webp'] },
-          { type: 'text', title: '06. Generative Visual Tool', desc: 'Built a browser-based style generator that converts any uploaded image into waveform-style MML output — translating the artistic Photoshop method into live code. Empowers the institution to generate on-brand assets fluidly.' },
-          { type: 'image', src: 'mml/video04.mp4', loop: true },
-          { type: 'image', src: 'mml/video06.mp4', loop: true },
-          { type: 'live-card', src: 'mml/website-02.webp', title: 'MML Generative Tool', desc: 'Transform any image into a waveform-style MML identity.', link: 'https://mml-imgconverter.netlify.app/' },
-        { type: 'text', title: 'Special Thanks', desc: '<span style="font-size: 1.15rem; font-style: italic; color: #fff; border-left: 2px solid var(--accent); padding-left: 1.5rem; display: block; margin: 1rem 0;">"This project exists because of a shared effort. My teammate Sarah brought a level of craft and care that quietly holds everything together, shaping the outcome in ways that go far beyond the surface."</span>' }
-        ]
-      },
-
-      'Tamil Material Archive': {
-        cover: 'tamil/Cover.webp',
-        discipline: 'Web & Publication Design',
-        role: 'Researcher & Designer',
-        tools: ['Photoshop','Illustrator','InDesign', 'Figma', 'Web Development'],
-        brief: 'An interactive educational platform and publication exploring the material evolution of the Tamil script.',
-        context: 'Language is often treated as stable, but its form is shaped by materials. This project reframes preservation as translation — examining how Tamil letterforms evolve across stone, palm leaf, print, and digital mediums while phonetics remain consistent.',
-        strategy: 'Developed a Codex Index System classifying glyphs by material stage rather than chronology. Integrated a Phonetic Mapping system to ensure sound remains a visually documented component of the archive.',
-        execution: 'Built a multi-sensory system. The digital platform uses interaction logic to simulate material constraints. The physical archive translates digital waveforms into a screen-printed vinyl artefact and 3D sculptural letterforms.',
-        publication: 'The printed codex functions as a specimen archive. Printed on 160gsm matte coated paper to enhance texture, it utilises a strict 4-page modular spread architecture (Constraint, Analysis, Index, Evidence) to directly compare letterform transformations.',
-        content: [
-          { type: 'text', title: 'Part 1: The Publication Archive', desc: 'A comprehensive printed codex classifying glyphs by their material stages. Rather than a narrative book, it is structured as a specimen archive.' },
-          { type: 'image', src: 'tamil/Book-Mockup.webp' },
-          { type: 'image', src: 'tamil/Book-02.webp' },
-          { type: 'image', src: 'tamil/book.mp4', loop: true },
-          { type: 'process-box', title: 'Codex Index System & Architecture', desc: 'Classification is based on material stages (Stone, Palm, Print, Digital), not chronology. Each stage is documented across a strict 4-page modular spread (Constraint, Analysis, Index, Evidence) inspired by typographic specimen booklets.', images: ['tamil/image.webp', 'tamil/image02.webp'] },
-          { type: 'grid', images: ['tamil/pic02.webp', 'tamil/pic01.webp', 'tamil/pic03.webp', 'tamil/pic04.webp'] },
-          { type: 'process-box', title: 'Print Materiality & Tamil-First Sequence', desc: 'Printed on 160gsm A4 matte coated paper. Following peer feedback, the opening sequence was restructured to begin entirely in Tamil — prioritising cultural immersion over immediate academic explanation.', images: ['tamil/image04.webp', 'tamil/image03.webp'] },
-          { type: 'embed', code: '<iframe allowfullscreen="allowfullscreen" allow="clipboard-write" scrolling="no" class="fp-iframe" style="border: 1px solid lightgray; width: 100%; height: 700px; background: #ffffff;" src="https://heyzine.com/flip-book/7598306783.html"></iframe>' },
-          { type: 'image', src: 'tamil/Cover.webp' },
-          { type: 'text', title: 'Part 2: The Digital Archive', desc: 'An interactive platform that extends the publication into a dynamic environment, simulating material behaviours to explore the tactile evolution of the Tamil script online.' },
-          { type: 'image', src: 'tamil/Mac-05.webp' },
-          { type: 'image', src: 'tamil/Mac-03.webp' },
-          { type: 'text', title: '01. Immersive Entry', desc: 'A scroll-triggered Tamil poem establishes immediate cultural immersion, pacing the user\'s entry into the archive before introducing the academic framework.' },
-          { type: 'image', src: 'tamil/video01.mp4', loop: true },
-          { type: 'text', title: '02. Codex Navigation', desc: 'An integrated dropdown system utilising the Codex Index, allowing users to precisely filter and retrieve letterforms based on their publication coordinates.' },
-          { type: 'image', src: 'tamil/video02.mp4', loop: true },
-          { type: 'text', title: '03. Material Simulation: Stone', desc: 'Sustained user interaction mimics the physical resistance and heavy labour of carving glyphs into rock.' },
-          { type: 'image', src: 'tamil/stone.mp4', loop: true },
-          { type: 'text', title: '04. Material Simulation: Palm Leaf', desc: 'Lighter, continuous cursor movements reflect the delicate scratching technique required to write on dried leaves without tearing them.' },
-          { type: 'image', src: 'tamil/palm.mp4', loop: true },
-          { type: 'text', title: '05. Material Simulation: Print', desc: 'A rigid, stamping interaction replicates the mechanical uniformity, precision, and repetition of the printing press.' },
-          { type: 'image', src: 'tamil/print.mp4', loop: true },
-          { type: 'text', title: '06. Material Simulation: Digital', desc: 'Instantaneous, fluid responsiveness highlights the scalability and complete lack of physical friction in pixel-based rendering.' },
-          { type: 'image', src: 'tamil/digital.mp4', loop: true },
-          { type: 'text', title: '07. Morphology & Phonetics', desc: 'An analytical view tracking the structural deformation of the glyph across eras, paired with its native audio pronunciation.' },
-          { type: 'image', src: 'tamil/morpho.mp4', loop: true },
-          { type: 'image', src: 'tamil/sound.mp4', loop: true },
-          { type: 'text', title: '08. Table Matrix', desc: 'An interactive grid that visually maps the intersections between vowels and consonants, revealing the underlying mathematical logic of the Tamil script.' },
-          { type: 'image', src: 'tamil/table.mp4', loop: true },
-          { type: 'live-card', src: 'tamil/Mac-04.webp', title: 'Tamil Digital Archive', desc: 'Experience the interactive, phonetic translation of material letterforms.', link: 'https://tamil-archival.netlify.app/' }
-        ]
-      },
-
-      'MISUNDERSTOOD Campaign': {
-        cover: 'Misunderstood/Mockup01.webp',
-        discipline: 'Campaign / Visual Communication',
-        role: 'Art Director',
-        tools: ['Photoshop', 'Illustrator'],
-        brief: 'A visual communication campaign exploring how compound words distort literal meaning and shape perception.',
-        context: 'Compound words are linguistic collisions where two familiar meanings merge into a new, often unexpected identity. This campaign visualises these transformations, exposing the tension between literal interpretation and cultural meaning through surreal editorial posters.',
-        strategy: 'The core approach places real objects into impossible or symbolic contexts. The surreal meaning stems entirely from the mismatch between the object and the word. Visually, the system relies on clean compositions with a strong focal point and studio-like product photography lighting.',
-        execution: 'Anchored by huge, bold sans-serif typography where the word itself becomes the visual structure. The execution demands strong grid alignment, minimal visual noise, high-contrast flat colour backgrounds, central object placement, and the brand lockup ("MISUNDERSTOOD") consistently anchoring the bottom.',
-        content: [
-          { type: 'text', title: 'Logo Identity', desc: 'The campaign\'s visual identity is anchored by a brutalist typographic system that physically manifests the concept of linguistic distortion. By fracturing the nomenclature into a claustrophobic, disproportionate stack — scaling the prefix "MIS" to visibly overpower the root "UNDER/STOOD" — the logo forces a deliberate, mechanical reading. Rendered in a high-contrast industrial sans-serif, the mark abandons traditional aesthetics in favour of structural authority.' },
-          { type: 'image', src: 'Misunderstood/Logo-06.webp', size: 'half' },
-          { type: 'image', src: 'Misunderstood/Logo-Colourful.webp', size: 'half' },
-          { type: 'process-box', title: 'Typographic Construction', desc: 'Developing the brutalist typographic system. By fracturing the nomenclature and deliberately scaling the prefix "MIS" to overpower the root, the structure physically manifests linguistic distortion.', images: ['Misunderstood/Mis.webp'] },
-          { type: 'text', title: 'The Poster System', desc: 'Each poster isolates the tension between literal interpretation and contemporary semiotics. Anchored by the central brand mark, the series relies on colour blocking and deep cinematic lighting to bridge product photography with surrealist commentary.' },
-          { type: 'poster-grid', items: [
-            { src: 'Misunderstood/Poster01.webp', title: '01. BUTTERFLY', desc: 'A literal slab of butter with realistic wings. The layout physically breaks the word "BUTTER // FLY" across the grid horizon, acting as an introduction to linguistic illusion.' },
-            { src: 'Misunderstood/Poster02.webp', title: '02. BRAINWASH', desc: 'A human brain inside an industrial washing machine drum. The visual literalises the concept of ideological control and the systematic cleansing of individual thought.' },
-            { src: 'Misunderstood/Poster03.webp', title: '03. DEADLINE', desc: 'A hyper-sharp, glowing red boundary line cutting across the negative space, presenting a dark corporate satire on the modern anxiety of existential time constraints.' },
-            { src: 'Misunderstood/Poster04.webp', title: '04. BOOKWORM', desc: 'A highly rendered biological worm consuming classic library texts. The design utilises stark green contrast to explore themes of obsession and intellectual consumption.' },
-            { src: 'Misunderstood/Poster05.webp', title: '05. COPYCAT', desc: 'An infinite loop of a cat emerging from a heavy glass scanner. The deep, moody lighting setup critiques imitation culture and the loss of originality in a digital duplication era.' }
-          ]},
-          { type: 'text', title: 'Urban Campaign Extension', desc: 'High-contrast fly-posting showcasing the repetition and grid authority of the visual system out in the wild.' },
-          { type: 'image', src: 'Misunderstood/Mockup01.webp' },
-          { type: 'image', src: 'Misunderstood/Mockup02.webp' },
-          { type: 'image', src: 'Misunderstood/Mockup03.webp' },
-          { type: 'image', src: 'Misunderstood/Mockup04.webp' },
-          { type: 'image', src: 'Misunderstood/Mockup05.webp' }
-        ]
-      },
-
-      'Visual Archive': {
-        content: [
-          { type: 'split-archive',
-            leftTitle: 'Publicity Design',
-            rightTitle: 'Lens & Motion',
-            leftImages: ['pb/Poster-1.webp', 'pb/Poster-2.webp', 'pb/Poster-3.webp', 'pb/Poster-4.webp', 'pb/Poster-5.webp', 'pb/Poster-6.webp', 'pb/Poster-7.webp', 'pb/Poster-9.webp', 'pb/Poster-10.webp', 'pb/Poster-11.webp', 'pb/Poster-13.webp', 'pb/Poster-12.webp', 'pb/Poster-23.webp', 'pb/Poster-24.webp', 'pb/Poster-25.webp', 'pb/Poster-26.webp', 'pb/Poster-27.webp', 'pb/Poster-28.webp', 'pb/Poster-29.webp', 'pb/Poster-30.webp', 'pb/Poster-31.webp', 'pb/Poster-32.webp', 'pb/Poster-33.webp', 'pb/Poster-34.webp', 'pb/Poster-35.webp', 'pb/Poster-36.webp', 'pb/Poster-37.webp', 'pb/Poster-38.webp', 'pb/Poster-39.webp', 'pb/Poster-40.webp', 'pb/Poster-41.webp', 'pb/Poster-42.webp', 'pb/Poster-43.webp', 'pb/Poster-44.webp', 'pb/Poster-45.webp', 'pb/Poster-46.webp', 'pb/Poster-47.webp', 'pb/Poster-48.webp', 'pb/Poster-49.webp', 'pb/Poster-50.webp', 'pb/Poster-51.webp', 'pb/Poster-52.webp', 'pb/Poster-53.webp', 'pb/Poster-54.webp', 'pb/Poster-55.webp', 'pb/Poster-56.webp', 'pb/Poster-57.webp'],
-            rightImages: ['Dop.mp4', 'Photo-2.webp', 'Photo-1.webp', 'Photo-3.webp', 'Photo-4.webp', 'Photo-5.webp', 'Photo-6.webp', 'Photo-7.webp', 'Photo-9.webp', 'Photo-10.webp', 'Photo-11.webp', 'Photo-12.webp', 'Photo-13.webp', 'Photo-14.webp']
-          }
-        ]
-      }
-    };
-
-    // ─── DRAWER & CONTENT INJECTION ───
-    const drawer = document.getElementById('case-drawer');
-    const drawerClose = document.getElementById('drawer-close');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    const csCoverWrap = document.getElementById('cs-cover-wrap');
-    const csCoverImg = document.getElementById('cs-cover-img');
-
-    // Attach About toggle logic
-    const csAboutToggle = document.getElementById('cs-about-toggle');
-    const csAboutContent = document.getElementById('cs-about-content');
-    if (csAboutToggle && csAboutContent) {
-      csAboutToggle.addEventListener('click', () => {
-        const isOpen = csAboutToggle.classList.toggle('open');
-        csAboutContent.classList.toggle('open');
-        csAboutToggle.innerHTML = isOpen ? 'About the Project <span>−</span>' : 'About the Project <span>+</span>';
-      });
-    }
-
-    function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('active'); }
-    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
-
-    document.querySelectorAll('.open-modal-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const projectTitle = btn.getAttribute('data-title');
-        const data = caseStudyData[projectTitle];
-        if (!data) return;
-
-        const isArchive = projectTitle === 'Visual Archive';
-        if (isArchive) {
-          drawer.classList.add('is-archive');
-        } else {
-          drawer.classList.remove('is-archive');
-          if (csAboutToggle && csAboutContent) {
-            csAboutToggle.classList.remove('open');
-            csAboutContent.classList.remove('open');
-            csAboutToggle.innerHTML = 'About the Project <span>+</span>';
-          }
-          
-          // Inject Cover Image
-          if (data.cover) {
-            csCoverImg.src = data.cover;
-            csCoverWrap.style.display = 'block';
-          } else {
-            csCoverWrap.style.display = 'none';
-          }
-
-          document.getElementById('cs-title').innerText = projectTitle;
-          document.getElementById('cs-brief').innerText = data.brief;
-          document.getElementById('cs-discipline').innerText = data.discipline;
-          document.getElementById('cs-role').innerText = data.role;
-          
-          // Inject Tools list 
-          const toolsContainer = document.getElementById('cs-tools-container');
-          const toolsList = document.getElementById('cs-tools');
-          if (data.tools && data.tools.length > 0) {
-            toolsList.innerHTML = data.tools.map(tool => getToolBadge(tool)).join('');
-            toolsContainer.style.display = 'block';
-          } else {
-            toolsContainer.style.display = 'none';
-          }
-
-          if (data.recognition) { document.getElementById('cs-recognition').innerText = data.recognition; document.getElementById('cs-recognition-block').style.display = 'block'; } else { document.getElementById('cs-recognition-block').style.display = 'none'; }
-          document.getElementById('cs-context-text').innerText = data.context;
-          document.getElementById('cs-strategy-text').innerText = data.strategy;
-          document.getElementById('cs-execution-text').innerText = data.execution;
-          if (data.publication) { document.getElementById('cs-pub-text').innerText = data.publication; document.getElementById('cs-pub-block').style.display = 'block'; } else { document.getElementById('cs-pub-block').style.display = 'none'; }
-        }
-
-        const csGallery = document.getElementById('cs-gallery');
-        csGallery.innerHTML = '';
-        let processCount = 0;
-
-        if (data.content) {
-          data.content.forEach(block => {
-            if (block.type === 'split-archive') {
-              const wrapper = document.createElement('div');
-              wrapper.className = 'split-archive-wrap';
-
-              const leftPane = document.createElement('div');
-              leftPane.className = 'split-pane';
-              leftPane.innerHTML = `<h3 class="split-pane-title">${block.leftTitle}</h3>`;
-              
-              const rightPane = document.createElement('div');
-              rightPane.className = 'split-pane';
-              rightPane.innerHTML = `<h3 class="split-pane-title">${block.rightTitle}</h3>`;
-
-              const createItem = (src, i) => {
-                const div = document.createElement('div');
-                div.className = 'split-item';
-                const isVideo = src.match(/\.(mp4|webm|ogg)$/i);
-                const media = document.createElement(isVideo ? 'video' : 'img');
-                media.src = src; media.className = 'split-img';
-                if (isVideo) { media.autoplay = true; media.loop = true; media.muted = true; media.playsInline = true; } else { media.setAttribute('loading', 'lazy'); }
-                div.appendChild(media);
-                div.addEventListener('click', () => openLightbox(src));
-                return div;
-              };
-
-              block.leftImages.forEach((src, i) => leftPane.appendChild(createItem(src, i)));
-              block.rightImages.forEach((src, i) => rightPane.appendChild(createItem(src, i)));
-
-              const divider = document.createElement('div');
-              divider.className = 'split-divider';
-
-              wrapper.appendChild(leftPane);
-              wrapper.appendChild(divider);
-              wrapper.appendChild(rightPane);
-              csGallery.appendChild(wrapper);
-
-            } else if (block.type === 'text') {
-              const div = document.createElement('div');
-              div.className = 'cs-text-block';
-              div.innerHTML = `<h3 class="cs-block-title">${block.title}</h3><p class="cs-block-desc">${block.desc}</p>`;
-              csGallery.appendChild(div);
-            } else if (block.type === 'system-diagram') {
-              const div = document.createElement('div');
-              div.className = 'cs-text-block';
-              div.innerHTML = `<div class="glasgow-system-block"><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 01</span><div class="glasgow-system-cell__title">Structural Skeleton</div><div class="glasgow-system-cell__desc">A universal modular typographic system exclusively derived from Mackintosh geometry. Acts like a container, defines visual grammar across the city.</div></div><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 02</span><div class="glasgow-system-cell__title">District Data (FVS)</div><div class="glasgow-system-cell__desc">FVS tool generates distinct patterns directly from fieldwork photos. Each district injects its own density, spatial rhythm, and texture.</div></div><div class="glasgow-system-cell"><span class="glasgow-system-cell__num">Layer 03</span><div class="glasgow-system-cell__title">Behaviour</div><div class="glasgow-system-cell__desc">Time of day influence, crowd density effect, environmental response acting upon the FVS generated patterns.</div></div></div>`;
-              csGallery.appendChild(div);
-            } else if (block.type === 'process-box') {
-              processCount++;
-              const div = document.createElement('div');
-              div.className = 'cs-process-box';
-              const toggleId = 'ptoggle-' + processCount;
-              const contentId = 'pcontent-' + processCount;
-              let html = `<span class="process-badge">Process Lab</span><button class="cs-process-toggle" id="${toggleId}">${block.title} <span>+</span></button><div class="cs-process-content" id="${contentId}"><div class="cs-process-inner"><p class="cs-block-desc" style="margin-top: 1rem;">${block.desc}</p>`;
-              if (block.images && block.images.length > 0) {
-                html += `<div class="cs-inner-grid" style="margin-top: 2rem;">`;
-                block.images.forEach(src => { html += `<div class="cs-media-wrapper" onclick="document.getElementById('lightbox-img').src='${src}'; document.getElementById('lightbox').classList.add('active');"><img src="${src}" class="cs-media" loading="lazy"></div>`; });
-                html += `</div>`;
-              }
-              if (block.desc2) html += `<p class="cs-block-desc" style="margin-top: 2rem;">${block.desc2}</p>`;
-              html += `</div></div>`;
-              div.innerHTML = html;
-              csGallery.appendChild(div);
-              setTimeout(() => {
-                const pBtn = document.getElementById(toggleId);
-                const pContent = document.getElementById(contentId);
-                pBtn.addEventListener('click', () => {
-                  const isPOpen = pBtn.classList.toggle('open');
-                  pContent.classList.toggle('open');
-                  pBtn.innerHTML = `${block.title} <span>${isPOpen ? '−' : '+'}</span>`;
-                });
-              }, 0);
-            } else if (block.type === 'image') {
-              const wrapper = document.createElement('div');
-              wrapper.className = 'cs-media-wrapper';
-              if (block.size === 'half') wrapper.classList.add('half-size');
-              const isVideo = block.src.match(/\.(mp4|webm|ogg)$/i);
-              const media = document.createElement(isVideo ? 'video' : 'img');
-              media.src = block.src;
-              media.className = 'cs-media';
-              if (!isVideo) media.setAttribute('loading', 'lazy');
-              if (isVideo) { media.playsInline = true; if (block.loop) { media.loop = true; media.muted = true; media.autoplay = true; media.controls = false; } else { media.controls = true; } } else { wrapper.addEventListener('click', () => openLightbox(block.src)); }
-              wrapper.appendChild(media);
-              csGallery.appendChild(wrapper);
-            } else if (block.type === 'grid') {
-              const gridDiv = document.createElement('div');
-              gridDiv.className = 'cs-inner-grid';
-              block.images.forEach(src => {
-                const isVideo = src.match(/\.(mp4|webm|ogg)$/i);
-                const wrapper = document.createElement('div');
-                wrapper.className = 'cs-media-wrapper';
-                const media = document.createElement(isVideo ? 'video' : 'img');
-                media.src = src;
-                media.className = 'cs-media';
-                if (!isVideo) media.setAttribute('loading', 'lazy');
-                if (isVideo) { media.controls = true; media.playsInline = true; wrapper.style.gridColumn = "1 / -1"; } else { wrapper.addEventListener('click', () => openLightbox(src)); }
-                wrapper.appendChild(media);
-                gridDiv.appendChild(wrapper);
-              });
-              csGallery.appendChild(gridDiv);
-            } else if (block.type === 'poster-grid') {
-              const gridDiv = document.createElement('div');
-              gridDiv.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:3vw;';
-              block.items.forEach(item => {
-                const wrap = document.createElement('div');
-                const imgWrap = document.createElement('div');
-                imgWrap.className = 'cs-media-wrapper';
-                imgWrap.style.marginBottom = '1.5rem';
-                imgWrap.innerHTML = `<img src="${item.src}" class="cs-media" loading="lazy">`;
-                imgWrap.addEventListener('click', () => openLightbox(item.src));
-                const textWrap = document.createElement('div');
-                textWrap.innerHTML = `<h4 style="font-family:var(--sans);font-size:1.2rem;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:0.5rem;letter-spacing:-0.01em;">${item.title}</h4><p style="font-family:var(--sans);font-size:1.05rem;color:#ccc;line-height:1.5;">${item.desc}</p>`;
-                wrap.appendChild(imgWrap);
-                wrap.appendChild(textWrap);
-                gridDiv.appendChild(wrap);
-              });
-              csGallery.appendChild(gridDiv);
-            } else if (block.type === 'live-card') {
-              const wrapper = document.createElement('div');
-              wrapper.className = 'cs-live-card';
-              wrapper.innerHTML = `<img src="${block.src}" alt="${block.title}" class="cs-media" loading="lazy" style="cursor:default;"><div class="live-card-tab"><div class="live-card-info"><h4>${block.title}</h4><p>${block.desc}</p></div><a href="${block.link}" target="_blank" class="live-btn-primary">Visit Site ↗</a></div>`;
-              csGallery.appendChild(wrapper);
-            } else if (block.type === 'embed') {
-              const wrapper = document.createElement('div');
-              wrapper.style.cssText = 'width:100%; margin:2vw 0;';
-              wrapper.innerHTML = block.code;
-              csGallery.appendChild(wrapper);
-            }
-          });
-        }
-
-        drawer.classList.add('open');
-        document.documentElement.classList.add('no-scroll');
-        document.body.classList.add('no-scroll');
-        document.getElementById('drawer-scroll-area').scrollTo(0, 0);
-      });
-    });
-
-    function closeDrawer() {
-      drawer.classList.remove('open');
-      document.documentElement.classList.remove('no-scroll');
-      document.body.classList.remove('no-scroll');
-      drawer.querySelectorAll('video').forEach(v => v.pause());
-    }
-    drawerClose.addEventListener('click', closeDrawer);
-    document.getElementById('drawer-logo').addEventListener('click', (e) => { e.preventDefault(); closeDrawer(); });
-
-    // ─── SCROLL ANIMATIONS ───
-    gsap.utils.toArray('.cv-anim').forEach(block => {
-      gsap.from(block, { scrollTrigger: { trigger: block, start: 'top 85%' }, y: 40, opacity: 0, duration: 1, ease: "power3.out" });
-    });
-  });
-</script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
