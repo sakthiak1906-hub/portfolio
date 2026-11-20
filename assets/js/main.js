@@ -11,20 +11,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ── Theme (light / dark): saved choice, else default light; favicon follows ── */
-  var tbtn = $('#theme-toggle'), fav = $('#favicon');
-  function applyTheme(th, save) {
-    root.setAttribute('data-theme', th);
-    if (save) { try { localStorage.setItem('theme', th); } catch (e) {} }
-    var tc = $('#theme-color'); if (tc) tc.setAttribute('content', th === 'dark' ? '#0c0c0c' : '#ffffff');
-    if (tbtn) { tbtn.setAttribute('aria-pressed', String(th === 'dark')); tbtn.setAttribute('aria-label', th === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
-    // drop the media-query icons and use one that matches the site theme (white mark on dark, black on light)
-    $$('link[rel=icon]').forEach(function (l) { if (l !== fav) l.remove(); });
-    if (fav) { fav.removeAttribute('media'); fav.href = 'assets/img/favicon-' + (th === 'dark' ? 'dark' : 'light') + '.png'; }
-  }
-  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-  if (tbtn) tbtn.addEventListener('click', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
-
   /* ── Hero layout: config value P.heroLayout, overridden by ?hero=a..e ── */
   function setHero(key) {
     key = String(key || '').toLowerCase();

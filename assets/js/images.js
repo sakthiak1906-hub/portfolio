@@ -88,22 +88,26 @@
    "fallback": false
   },
   "glasgow-08-poster-stone-circle": {
-   "w": 416,
-   "h": 589,
+   "w": 3507,
+   "h": 4960,
    "widths": [
-    416
+    640,
+    1280,
+    1920
    ],
-   "src": "_from-pdf/p31_0.png",
-   "fallback": true
+   "src": "Glasgow/Poster-SighthillStoneCircle.jpg",
+   "fallback": false
   },
   "glasgow-09-poster-museum": {
-   "w": 416,
-   "h": 589,
+   "w": 3507,
+   "h": 4960,
    "widths": [
-    416
+    640,
+    1280,
+    1920
    ],
-   "src": "_from-pdf/p31_1.png",
-   "fallback": true
+   "src": "Glasgow/Poster-RiversideMuseum.jpg",
+   "fallback": false
   },
   "glasgow-10-poster-goma": {
    "w": 416,
@@ -124,13 +128,15 @@
    "fallback": true
   },
   "glasgow-12-poster-cathedral": {
-   "w": 416,
-   "h": 589,
+   "w": 3507,
+   "h": 4960,
    "widths": [
-    416
+    640,
+    1280,
+    1920
    ],
-   "src": "_from-pdf/p31_3.png",
-   "fallback": true
+   "src": "Glasgow/Poster-GlasgowCathedral.jpg",
+   "fallback": false
   },
   "glasgow-13-merch": {
    "w": 2500,
@@ -155,25 +161,26 @@
    "fallback": false
   },
   "glasgow-15-merch-caps": {
-   "w": 1376,
-   "h": 760,
+   "w": 2752,
+   "h": 1536,
    "widths": [
     640,
     1280,
-    1376
+    1920
    ],
-   "src": "_from-pdf/p34_1.png",
-   "fallback": true
+   "src": "Glasgow/Caps.jpg",
+   "fallback": false
   },
   "glasgow-16-merch-totes": {
-   "w": 1193,
-   "h": 684,
+   "w": 2870,
+   "h": 1665,
    "widths": [
     640,
-    1193
+    1280,
+    1920
    ],
-   "src": "_from-pdf/p34_0.png",
-   "fallback": true
+   "src": "Glasgow/Totes.jpg",
+   "fallback": false
   },
   "misunderstood-01-hero": {
    "w": 3305,
@@ -340,13 +347,13 @@
    "fallback": false
   },
   "portrait": {
-   "w": 1123,
-   "h": 1080,
+   "w": 1280,
+   "h": 1280,
    "widths": [
     640,
-    1123
+    1280
    ],
-   "src": "Me.webp",
+   "src": "Me.jpg",
    "fallback": false
   },
   "tamil-01-hero": {
