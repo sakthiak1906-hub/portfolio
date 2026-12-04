@@ -1,0 +1,102 @@
+/* ============================================================================
+   Mobile (<= 760px). The desktop pages are 1920x1080 collages scaled to the viewport, which makes
+   type unreadable on a phone. Here every slide is re-flowed into a single readable column:
+   images at their real aspect ratio, text at normal size, nothing absolutely positioned.
+   ========================================================================== */
+@media (max-width: 760px) {
+  :root { --gutter: 18px; }
+  html { scrollbar-gutter: auto; }
+  body { font-size: 15px; }
+
+  /* ───────── nav ───────── */
+  .nav { padding: 12px var(--gutter); }
+  .nav__logo { display: none; }
+  .nav__links { gap: 16px; margin-left: 0; width: 100%; justify-content: space-between; }
+  .nav__links a { font-size: 11.5px; padding: 10px 2px; }
+
+  /* ───────── generic slide -> flow ───────── */
+  .slide { --u: .8px; aspect-ratio: auto; container-type: normal; overflow: visible; max-width: none; }
+  .slide .s { position: relative; inset: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: start; padding: 0 0 30px; }
+  .slide.sheet, .slide.dark { }
+  .slide .i, .slide .chip, .slide .grad { position: static; left: auto; top: auto; width: auto !important; height: auto !important; grid-column: 1 / -1; }
+  .slide .grad { display: none; }
+  .slide .i { left: auto !important; top: auto !important; }
+
+  /* media */
+  .slide .i--img, .slide .i--clip, .slide .i--vid, .slide .frame { position: relative; aspect-ratio: var(--ar, 4 / 3); width: 100% !important; overflow: hidden; }
+  .slide .i--img img, .slide .i--clip img, .slide .i--in img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); }
+  .slide .i--half { grid-column: span var(--sp, 3); }
+  .slide.sheet .i--img img { object-fit: contain; background: #fff; }
+  .slide .i--tall { grid-column: 2 / span 4; }
+  .slide .i--bleed { aspect-ratio: 1 / 1; }
+  .slide .i--clip.i--bleed .i--in { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+  .slide .i--vid video { object-fit: cover; }
+  .slide .i--vid.is-film { aspect-ratio: 16 / 9; }
+  .slide .i--vid.is-film video { object-fit: contain; }
+  .slide .frame { aspect-ratio: 4 / 5; border-radius: 0; border-width: 0; box-shadow: none; }
+  .slide .frame .shield span { opacity: 1; transform: none; font-size: 12px; }
+
+  /* text */
+  .slide .t { font-size: 15px; line-height: 1.5; padding: 0 var(--gutter); }
+  .slide .t + .t, .slide .t p + p { margin-top: 0; }
+  .slide .t p + p { margin-top: 12px; }
+  .slide .t h4, .slide h4.t { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; margin: 14px 0 6px; text-transform: uppercase; }
+  .slide .t--r, .slide .t--r h4 { text-align: left; }
+  .slide .t--name, .slide .t.t--name p { font-size: 22px; font-weight: 600; line-height: 1.2; margin-top: 18px; }
+  .slide .t--hint, .slide .hint { font-size: 13px; }
+  .slide .plus, .slide .t--plus { display: none; }
+  .slide ul.t.dash li { margin-bottom: 8px; padding-left: 16px; }
+  .slide .t--lim p + p { margin-top: 12px; }
+  .slide h4.t { margin: 18px 0 6px; }
+  .slide .textlink { word-break: break-word; }
+  .slide .s > .t:first-child, .slide .s > h4.t:first-child { margin-top: 28px; }
+
+  /* captions + chips sit under the media on a dark ground */
+  .slide .chip { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; padding: 14px var(--gutter) 6px; font-size: 11.5px; letter-spacing: .04em; line-height: 1.4; text-shadow: none; pointer-events: auto; text-transform: uppercase; }
+  .slide .chip a { white-space: normal; padding: 6px 0; }
+  .slide .cap { padding: 12px var(--gutter) 0; font-size: 12px; text-align: left !important; }
+  .slide.dark { background: #000; }
+  .slide.dark .s { padding-bottom: 14px; }
+
+  /* covers: full-bleed image, title anchored bottom */
+  .slide.cover .s { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; padding: 76px var(--gutter) 34px; gap: 0; }
+  .slide.cover .i--img, .slide.cover .i--clip { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto; z-index: 0; }
+  .slide.cover .i--img img { object-position: var(--ox, 50%) var(--oy, 50%); }
+  .slide.cover .s::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 40%, rgba(0,0,0,.82) 100%); pointer-events: none; }
+  .cv-label, .cv-title, .cv-foot { position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 2; }
+  .cv-label { font-size: 12px; margin-bottom: auto; padding-top: 8px; }
+  .cv-title { font-size: clamp(30px, 9.4vw, 52px); line-height: 1.08; margin: 28px 0 14px; overflow-wrap: anywhere; }
+  .cv-foot { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4; }
+  .cv-foot br { display: none; }
+  .cv-tag { text-align: left; font-size: 11px; letter-spacing: .05em; opacity: .85; }
+
+  /* case-study bar + end */
+  .cs-bar { grid-template-columns: auto 1fr; padding: 10px var(--gutter); gap: 10px; }
+  .cs-bar a { padding: 8px 2px; }
+  .deck { gap: 0; padding: 0; background: #fff; }
+  .deck .slide { box-shadow: none; border-bottom: 1px solid var(--line); }
+  .deck .slide.dark, .deck .slide.cover { border-bottom: 0; }
+  .cs-end { flex-direction: column; align-items: stretch; text-align: center; padding: 40px var(--gutter) 56px; }
+  .cs-end .btn { text-align: center; }
+
+  /* ───────── home cover ───────── */
+  .home-cover .s { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 72px var(--gutter) 40px; min-height: 78svh; }
+  .home-cover .tile { display: none; }
+  .home-cover .wordmark { width: 82% !important; margin: 0; }
+  .home-cover .t { padding: 0 4px; font-size: 15px; letter-spacing: .02em; text-align: left; }
+
+  /* ───────── work list ───────── */
+  .work-bar { padding: 40px var(--gutter) 18px; gap: 14px; }
+  .pills { gap: 8px; }
+  .pill { padding: 9px 14px; font-size: 12px; }
+  .pcards { grid-template-columns: 1fr; gap: 4px; }
+  .pcard { aspect-ratio: 4 / 3; }
+  .pcard__meta { padding: 16px var(--gutter); flex-wrap: wrap; gap: 4px 12px; }
+  .pcard__title { font-size: 22px; }
+  .pcard__cta { font-size: 12px; margin-left: auto; opacity: 1; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .nav { mix-blend-mode: normal; background: rgba(255, 255, 255, .94); color: #000; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .home-cover .s { padding-top: 72px; }
+}

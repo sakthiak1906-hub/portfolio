@@ -254,7 +254,9 @@
    "widths": [
     640,
     1280,
-    1920
+    1920,
+    2560,
+    3087
    ],
    "src": "Misunderstood/Mockup01.jpg",
    "fallback": false
@@ -276,7 +278,9 @@
    "widths": [
     640,
     1280,
-    1920
+    1920,
+    2560,
+    3200
    ],
    "src": "MML/mml-07.jpg",
    "fallback": false
@@ -422,7 +426,9 @@
    "widths": [
     640,
     1280,
-    1920
+    1920,
+    2560,
+    3000
    ],
    "src": "Tamil/Postets.jpg",
    "fallback": false

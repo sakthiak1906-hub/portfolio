@@ -74,9 +74,13 @@ const size = async (f) => {
   const { stdout } = await run('magick', ['identify', '-format', '%w %h', f + '[0]']);
   const [w, h] = stdout.trim().split(' ').map(Number); return { w, h };
 };
-const widthsFor = (w) => {
-  const ws = BREAKPOINTS.filter((b) => b < w);
-  ws.push(Math.min(w, BREAKPOINTS[BREAKPOINTS.length - 1]));
+// Home-cover tiles show a small crop of a large image (scaled 2.7-4.4x inside the tile), so they need
+// far more source pixels than other slots: extra 2560/3200 variants, never upscaled.
+const HERO = new Set(['tamil-07-letterform-poster', 'glasgow-04-badges', 'mml-02-logo-banner', 'misunderstood-07-wall-posters']);
+const widthsFor = (w, name) => {
+  const bps = HERO.has(name) ? [...BREAKPOINTS, 2560, 3200] : BREAKPOINTS;
+  const ws = bps.filter((b) => b < w);
+  ws.push(Math.min(w, bps[bps.length - 1]));
   return [...new Set(ws)];
 };
 async function encode(src, name, width, fmt) {
@@ -97,7 +101,7 @@ await pool(Object.entries(SLOTS), 4, async ([name, rel]) => {
   const src = path.join(REF, rel);
   if (!fs.existsSync(src)) { problems.push(`MISSING ${name} <- ${rel}`); return; }
   const { w, h } = await size(src);
-  const widths = widthsFor(w);
+  const widths = widthsFor(w, name);
   for (const width of widths) for (const fmt of ['webp', 'avif']) await encode(src, name, width, fmt);
   manifest[name] = { w, h, widths, src: rel, fallback: rel.startsWith('_from-pdf/') };
   if (!rel.startsWith('_from-pdf/') && w < 1920) problems.push(`LOW-RES ${name}: ${w}px wide (<1920) <- ${rel}`);

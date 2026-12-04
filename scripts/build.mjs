@@ -30,7 +30,7 @@ function picture(slot, pre, o = {}) {
   const m = IMG.slots[slot]; if (!m) throw new Error('Unknown image slot: ' + slot);
   const ws = m.widths, top = ws[ws.length - 1];
   const set = (f) => ws.map((w) => `${pre}assets/img/${slot}-${w}.${f} ${w}w`).join(', ');
-  const mid = ws.includes(1280) ? 1280 : top, h = Math.round((m.h * top) / m.w);
+  const mid = o.fallback || (ws.includes(1280) ? 1280 : top), h = Math.round((m.h * top) / m.w);
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${o.sizes || '100vw'}"><source type="image/webp" srcset="${set('webp')}" sizes="${o.sizes || '100vw'}">` +
     `<img src="${pre}assets/img/${slot}-${mid}.webp" width="${top}" height="${h}" alt="${esc(o.alt || '')}" loading="${o.eager ? 'eager' : 'lazy'}" decoding="async"${o.style ? ` style="${o.style}"` : ''}></picture>`;
 }
@@ -44,9 +44,19 @@ function item(it, pre) {
     case 'img': case 'deck': {
       const inner = it.k === 'img' ? picture(it.slot, pre, { alt: it.alt, sizes: '100vw' }) : deckImg(it.f, pre, it.alt);
       if (!it.clip) { const pcl = pdfClip(it.at); if (pcl) it = { ...it, clip: pcl }; }
-      if (!it.clip) return `<div class="i i--img" style="${box(it.at)}">${inner}</div>`;
-      const [cx, cy, cw, ch] = it.clip, [x, y, w, h] = it.at;
-      return `<div class="i i--clip" style="${box(it.clip)}"><div class="i--in" style="left:${pc(x - cx, cw)};top:${pc(y - cy, ch)};width:${pc(w, cw)};height:${pc(h, ch)}">${inner}</div></div>`;
+      const [x, y, w, h] = it.at;
+      const mv = `--sp:${it._sp || 6}${it._half ? '' : ''}`; // mobile grid span (see assets/css/mobile.css)
+      if (!it.clip) {
+        const bleed = x < -2 || y < -2 || x + w > W + 2 || y + h > H + 2;
+        const ox = it.fx ?? Math.min(100, Math.max(0, ((W / 2 - x) / w) * 100)).toFixed(1), oy = it.fy ?? Math.min(100, Math.max(0, ((H / 2 - y) / h) * 100)).toFixed(1);
+        const ar = it._ar || (bleed ? '4/3' : `${w}/${h}`);
+        return `<div class="i i--img${bleed ? ' i--bleed' : ''}${it._half ? ' i--half' : ''}${it._tall ? ' i--tall' : ''}" style="${box(it.at)};${mv};--ar:${ar};--ox:${ox}%;--oy:${oy}%">${inner}</div>`;
+      }
+      let [cx, cy, cw, ch] = it.clip;
+      if (it._ar) { const R = eval(it._ar), nh = cw / R; cy += (ch - nh) / 2; ch = nh; } // re-crop to the uniform mobile ratio, same centre
+      const bleedClip = cx <= 2 && cy <= 2 && cw >= W - 4 && ch >= H - 4; // the clip IS the whole slide: a full-bleed photo
+      const cox = it.fx ?? Math.min(100, Math.max(0, ((cx + cw / 2 - x) / w) * 100)).toFixed(1), coy = it.fy ?? Math.min(100, Math.max(0, ((cy + ch / 2 - y) / h) * 100)).toFixed(1);
+      return `<div class="i i--clip${bleedClip ? ' i--bleed' : ''}${it._half ? ' i--half' : ''}" style="${box(it.clip)};${mv};--ar:${it._ar || cw + '/' + ch};--ox:${cox}%;--oy:${coy}%"><div class="i--in" style="left:${pc(x - cx, cw)};top:${pc(y - cy, ch)};width:${pc(w, cw)};height:${pc(h, ch)}">${inner}</div></div>`;
     }
     case 'txt': {
       const head = it.h ? `<h4>${it.h}</h4>` : '';
@@ -64,20 +74,49 @@ function item(it, pre) {
     case 'vid': {
       const ext = /^https?:/.test(it.src) ? it.src : pre + it.src;
       const poster = it.poster ? ` poster="${pre}assets/img/${it.poster}-1280.webp"` : '';
-      return `<div class="i i--vid${it.film ? ' is-film' : ''}" style="${box(it.at)}"><video ${it.film ? 'controls ' : 'muted loop '}playsinline preload="none" data-src="${esc(ext)}"${poster}${it.ctl && !it.film ? ' data-ctl' : ''} aria-label="${esc(it.label || 'Looping screen recording')}"></video></div>`;
+      return `<div class="i i--vid${it.film ? ' is-film' : ''}${it._half ? ' i--half' : ''}" style="${box(it.at)};--sp:${it._sp || 6};--ar:${it._ar || it.at[2] + '/' + it.at[3]}"><video ${it.film ? 'controls ' : 'muted loop '}playsinline preload="none" data-src="${esc(ext)}"${poster}${it.ctl && !it.film ? ' data-ctl' : ''} aria-label="${esc(it.label || 'Looping screen recording')}"></video></div>`;
     }
     case 'frame': case 'flip': {
       const cls = it.k === 'flip' ? ' frame--flip' : it.light ? ' frame--light' : '';
-      return `<div class="i frame${cls}" style="${box(it.at)}"><iframe title="${esc(it.title)}" data-src="${esc(it.src)}" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write; autoplay"></iframe><button type="button" class="shield" aria-label="Activate: ${esc(it.title)}"><span>Click to interact</span></button></div>`;
+      return `<div class="i frame${cls}" style="${box(it.at)};--ar:${it.at[2]}/${it.at[3]}"><iframe title="${esc(it.title)}" data-src="${esc(it.src)}" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write; autoplay"></iframe><button type="button" class="shield" aria-label="Activate: ${esc(it.title)}"><span>Click to interact</span></button></div>`;
     }
     case 'chip': return `<div class="chip${it.top ? ' chip--top' : ''}"><span>${esc(it.text)}</span>${it.link ? `<a href="${esc(it.link.href)}" target="_blank" rel="noopener">${esc(it.link.label)}${arrow}</a>` : ''}</div>`;
     case 'cap': return `<p class="i cap" style="${box(it.at)}">${esc(it.text)}</p>`;
     case 'grad': return `<div class="grad grad--${it.pos}" style="height:${pc(it.h, H)}"></div>`;
-    case 'html': return it.html;
+    case 'html': return it.html.replace(/<br>(?!\s)/g, '<br> ');
     default: throw new Error('unknown item ' + it.k);
   }
 }
-const slide = (s, pre, label) => `<section class="slide${s.cls ? ' ' + s.cls : ''}" aria-label="${esc(label)}"><div class="s">${s.items.map((i) => item(i, pre)).join('')}</div></section>`;
+// Mobile flow hints: which images pair up in a 6-column grid, and which slides are pan-able sheets.
+const SPANS = { 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [2, 2, 2, 3, 3], 6: [2, 2, 2, 2, 2, 2] };
+function mobilePrep(s) {
+  const items = s.items.map((i) => ({ ...i }));
+  const sheet = s.cls === 'sheet';
+  const bleedAt = (i) => i.at[0] < -2 || i.at[1] < -2 || i.at[0] + i.at[2] > W + 2 || i.at[1] + i.at[3] > H + 2;
+  // everything that is a plain picture/clip/looping video sits side by side with its siblings (no full-width stacking)
+  const group = items.filter((i) => {
+    if (!['img', 'deck', 'vid'].includes(i.k)) return false;
+    const b = i.clip || i.at, r = b[2] / b[3];
+    if (i.k === 'vid') return !i.film && !bleedAt(i);
+    if (i.k !== 'img' && i.k !== 'deck') return false;
+    if (i.clip) return b[2] < W - 4;
+    return !bleedAt(i) && i.at[2] < W - 4 && r < 2.5;
+  });
+  const n = group.length;
+  const cols = sheet ? 3 : 2;
+  const sp = SPANS[n] && !sheet ? SPANS[n] : group.map((_, k) => (k >= n - (n % cols) && n % cols ? 6 / (n % cols) : 6 / cols));
+  group.forEach((g, k) => { g._half = n > 1; g._sp = n > 1 ? sp[k] : 6; });
+  const rat = group.map((i) => (i.clip || i.at)[2] / (i.clip || i.at)[3]);
+  if (sheet) group.forEach((i) => { i._ar = '4/3'; });
+  else if (n > 1 && Math.max(...rat) / Math.min(...rat) > 1.15) group.forEach((i) => { i._ar = i.k === 'vid' ? '16/10' : '1/1'; });
+  if (n === 1 && group[0].k !== 'vid' && rat[0] < 0.95) group[0]._tall = true;
+  return { items, sheet };
+}
+const slide = (s, pre, label) => {
+  const { items, sheet } = mobilePrep(s);
+  const cls = `slide${s.cls ? ' ' + s.cls : ''}`;
+  return `<section class="${cls}" aria-label="${esc(label)}"><div class="s">${items.map((i) => item(i, pre)).join('')}</div></section>`;
+};
 
 /* ───────── shared chrome ───────── */
 const themeBtn = '';
@@ -101,6 +140,7 @@ const head = (pre, title, desc, canon) => `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${pre}assets/css/styles.css">
 <link rel="stylesheet" href="${pre}assets/css/deck.css">
+<link rel="stylesheet" href="${pre}assets/css/mobile.css">
 `;
 
 /* ───────── case-study pages ───────── */
@@ -133,7 +173,7 @@ const tiles = [ // exact windows from V012 p1
   ['misunderstood', 'misunderstood-07-wall-posters', [1023, -76, 1788, 956], [1414, 97, 405, 588], 0],
 ];
 const cover = `<section class="slide home-cover" id="cover" aria-label="Sakthi, graphic designer"><div class="s">
-${tiles.map(([id, slot, at, cl, rot]) => `<a class="i tile" style="${box(cl)}" href="work/${id}.html" aria-label="${esc(projects.find((p) => p.id === id).title)}, view case study"><span class="i--in" style="left:${pc(at[0] - cl[0], cl[2])};top:${pc(at[1] - cl[1], cl[3])};width:${pc(at[2], cl[2])};height:${pc(at[3], cl[3])}${rot ? `;transform:rotate(${rot}deg)` : ''}">${picture(slot, '', { alt: '', sizes: '30vw', eager: true })}</span></a>`).join('')}
+${tiles.map(([id, slot, at, cl, rot]) => `<a class="i tile" style="${box(cl)};--ar:${cl[2]}/${cl[3]}" href="work/${id}.html" aria-label="${esc(projects.find((p) => p.id === id).title)}, view case study"><span class="i--in" style="left:${pc(at[0] - cl[0], cl[2])};top:${pc(at[1] - cl[1], cl[3])};width:${pc(at[2], cl[2])};height:${pc(at[3], cl[3])}${rot ? `;transform:rotate(${rot}deg)` : ''}">${picture(slot, '', { alt: '', sizes: `(max-width:760px) ${Math.round((at[2] / cl[2]) * 46)}vw, ${Math.round((at[2] / W) * 100)}vw`, eager: true, fallback: 1920 })}</span></a>`).join('')}
 <h1 class="i wordmark" style="${box([99, 804, 684])}">${picture('brand-logo', '', { alt: 'Sakthi AK', sizes: '40vw', eager: true })}</h1>
 <p class="i t t--r" style="${box([1322, 960, 500])}">Graphic Designer</p>
 </div></section>`;

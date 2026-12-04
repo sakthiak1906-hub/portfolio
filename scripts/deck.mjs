@@ -34,7 +34,7 @@ function evalSlide(o) {
   ] };
 }
 const cover = (o) => ({ cls: 'cover', items: [
-  { k: 'img', slot: o.slot, at: o.at, alt: o.alt },
+  { k: 'img', slot: o.slot, at: o.at, alt: o.alt, fx: o.fx, fy: o.fy },
   { k: 'grad', pos: 'bottom', h: o.gb ?? 381 }, ...(o.gt ? [{ k: 'grad', pos: 'top', h: o.gt }] : []),
   { k: 'html', html: `<p class="cv-label">${o.label}</p><h2 class="cv-title">${o.title}</h2><div class="cv-foot"><p>${o.line}</p><p class="cv-tag">${o.tag}</p></div>` },
 ] });
@@ -43,7 +43,7 @@ export const projects = [
   /* ───────── 01 TAMIL MATERIAL ARCHIVE ───────── */
   { id: 'tamil', num: '01', title: 'Tamil Material Archive', cat: ['web', 'branding'], card: { slot: 'tamil-01-hero' },
     slides: [
-      cover({ slot: 'tamil-01-hero', at: [-212, -434, 3074, 1729], alt: 'Desktop computer showing the Tamil archive, resting on a stone slab against a red wall',
+      cover({ slot: 'tamil-01-hero', at: [-212, -434, 3074, 1729], alt: 'Desktop computer showing the Tamil archive, resting on a stone slab against a red wall', fx: 66,
         label: '01 / ARCHIVE · PUBLICATION · WEB', title: 'TAMIL<br>MATERIAL<br>ARCHIVE', tag: 'PUBLICATION · 3D WEB ARCHIVE · UYIR MEI LP SLEEVE',
         line: 'Language is often treated as stable, but its form is shaped<br>by what it’s written on.' }),
       info({ nameX: 554, durRight: 855, duration: '12 weeks', name: 'TAMIL MATERIAL ARCHIVE', ctxX: 1009, ideaY: 876, delX: 1445, delPos: 'col1',
