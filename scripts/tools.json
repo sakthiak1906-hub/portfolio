@@ -1,0 +1,168 @@
+{
+  "page": {
+    "label": "AI-Assisted",
+    "title": "Tools",
+    "line": "Tools I build so a design can be repeated, not redrawn.",
+    "note": "Built with AI. I design the logic and the behaviour, test and iterate; AI writes much of the code.",
+    "metaTitle": "Tools — Sakthi AK",
+    "metaDescription": "Tools by Sakthi AK, graphic designer: an Illustrator grid script, a browser waveform tool and other small tools built so a design can be repeated.",
+    "ogDescription": "Tools I build so a design can be repeated, not redrawn."
+  },
+  "tools": [
+    {
+      "id": "swiss-grid-pro",
+      "num": "01",
+      "title": "Swiss Grid Pro",
+      "tag": "Adobe Illustrator script",
+      "summary": "An Illustrator script that draws the columns, margins and rows a layout lines up against.",
+      "credit": "Written with Claude. Designed, specified and tested by me.",
+      "figures": [
+        {
+          "file": "tools-swiss-grid-pro-01-dialog",
+          "caption": "FIG 01 — THE DIALOG: PROPOSAL BAR AND FIVE TABS",
+          "alt": "The Swiss Grid Pro dialog in Illustrator with the proposal bar on top and the Structure tab open."
+        },
+        {
+          "file": "tools-swiss-grid-pro-02-proposal-bar",
+          "caption": "FIG 02 — PROPOSAL BAR: WORK TYPE TO GRID",
+          "alt": "The proposal bar with the work type Presentation slide chosen and a one-sentence reason for the proposed grid."
+        },
+        {
+          "file": "tools-swiss-grid-pro-03-baseline-fields",
+          "caption": "FIG 03 — BASELINE AND FIELDS TAB",
+          "alt": "The Baseline and fields tab with leading, row count and field gutter settings."
+        }
+      ],
+      "downloads": {
+        "note": "Free to use. Works in Adobe Illustrator (File > Scripts > Other Script).",
+        "files": [
+          {
+            "label": "Download script (.jsx)",
+            "href": "swiss-grid-pro.jsx",
+            "type": "JSX"
+          },
+          {
+            "label": "Download guide (PDF)",
+            "href": "swiss-grid-pro-guide.pdf",
+            "type": "PDF",
+            "secondary": true
+          }
+        ]
+      },
+      "howto": {
+        "label": "How to use",
+        "steps": [
+          "In Illustrator, choose File > Scripts > Other Script and pick the .jsx file.",
+          "In the proposal bar, choose your work type.",
+          "Click Propose a grid. It reads your artboard, fills in every tab and explains the choice in one sentence.",
+          "Not right? Click Next proposal to cycle the alternatives.",
+          "Adjust in the tabs only if you want to (Structure, Baseline and fields, Margins and format, Appearance, Output), then click Apply grid."
+        ],
+        "notes": [
+          "Modular suits blocks (images, cards, poster elements); Hybrid suits running text.",
+          "Turn on Replace existing grid when re-running on the same artboard."
+        ]
+      },
+      "links": [],
+      "todo": [
+        "Optional: real screenshots for a live preview on an artboard and a modular grid on a poster."
+      ]
+    },
+    {
+      "id": "mml-waveform-tool",
+      "num": "02",
+      "title": "MML Waveform Tool",
+      "tag": "Browser tool · part of the MML identity",
+      "summary": "Anyone uploads their own input, gets the MML style back, and downloads it.",
+      "credit": null,
+      "figures": [
+        {
+          "file": "tools-mml-waveform-tool-01-upload-settings",
+          "caption": "FIG 01 — THE TOOL: UPLOAD AND SETTINGS",
+          "alt": "The MML waveform tool with an image upload, sliders for white background, row spacing and volume, colour pickers and export buttons."
+        },
+        {
+          "file": "tools-mml-waveform-tool-02-test-image-output",
+          "caption": "FIG 02 — A TEST IMAGE TURNED INTO WAVEFORM LINES",
+          "alt": "A grey gradient test image rendered by the tool as rows of waveform lines."
+        }
+      ],
+      "downloads": null,
+      "howto": {
+        "label": "How to use",
+        "steps": [
+          "Upload an image.",
+          "Adjust Remove white BG, Row spacing and Volume (amplitude), and the wave and page colours.",
+          "Scroll to zoom and drag to pan.",
+          "Export as PNG or SVG."
+        ],
+        "notes": []
+      },
+      "links": [
+        {
+          "label": "Open tool",
+          "href": "https://mml-imgconverter.netlify.app/"
+        },
+        {
+          "label": "MML case study",
+          "href": "../work/mml.html",
+          "internal": true
+        }
+      ],
+      "todo": []
+    },
+    {
+      "id": "fvs-generator",
+      "num": "03",
+      "title": "FVS generator (Glasgow)",
+      "tag": null,
+      "summary": "Import a shape, assign fragments, expand it into a matrix, export as SVG or PNG. Built to derive each district's vessel from fieldwork photography.",
+      "context": null,
+      "idea": null,
+      "deliverables": [],
+      "credit": null,
+      "figures": [
+        {
+          "file": "tools-fvs-generator-01-pipeline",
+          "caption": "FIG 01 — SEQUENTIAL FVS PIPELINE",
+          "alt": "The FVS generator start screen with asset import, module blueprint, matrix expansion and export buttons."
+        },
+        {
+          "file": "tools-fvs-generator-02-signage-matrix",
+          "caption": "FIG 02 — CUSTOM SIGNAGE MATRIX",
+          "alt": "The Custom Signage Matrix tab with three keyframe controls."
+        },
+        {
+          "file": "tools-fvs-generator-03-icon-synthesizer",
+          "caption": "FIG 03 — ICON SYNTHESIZER",
+          "alt": "The Icon Synthesizer tab with pattern slots, a target icon upload and a drag and drop canvas."
+        }
+      ],
+      "downloads": null,
+      "howto": {
+        "label": "How to use",
+        "steps": [
+          "Import a shape.",
+          "Assign fragments to the module.",
+          "Expand it into a matrix.",
+          "Export as SVG or PNG."
+        ],
+        "notes": [
+          "The tool also has a Custom Signage Matrix tab and an Icon Synthesizer tab."
+        ]
+      },
+      "links": [
+        {
+          "label": "Open tool",
+          "href": "https://myfvs.netlify.app/"
+        },
+        {
+          "label": "Glasgow case study",
+          "href": "../work/glasgow.html",
+          "internal": true
+        }
+      ],
+      "todo": []
+    }
+  ]
+}

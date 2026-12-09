@@ -377,3 +377,4 @@ html.noanim *, html.noanim *::before, html.noanim *::after { animation: none !im
 /* archive tile tag */
 .tile__tag { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 11px; font-weight: 500; letter-spacing: .02em; padding: 4px 10px; border-radius: 99px; background: var(--paper); color: var(--ink); pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,.18); opacity: 0; transition: opacity .2s; }
 .tile:hover .tile__tag, .tile:focus-within .tile__tag { opacity: 1; }
+.archive-cta__more { margin-top: 18px; font-size: 12.5px; color: var(--muted); }

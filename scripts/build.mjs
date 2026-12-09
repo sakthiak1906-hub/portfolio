@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { projects } from './deck.mjs';
 import CLIPS from './clips.json' with { type: 'json' };
+import TOOLS from './tools.json' with { type: 'json' };
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const P = require(path.join(ROOT, 'assets/js/content.js'));
@@ -120,7 +121,7 @@ const slide = (s, pre, label) => {
 
 /* ───────── shared chrome ───────── */
 const themeBtn = '';
-const head = (pre, title, desc, canon) => `<!DOCTYPE html>
+const head = (pre, title, desc, canon, ogDesc) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -132,7 +133,7 @@ const head = (pre, title, desc, canon) => `<!DOCTYPE html>
 <link rel="canonical" href="${canon}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(ogDesc || desc)}">
 <meta property="og:url" content="${canon}">
 <link rel="icon" type="image/png" sizes="256x256" href="${pre}assets/img/favicon-light.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,13 +209,22 @@ const card = (p) => `<a class="pcard" href="work/${p.id}.html" data-categories="
 const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: P.site.name, url: P.site.url, email: c.email, telephone: c.phone, sameAs: [c.linkedinHref, c.instagram] };
 const logo = (alt, eager) => picture('brand-logo', '', { alt, sizes: '120px', eager });
 
+const closingFor = (pre) => `<footer id="contact" class="closing" aria-label="Contact">
+  <div class="closing__inner">
+    <p class="closing__wordmark" aria-hidden="true">${picture('brand-logo', pre, { alt: '', sizes: '(max-width:900px) 70vw, 24vw' })}</p>
+    <div class="closing__cta"><span>Have a project in mind?</span><span class="magnetic"><a class="btn" href="mailto:${c.email}">Let's Talk</a></span></div>
+    <ul class="closing__links"><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${c.phoneHref}">${c.phone}</a></li><li><a href="${c.linkedinHref}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${c.instagram}" target="_blank" rel="noopener">Instagram</a></li></ul>
+    <p class="closing__fine">© Sakthi AK 2026</p>
+  </div>
+</footer>`;
+
 const home = head('', 'Sakthi', P.site.description, P.site.url) + `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <nav class="nav" aria-label="Primary">
   <a class="nav__logo" href="#cover" aria-label="Sakthi AK, back to top">${logo('', true)}</a>
-  <div class="nav__links"><a href="#work">Work</a><a href="#about">Profile</a><a href="#contact">Contact</a><a href="Sakthi_Resume.pdf" target="_blank" rel="noopener">Resume</a>${themeBtn}</div>
+  <div class="nav__links"><a href="#work">Work</a><a href="#about">Profile</a><a href="#contact">Contact</a><a href="tools/index.html">Tools</a><a href="Sakthi_Resume.pdf" target="_blank" rel="noopener">Resume</a>${themeBtn}</div>
 </nav>
 <main id="main">
 ${cover}
@@ -223,18 +233,11 @@ ${cover}
   <div class="pcards">${projects.map(card).join('\n')}</div>
 </section>
 <section class="archive-cta" id="archive" data-categories="archive" aria-label="Visual Archive">
-  <div class="archive-cta__in"><p class="archive-cta__label">Visual Archive</p><p class="archive-cta__text">${esc(P.archive.blurb)}</p><button type="button" class="btn" data-open-archive aria-haspopup="dialog">Explore Visual Archive</button></div>
+  <div class="archive-cta__in"><p class="archive-cta__label">Visual Archive</p><p class="archive-cta__text">${esc(P.archive.blurb)}</p><button type="button" class="btn" data-open-archive aria-haspopup="dialog">Explore Visual Archive</button><p class="archive-cta__more"><a class="textlink" href="tools/index.html">Tools</a></p></div>
 </section>
 ${aboutCv}
 </main>
-<footer id="contact" class="closing" aria-label="Contact">
-  <div class="closing__inner">
-    <p class="closing__wordmark" aria-hidden="true">${picture('brand-logo', '', { alt: '', sizes: '(max-width:900px) 70vw, 24vw' })}</p>
-    <div class="closing__cta"><span>Have a project in mind?</span><span class="magnetic"><a class="btn" href="mailto:${c.email}">Let's Talk</a></span></div>
-    <ul class="closing__links"><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${c.phoneHref}">${c.phone}</a></li><li><a href="${c.linkedinHref}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${c.instagram}" target="_blank" rel="noopener">Instagram</a></li></ul>
-    <p class="closing__fine">© Sakthi AK 2026</p>
-  </div>
-</footer>
+${closingFor('')}
 <div class="drawer" id="archive-drawer" role="dialog" aria-modal="true" aria-label="Visual Archive" inert>
   <div class="drawer__bar"><a href="#cover" data-close-archive aria-label="Close archive">${logo('Sakthi AK', false)}</a><button type="button" class="drawer__close" data-close-archive>Close</button></div>
   <div class="arch">
@@ -264,7 +267,87 @@ ${aboutCv}
 </html>
 `;
 
+
+/* ───────── tools page (tools/index.html; data in scripts/tools.json) ───────── */
+// WebP header -> [w, h] so figures get explicit dimensions without a dependency.
+function webpSize(file) {
+  const b = fs.readFileSync(file), t = b.toString('ascii', 12, 16);
+  if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+  if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  return null;
+}
+const fileSize = (f) => { const n = fs.statSync(f).size; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; };
+// A figure is a real <picture> only when tools-…-1280.webp exists in assets/img; otherwise a quiet placeholder tile.
+function toolFigure(f, count) {
+  const dir = path.join(ROOT, 'assets/img'), has = (w, e) => fs.existsSync(path.join(dir, `${f.file}-${w}.${e}`));
+  const cap = `<figcaption>${esc(f.caption)}</figcaption>`;
+  if (!has(1280, 'webp')) return `<figure class="fig"><div class="fig__ph" aria-hidden="true"></div>${cap}</figure>`;
+  const ws = [1280, 1920].filter((w) => has(w, 'webp')), top = ws[ws.length - 1];
+  const dim = webpSize(path.join(dir, `${f.file}-${top}.webp`)) || [1280, 800], h = Math.round((dim[1] * top) / dim[0]);
+  const sizes = `(max-width: 700px) 100vw, ${Math.round(100 / count)}vw`;
+  const set = (e) => ws.filter((w) => has(w, e)).map((w) => `../assets/img/${f.file}-${w}.${e} ${w}w`).join(', ');
+  const avif = ws.some((w) => has(w, 'avif')) ? `<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">` : '';
+  return `<figure class="fig"><picture>${avif}<source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="../assets/img/${f.file}-${ws[0]}.webp" width="${top}" height="${h}" alt="${esc(f.alt)}" loading="lazy" decoding="async"></picture>${cap}</figure>`;
+}
+function toolEntry(t) {
+  const hid = `${t.id}-title`, ul = (a) => `<ul class="dash">${a.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`;
+  const files = t.downloads ? t.downloads.files.map((d) => {
+    const real = path.join(ROOT, 'tools', d.href);
+    if (!fs.existsSync(real)) { console.warn('MISSING download: tools/' + d.href); return `<!-- TODO: add tools/${esc(d.href)} -->`; }
+    const meta = `<span class="tool__meta">${esc(d.type)} · ${fileSize(real)}</span>`;
+    return d.secondary ? `<span class="tool__file"><a class="textlink" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>` : `<span class="tool__file"><a class="btn" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>`;
+  }) : [];
+  const links = (t.links || []).map((l) => !l.href ? `<!-- ${esc(l.todo)} -->` : l.internal ? `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>` : `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}${arrow}</a>`);
+  const acts = [...files, ...links].join('');
+  const rows = t.context ? [['Context', `<p>${esc(t.context)}</p>`], ['Idea', `<p>${esc(t.idea)}</p>`], ['Deliverables', ul(t.deliverables)]] : [];
+  const realFig = t.figures.some((f) => fs.existsSync(path.join(ROOT, 'assets/img', `${f.file}-1280.webp`)));
+  const more = rows.length || t.howto || realFig ? `<details class="more"><summary>More about this tool</summary><div class="more__in">
+    ${t.downloads ? `<p class="tool__note">${esc(t.downloads.note)}</p>` : ''}
+    ${rows.map(([h, b]) => `<div class="tool__row"><h3>${h}</h3><div>${b}</div></div>`).join('')}
+    ${t.credit ? `<p class="tool__credit">${esc(t.credit)}</p>` : ''}
+    ${t.howto ? `<div class="tool__row"><h3>${esc(t.howto.label)}</h3><div><ol>${t.howto.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${ul(t.howto.notes)}</div></div>` : ''}
+    ${t.figures.length ? `<div class="figs figs--${t.figures.length}">${t.figures.map((f) => toolFigure(f, t.figures.length)).join('')}</div>` : ''}
+  </div></details>` : '';
+  return `<section class="tool" id="${t.id}" aria-labelledby="${hid}">
+  <div class="tool__top"><p class="tool__num">${t.num}</p>
+    <div class="tool__main"><h2 id="${hid}">${esc(t.title)}</h2>${t.tag ? `<p class="tool__tag">${esc(t.tag)}</p>` : ''}<p class="tool__sum">${esc(t.summary)}</p>${t.credit && !more ? `<p class="tool__credit">${esc(t.credit)}</p>` : ''}</div>
+    ${acts ? `<div class="tool__acts">${acts}</div>` : ''}</div>
+  ${more}
+</section>`;
+}
+function toolsPage() {
+  const pre = '../', pg = TOOLS.page;
+  return head(pre, pg.metaTitle, pg.metaDescription, `${P.site.url}tools/`, pg.ogDescription) + `<link rel="stylesheet" href="${pre}assets/css/tools.css">
+</head>
+<body class="tools">
+<a class="skip" href="#main">Skip to content</a>
+<header class="cs-bar">
+  <a class="cs-back" href="../index.html">← Home</a>
+</header>
+<main id="main">
+<section class="tools-head" aria-labelledby="tools-title">
+  <p class="tools-label">${esc(pg.label)}</p>
+  <h1 id="tools-title">${esc(pg.title)}</h1>
+  <p class="tools-line">${esc(pg.line)}</p>
+  <p class="tools-note">${esc(pg.note)}</p>
+</section>
+<div class="tools-list">
+${TOOLS.tools.map(toolEntry).join('\n')}
+</div>
+</main>
+${closingFor(pre)}
+<script src="../assets/js/tools.js" defer></script>
+</body>
+</html>
+`;
+}
+
 fs.mkdirSync(path.join(ROOT, 'work'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 projects.forEach((p, i) => fs.writeFileSync(path.join(ROOT, 'work', p.id + '.html'), casePage(p, i)));
+fs.mkdirSync(path.join(ROOT, 'tools'), { recursive: true });
+{ const dir = path.join(ROOT, 'assets/js/tools-files'); fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(path.join(ROOT, 'assets/js/tools-files.js'), { force: true }); fs.mkdirSync(dir, { recursive: true });
+  for (const t of TOOLS.tools) for (const d of (t.downloads?.files || [])) { const f = path.join(ROOT, 'tools', d.href); if (fs.existsSync(f)) fs.writeFileSync(path.join(dir, d.href + '.js'), `/* GENERATED by scripts/build.mjs from tools/${d.href} - do not edit */\n(window.TOOL_FILES=window.TOOL_FILES||{})[${JSON.stringify(d.href)}]=${JSON.stringify(fs.readFileSync(f).toString('base64'))};\n`); } }
+fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), toolsPage());
 console.log(`index.html + ${projects.length} case-study pages (${projects.map((p) => p.slides.length).join('/')} slides)`);
