@@ -36,7 +36,7 @@
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-filter');
       pills.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      $$('.card, .archive-cta').forEach(function (el) {
+      $$('.pcard, .archive-cta').forEach(function (el) {
         var cats = (el.getAttribute('data-categories') || '').split(',');
         el.hidden = !(f === 'all' || cats.indexOf(f) > -1);
       });
