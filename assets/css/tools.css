@@ -59,8 +59,9 @@ body.tools { background: var(--paper); }
 @media (max-width: 700px) { .figs--3, .figs--2 { grid-template-columns: 1fr; } }
 
 /* phones only: send the page to yourself, to download on a computer */
-.tool__send { display: none; }
+.tool__send { display: none; flex-direction: column; gap: 10px; width: 100%; }
 @media (hover: none) and (pointer: coarse) { .tool__send { display: flex; } }
+.tool .btn--line { background: transparent; color: var(--ink); }
 
 /* in-app browser banner */
 .iab { position: fixed; z-index: 999; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.5; }

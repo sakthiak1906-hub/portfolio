@@ -292,16 +292,16 @@ function toolFigure(f, count) {
 }
 function toolEntry(t) {
   const hid = `${t.id}-title`, ul = (a) => `<ul class="dash">${a.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`;
+  // Phones can't run these files: a second button under the main download opens a mail draft (no recipient: the visitor types their own address).
+  const send = `<span class="tool__send"><a class="btn btn--line" href="mailto:?subject=${encodeURIComponent(`${t.title} download link`)}&amp;body=${encodeURIComponent(`Open this on your computer to download ${t.title}:\n${P.site.url}tools/#${t.id}`)}">Email it to yourself</a><span class="tool__meta">I know you need this on your laptop. Let me help you send it to yourself.</span></span>`;
   const files = t.downloads ? t.downloads.files.map((d) => {
     const real = path.join(ROOT, 'tools', d.href);
     if (!fs.existsSync(real)) { console.warn('MISSING download: tools/' + d.href); return `<!-- TODO: add tools/${esc(d.href)} -->`; }
     const meta = `<span class="tool__meta">${esc(d.type)} · ${fileSize(real)}</span>`;
-    return d.secondary ? `<span class="tool__file"><a class="textlink" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>` : `<span class="tool__file"><a class="btn" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>`;
+    return d.secondary ? `<span class="tool__file"><a class="textlink" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>` : `<span class="tool__file"><a class="btn" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${send}${meta}</span>`;
   }) : [];
   const links = (t.links || []).map((l) => !l.href ? `<!-- ${esc(l.todo)} -->` : l.internal ? `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>` : `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}${arrow}</a>`);
-  // Phones can't run these files, so offer a mail draft (no recipient: the visitor types their own address).
-  const send = files.length ? [`<span class="tool__file tool__send"><span class="tool__meta">I know you need this on your laptop. Let me help you send it to yourself.</span><a class="textlink" href="mailto:?subject=${encodeURIComponent(`${t.title} download link`)}&amp;body=${encodeURIComponent(`Open this on your computer to download ${t.title}:\n${P.site.url}tools/#${t.id}`)}">Email it to yourself</a></span>`] : [];
-  const acts = [...files, ...send, ...links].join('');
+  const acts = [...files, ...links].join('');
   const rows = t.context ? [['Context', `<p>${esc(t.context)}</p>`], ['Idea', `<p>${esc(t.idea)}</p>`], ['Deliverables', ul(t.deliverables)]] : [];
   const realFig = t.figures.some((f) => fs.existsSync(path.join(ROOT, 'assets/img', `${f.file}-1280.webp`)));
   const more = rows.length || t.howto || realFig ? `<details class="more"><summary>More about this tool</summary><div class="more__in">
