@@ -62,9 +62,3 @@ body.tools { background: var(--paper); }
 .tool__send { display: none; flex-direction: column; gap: 10px; width: 100%; }
 @media (hover: none) and (pointer: coarse) { .tool__send { display: flex; } }
 .tool .btn--line { background: transparent; color: var(--ink); }
-
-/* in-app browser banner */
-.iab { position: fixed; z-index: 999; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.5; }
-.iab__acts { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
-.iab__open { padding: 9px 18px; border-radius: 99px; background: var(--paper); color: var(--ink); font-weight: 600; text-decoration: none; }
-.iab__close { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

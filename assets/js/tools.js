@@ -26,16 +26,3 @@
     document.head.appendChild(s);
   });
 })();
-
-/* Instagram / Facebook in-app browsers can't save files: offer a way out to the real browser.
-   Android uses an intent: link; x-safari-https: on iOS is unofficial, so the banner also gives the manual steps. */
-(function () {
-  var ua = navigator.userAgent, box = document.getElementById('iab');
-  if (!box || !/Instagram|FBAN|FBAV/.test(ua)) return;
-  var url = location.host + location.pathname + location.search;
-  document.getElementById('iab-open').href = /Android/i.test(ua)
-    ? 'intent://' + url + '#Intent;scheme=https;end'
-    : 'x-safari-https://' + url;
-  document.getElementById('iab-close').onclick = function () { box.hidden = true; };
-  box.hidden = false;
-})();
