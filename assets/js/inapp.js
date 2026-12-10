@@ -1,5 +1,5 @@
 /* Instagram / Facebook in-app browsers can't save files, and a page can't reliably open the real browser,
-   so a floating box points at the ••• menu as soon as the page opens. */
+   so tapping a Swiss Grid Pro download shows a floating box that points at the ••• menu instead. */
 (function () {
   if (!/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return;
   var wrap = document.createElement('div');
@@ -17,5 +17,10 @@
     '<div class="iab__box"><p>Downloads don’t work inside this app. Tap <b>•••</b> at the top right, then <b>Open in external browser</b>.</p>' +
     '<button type="button">Got it</button></div></div>';
   wrap.querySelector('button').onclick = function () { wrap.remove(); };
-  document.body.appendChild(wrap);
+  // capture phase + preventDefault: runs before tools.js, which then skips its own download
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('a[data-dl]')) return;
+    e.preventDefault();
+    document.body.appendChild(wrap);
+  }, true);
 })();
