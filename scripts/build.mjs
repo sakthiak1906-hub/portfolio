@@ -299,7 +299,9 @@ function toolEntry(t) {
     return d.secondary ? `<span class="tool__file"><a class="textlink" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>` : `<span class="tool__file"><a class="btn" href="${esc(d.href)}" download target="_blank" rel="noopener" data-dl data-embed="../assets/js/tools-files/${esc(d.href)}.js">${esc(d.label)}</a>${meta}</span>`;
   }) : [];
   const links = (t.links || []).map((l) => !l.href ? `<!-- ${esc(l.todo)} -->` : l.internal ? `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>` : `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}${arrow}</a>`);
-  const acts = [...files, ...links].join('');
+  // Phones can't run these files, so offer a mail draft (no recipient: the visitor types their own address).
+  const send = files.length ? [`<span class="tool__file tool__send"><span class="tool__meta">I know you need this on your laptop. Let me help you send it to yourself.</span><a class="textlink" href="mailto:?subject=${encodeURIComponent(`${t.title} download link`)}&amp;body=${encodeURIComponent(`Open this on your computer to download ${t.title}:\n${P.site.url}tools/#${t.id}`)}">Email it to yourself</a></span>`] : [];
+  const acts = [...files, ...send, ...links].join('');
   const rows = t.context ? [['Context', `<p>${esc(t.context)}</p>`], ['Idea', `<p>${esc(t.idea)}</p>`], ['Deliverables', ul(t.deliverables)]] : [];
   const realFig = t.figures.some((f) => fs.existsSync(path.join(ROOT, 'assets/img', `${f.file}-1280.webp`)));
   const more = rows.length || t.howto || realFig ? `<details class="more"><summary>More about this tool</summary><div class="more__in">
@@ -337,6 +339,10 @@ ${TOOLS.tools.map(toolEntry).join('\n')}
 </div>
 </main>
 ${closingFor(pre)}
+<div class="iab" id="iab" role="region" aria-label="Open in your browser" hidden>
+  <p>Downloads don’t work inside this app. Tap ••• (top right), then <b>Open in external browser</b>.</p>
+  <div class="iab__acts"><a class="iab__open" id="iab-open">Open in browser</a><button type="button" class="iab__close" id="iab-close">Close</button></div>
+</div>
 <script src="../assets/js/tools.js" defer></script>
 </body>
 </html>

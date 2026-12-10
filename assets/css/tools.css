@@ -57,3 +57,13 @@ body.tools { background: var(--paper); }
   .tool__row { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) { .figs--3, .figs--2 { grid-template-columns: 1fr; } }
+
+/* phones only: send the page to yourself, to download on a computer */
+.tool__send { display: none; }
+@media (hover: none) and (pointer: coarse) { .tool__send { display: flex; } }
+
+/* in-app browser banner */
+.iab { position: fixed; z-index: 999; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.5; }
+.iab__acts { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.iab__open { padding: 9px 18px; border-radius: 99px; background: var(--paper); color: var(--ink); font-weight: 600; text-decoration: none; }
+.iab__close { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
