@@ -1,7 +1,8 @@
-/* Instagram / Facebook in-app browsers can't save files, and a page can't reliably open the real browser,
+/* Instagram / Facebook / LinkedIn in-app browsers can't save files, and a page can't reliably open the real browser,
    so tapping a Swiss Grid Pro download shows a floating box that points at the ••• menu instead. */
 (function () {
-  if (!/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return;
+  if (!/Instagram|FBAN|FBAV|LinkedInApp/.test(navigator.userAgent)) return;
+  var item = /LinkedInApp/.test(navigator.userAgent) ? 'Open in browser' : 'Open in external browser';
   var wrap = document.createElement('div');
   wrap.innerHTML =
     '<style>' +
@@ -14,7 +15,7 @@
     '@media (prefers-reduced-motion:reduce){.iab__box{animation:none}}' +
     '</style>' +
     '<div class="iab" role="dialog" aria-modal="true" aria-label="Open in your browser">' +
-    '<div class="iab__box"><p>Downloads don’t work inside this app. Tap <b>•••</b> at the top right, then <b>Open in external browser</b>.</p>' +
+    '<div class="iab__box"><p>Downloads don’t work inside this app. Tap <b>•••</b> at the top right, then <b>' + item + '</b>.</p>' +
     '<button type="button">Got it</button></div></div>';
   wrap.querySelector('button').onclick = function () { wrap.remove(); };
   // capture phase + preventDefault: runs before tools.js, which then skips its own download
